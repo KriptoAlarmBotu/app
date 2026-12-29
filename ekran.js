@@ -11,7 +11,7 @@ const PRO = !!(V.p && V.p[0]), B = K || {};
 const BORSA = { binance: "Binance", btcturk: "BtcTurk", okx: "OKX", kucoin: "KuCoin", gate: "Gate.io", bitget: "Bitget", mexc: "MEXC", htx: "HTX" };
 const DIL = { tr: "Türkçe", en: "English", ru: "Русский", uk: "Українська", es: "Español", pt: "Português", de: "Deutsch", fr: "Français", id: "Indonesia", vi: "Tiếng Việt", ar: "العربية", fa: "فارسی" };
 const Z = TR ? {
-  gelismis: "Gelişmiş", kendi: "Kendi yüzdeni yaz", klavye: "Bunun için uygulamayı botun altındaki Uygulamayı aç düğmesinden aç.",
+  gelismis: "Gelişmiş", kendi: "Kendi yüzdeni yaz", klavye: "Bunun için uygulamayı bot sohbetindeki mavi Uygulama düğmesinden aç.", uzun: "Not uzun geldi, biraz kısalt.", kop: "Metnin kopyalandı. Sohbette Başlat'a bas, sonra yapıştırıp gönder.",
   dex: "Diğer borsalar ve DEX", dexu: "Aynı adla sahte coin'ler olabilir. Emin değilsen kontrat adresini yapıştır.", ariyor: "Aranıyor…", botta: "Botta ara",
   lik: "likidite", ekle: "Listeme ekle", cikar: "Listemden çıkar", cikarOnay: "Çıkar ve alarmlarını sil", analiz: "Analiz kartını gönder", pr: "Premium",
   pfb: "Portföy", miktar: "Miktar", alis: "Alış fiyatı (isteğe bağlı)", kaydet: "Kaydet", pfsil: "Portföyden çıkar", deger: "Değeri", kz: "Kâr/zarar",
@@ -34,7 +34,7 @@ const Z = TR ? {
   dsa: "Sorununu yaz, yanıt bot sohbetinden gelir.", ona: "Aklındaki özelliği yaz, okuyoruz.", yazp: "Mesajın", gonder: "Gönder", dla: "Bot bu dilde yazar. Uygulama Türkçe ve İngilizce.",
   yon1: "Yönetici", y: ["kullanıcı", "aktif", "Premium", "coin", "alarm", "yıldız"]
 } : {
-  gelismis: "Advanced", kendi: "Type your own percent", klavye: "To do this, open the app with the Open the app button below the bot chat.",
+  gelismis: "Advanced", kendi: "Type your own percent", klavye: "To do this, open the app with the blue App button in the bot chat.", uzun: "The note is too long, shorten it a little.", kop: "Your text is copied. Press Start in the chat, then paste and send it.",
   dex: "Other exchanges and DEX", dexu: "Fake coins may share the same name. If unsure, paste the contract address.", ariyor: "Searching…", botta: "Search in the bot",
   lik: "liquidity", ekle: "Add to my list", cikar: "Remove from my list", cikarOnay: "Remove it and delete its alerts", analiz: "Send the analysis card", pr: "Premium",
   pfb: "Portfolio", miktar: "Amount", alis: "Buy price (optional)", kaydet: "Save", pfsil: "Remove from portfolio", deger: "Value", kz: "Profit/loss",
@@ -186,6 +186,18 @@ function menu(k) {
   ekranAc(k);
 }
 function botta(k) { if (KLAVYE) tg.sendData(JSON.stringify({ k: "m", n: k })); else { tme(`https://t.me/${BOT}?start=mn_${k}`); if (tg) setTimeout(() => tg.close(), 400); } }
+// Mavi düğmeden açılınca istek, sohbette Başlat'a basılan imzalı bir bağlantıyla döner (en çok 64 karakter)
+function baglan(o) {
+  const git = (p, ms = 0) => { titre("ok"); setTimeout(() => { tme(`https://t.me/${BOT}?start=${p}`); setTimeout(() => tg.close(), 400); }, ms); };
+  const kac = v => String(v).replace(/[%,]/g, encodeURIComponent), l = [o.k];
+  for (const [k, v] of Object.entries(o)) if (k !== "k" && v !== undefined && !(k === "c" && v === "USD") && !(k === "u" && v === "USD"))
+    l.push(k + (o.k === "ls" ? v.map(x => Object.keys(BORSA).indexOf(x)).join("") : v === null ? "" : kac(v)));
+  const b = btoa(String.fromCharCode(...new TextEncoder().encode(l.join(",")))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  if (b.length <= 56) return git("mj" + B.k + b);
+  if (o.w && /^\w{11,60}$/.test(o.w)) return git("mw" + o.w);
+  if (o.k === "w") { kopyala(o.t, Z.kop); return o.n === "bcast" ? baglan({ k: "b", n: "adm:panel" }) : git("mn_" + o.n, 1800); }
+  bildir(Z.uzun);
+}
 function tekrar() { const y = scrollY, n = $("#alnot"); if (n) S.n = n.value; $("#liste").innerHTML = menuGovde(); scrollTo(0, y); }
 const deger = id => ($("#" + id) || { value: "" }).value.trim();
 async function kopyala(m, n) { try { await navigator.clipboard.writeText(m); } catch (e) { const t = document.createElement("textarea"); t.value = m; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); } bildir(n); titre("ok"); }

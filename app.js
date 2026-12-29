@@ -208,9 +208,10 @@ function yaz(kutu) {
   b.disabled = yakin; b.textContent = Y.cta(acik.s, fy(cev(g.hedef)));
   i.textContent = yakin ? Y.ayni : Y.uzak(say(Math.abs(o), { maximumFractionDigits: 1 }), o > 0) + " " + Y.surukle;
 }
-const sade = n => { let s = n.toPrecision(6); if (/e/.test(s)) s = n.toFixed(18); return s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s; };
+const sade = n => { n = +n.toPrecision(7); let s = String(n); if (/e/.test(s)) s = n.toFixed(20); return s.includes(".") ? s.replace(/0+$/, "").replace(/\.$/, "") : s; };
 function gonder(o) {
   if (KLAVYE) { titre("ok"); tg.sendData(JSON.stringify(o)); return; }
+  if (tg && B.k) return baglan(o);
   if (o.w || !/^[tp]$/.test(o.k)) { $("#ipucu") ? $("#ipucu").textContent = Z.klavye : 0; bildir(Z.klavye); return; }
   const kim = o.i ? "i" + o.i : "s" + o.s, p = o.k === "t" ? `ma_${kim}_t${o.c === "TRY" ? "l" : "u"}_${o.x.replace(".", "d")}` : `ma_${kim}_p${o.d || "b"}_${o.x}`;
   const url = `https://t.me/${BOT}?start=${p}`;
