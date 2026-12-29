@@ -1,3 +1,8 @@
+.eski .fy,.eski .vit b,.eski .yz,.eski .serit small,.eski .iki{opacity:.5}
+.fy,.vit b,.yz{transition:opacity .2s}
+.isw{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:62px 18px 0}
+.isw i{height:148px;border-radius:24px;background:linear-gradient(90deg,#10112e 20%,#20235c 50%,#10112e 80%) 0/300% 100%;animation:isk 1.3s linear infinite}
+.isw i:last-child{grid-column:1/-1;height:206px;margin-top:104px}
 .acnot{margin:2px 18px 10px;padding:12px 14px;font-size:15px;color:var(--yazi);border:1px solid #00eaff55;border-radius:14px;background:#10112ed9}
 .cv label{display:block;color:var(--soluk);font-weight:600}
 .cv .gir{height:64px;margin-top:6px;padding:0 6px 0 14px;border-radius:16px;border:1px solid var(--cizgi);background:#070716}

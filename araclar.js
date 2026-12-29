@@ -17,8 +17,23 @@ function basla() {               // t.me/bot?startapp=BTC doğrudan o coini aça
   if (/^[A-Z0-9]{2,15}$/.test(s) && s !== "APP") ac(COIN.find(c => c.src === "b" && c.s === s) || { s, src: "b" });
 }
 
+// ---- hızlı açılış: son fiyatlar telefonda saklanır, yenisi gelene kadar soluk görünür ----
+const ESKI = (() => { try { const e = JSON.parse(localStorage.getItem("fiyat")); return e && e.l && Date.now() - e.t < 216e5 ? e : null; } catch (e) { return null; } })();
+let eur = 0, cvSaat = 0, liTaze = false, taze = false, sakSaat = 0;
+if (ESKI) { kur = ESKI.k; eur = ESKI.e; liste = ESKI.l.map(([s, p, o, h, l, v]) => (F[s] = { p, o, h, l, v }, s)); document.body.classList.add("eski"); }
+async function ilkAl(ad) {       // sayfanın başında yola çıkan ilk fiyat isteği (sablon.html)
+  const p = window.ILK; window.ILK = null; if (!p || !ad.every(s => ILKS.includes(s))) return null;
+  try { const r = await p; return r.ok ? await r.json() : null; } catch (e) { return null; }
+}
+function tazelendi() { taze = true; document.body.classList.remove("eski"); sakla(); }
+function sakla() {
+  if (!taze || Date.now() - sakSaat < 2e4 && !(liTaze && !sakla.tam)) return;
+  sakSaat = Date.now(); sakla.tam = liTaze;
+  const b = [...new Set([...POP, ...COIN.filter(c => c.src === "b" && !YOK.has(c.s)).map(c => c.s)])], l = [...new Set([...b, ...[...(liste || [])].sort((x, y) => F[y].v - F[x].v).slice(0, 150)])].filter(s => F[s]);
+  try { localStorage.setItem("semb", b.join(",")); localStorage.setItem("fiyat", JSON.stringify({ t: Date.now(), k: kur, e: eur, l: l.map(s => [s, F[s].p, F[s].o, F[s].h, F[s].l, F[s].v]), b: btc })); } catch (e) {}
+}
+
 // ---- çevirici ----
-let eur = 0, cvSaat = 0;
 const CV = { a: "1", x: "sBTC", y: TR ? "TRY" : "USD" };
 const cvDolar = k => k === "USD" ? 1 : k === "TRY" ? (kur ? 1 / kur : 0) : k === "EUR" ? eur : (cvFiyat(k) || {}).p || 0;
 const cvCoin = k => COIN.find(c => "i" + c.id === k), cvFiyat = k => k[0] === "i" ? cvCoin(k) && fiyat(cvCoin(k)) : F[k.slice(1)];

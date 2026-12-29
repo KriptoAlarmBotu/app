@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>KriptoAlarmBotu</title>
+<script>
+// İlk fiyat isteği, sayfanın kalanı beklenmeden yola çıkar (ilkAl)
+try { window.ILKS = (localStorage.getItem("semb") || "BTC,ETH,SOL,XRP,BNB,DOGE,PEPE,SUI").split(","); } catch (e) { window.ILKS = ["BTC"]; }
+window.ILK = fetch("https://data-api.binance.vision/api/v3/ticker/24hr?type=MINI&symbols=" + encodeURIComponent(JSON.stringify(ILKS.map(s => s + "USDT").concat("USDTTRY")))); ILK.catch(() => 0);
+</script>
+<link rel="preconnect" href="https://icon.gateimg.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans:wght@400;600;800&display=swap" media="print" onload="this.media='all'">
+<style>
+:root{--gece:#070716;--panel:#10112e;--cizgi:#262a63;--yazi:#f4f6ff;--soluk:#a3a9dc;--alarm:#ffe11f;--fiyat:#00eaff;--pembe:#ff3df2;--art:#1dff9b;--dus:#ff4570}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--gece);color:var(--yazi);font:400 17px/1.35 "Sofia Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
+button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--fiyat);outline-offset:2px}
+[hidden]{display:none!important}
+.app{max-width:560px;margin:0 auto;min-height:100%;padding-bottom:84px}
+.ust{display:flex;align-items:center;gap:12px;padding:14px 18px 10px}
+.ust h1{font-size:27px;font-weight:800;letter-spacing:-.01em;flex:1;color:var(--fiyat);text-shadow:0 0 18px #00eaff99}
+.para{display:flex;border:1px solid var(--cizgi);border-radius:99px;overflow:hidden}
+.para button{min-width:44px;height:36px;font-weight:600;color:var(--soluk)}
+.para [aria-pressed=true]{background:var(--pembe);color:#1c0019;box-shadow:0 0 16px #ff3df2aa}
+.ara{display:block;width:calc(100% - 36px);margin:2px 18px 8px;height:46px;padding:0 14px;background:var(--panel);border:1px solid #00eaff66;border-radius:10px;outline-offset:0}
+.ara:focus{outline:0;border-color:var(--fiyat);box-shadow:0 0 16px #00eaff66}
+.ara::placeholder{color:var(--soluk)}
+.sira{display:flex;gap:18px;padding:4px 18px 6px}
+.sira button{padding:0;height:36px;color:var(--soluk);font-weight:600;border-bottom:2px solid transparent}
+.sira [aria-pressed=true]{color:var(--fiyat);border-color:var(--fiyat);text-shadow:0 0 12px #00eaff99}
+.satir{display:grid;grid-template-columns:1fr auto 78px;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 18px;text-align:left;border-bottom:1px solid var(--cizgi)}
+.satir b{font-size:19px;font-weight:800;display:block}
+.satir small{color:var(--soluk);font-size:14px}
+.satir small.var{color:var(--alarm)}
+.fy{font-size:18px;font-weight:600;text-align:right}
+.yz{font-weight:800;text-align:right}
+.satir .yz.art,.satir .yz.dus{padding:5px 0;text-align:center;border:1px solid;border-radius:7px}
+.art{color:var(--art);text-shadow:0 0 12px #1dff9b88}.dus{color:var(--dus);text-shadow:0 0 12px #ff457099}
+.satir .art{background:#1dff9b1c}.satir .dus{background:#ff457021}
+.bos{padding:36px 18px;color:var(--soluk);max-width:36ch}
+.bos strong{display:block;color:var(--yazi);font-size:21px;margin-bottom:6px}
+.bos button{margin-top:18px}
+.sil{color:var(--dus);font-weight:600;height:44px;padding:0 4px}
+.alt{position:fixed;inset:auto 0 0;background:var(--gece);border-top:1px solid var(--cizgi);padding-bottom:env(safe-area-inset-bottom)}
+.alt div{display:flex;max-width:560px;margin:0 auto}
+.alt button{flex:1;height:60px;padding:0;font-size:16px;font-weight:600;color:var(--soluk);border-top:3px solid transparent;margin-top:-1px}
+.alt [aria-current=page]{color:var(--pembe);border-color:var(--pembe);text-shadow:0 0 12px #ff3df2aa;box-shadow:inset 0 14px 18px -14px var(--pembe)}
+.detay{padding:14px 0 28px}
+.geri{height:44px;padding:0 18px;color:var(--soluk);font-weight:600}
+.bas{padding:0 18px 4px}
+.bas h2{font-size:21px;font-weight:600}
+.bas p{font-size:44px;font-weight:800;letter-spacing:-.02em;line-height:1.1;text-shadow:0 0 26px #00eaff88}
+.bas span{font-size:17px;font-weight:600}
+.grafik{position:relative;height:290px;margin-top:8px;touch-action:none;user-select:none;-webkit-user-select:none}
+.grafik svg{width:100%;height:100%;display:block}
+.isik{filter:drop-shadow(0 0 5px var(--fiyat)) drop-shadow(0 0 14px #00eaff88)}
+.tut{position:absolute;right:0;left:0;height:52px;margin-top:-26px;cursor:ns-resize}
+.tut::before{content:"";position:absolute;left:0;right:0;top:25px;border-top:2px solid var(--alarm);box-shadow:0 0 14px 1px var(--alarm)}
+.tut i{position:absolute;right:14px;top:4px;width:44px;height:44px;border-radius:50%;background:var(--alarm);box-shadow:0 0 22px #ffe11faa;display:grid;place-items:center}
+.tut em{position:absolute;left:18px;top:12px;padding:3px 9px;border-radius:6px;background:var(--alarm);color:#1b1500;font-style:normal;font-weight:800;font-size:16px}
+.not{position:absolute;inset:auto 18px 10px;color:var(--soluk);font-size:14px}
+.aralik{display:flex;padding:0 18px;border-bottom:1px solid var(--cizgi)}
+.aralik button{flex:1;height:44px;color:var(--soluk);font-weight:600}
+.aralik [aria-pressed=true]{color:var(--fiyat);text-shadow:0 0 12px #00eaff99}
+.tur{display:flex;gap:22px;padding:16px 18px 6px}
+.tur button{padding:0;height:40px;font-size:19px;font-weight:600;color:var(--soluk);border-bottom:3px solid transparent}
+.tur [aria-pressed=true]{color:var(--pembe);border-color:var(--pembe);text-shadow:0 0 12px #ff3df288}
+.kur{padding:10px 18px 0}
+.gir{display:flex;align-items:center;height:56px;background:var(--panel);border-radius:10px;padding:0 14px}
+.gir input{flex:1;min-width:0;height:100%;font-size:24px;font-weight:800;outline:0}
+.gir:focus-within{outline:2px solid var(--fiyat)}
+.gir span{color:var(--soluk);font-weight:600}
+.hizli{display:flex;gap:8px;margin:10px 0 0}
+.hizli button{flex:1;height:44px;background:var(--panel);border:1px solid var(--cizgi);border-radius:8px;font-weight:600}
+.hizli [aria-pressed=true]{border-color:var(--pembe);color:var(--pembe);box-shadow:0 0 14px #ff3df266}
+.hizli .art{border-color:#1dff9b77}.hizli .dus{border-color:#ff457088}
+.ana{display:block;width:100%;min-height:56px;margin-top:16px;padding:8px 16px;border-radius:10px;background:var(--alarm);color:#1b1500;font-size:19px;font-weight:800;box-shadow:0 0 26px #ffe11f66}
+.ana:disabled{opacity:.45;box-shadow:none}
+.hesap{margin:6px 18px 0;padding:16px;background:var(--panel);border:1px solid #ff3df266;border-radius:14px;box-shadow:0 0 22px #ff3df233}
+.hesap strong{display:block;font-size:22px;font-weight:800;color:var(--pembe);text-shadow:0 0 14px #ff3df288}
+.hesap .ana{margin-top:14px}
+.olcu{display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center;margin-top:10px}
+.olcu i{height:8px;border-radius:9px;background:var(--cizgi);overflow:hidden}
+.olcu i::after{content:"";display:block;height:100%;width:var(--d);background:var(--fiyat);box-shadow:0 0 12px var(--fiyat)}
+.menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:16px 18px}
+.menu button{display:flex;align-items:center;gap:9px;min-height:60px;padding:8px 10px;text-align:left;line-height:1.2;font-weight:600;background:var(--panel);border:1px solid var(--cizgi);border-radius:12px}
+.menu button:active{border-color:var(--fiyat);box-shadow:0 0 16px #00eaff66}
+.menu span{font-size:22px}
+.ipucu{color:var(--soluk);font-size:15px;margin-top:10px}
+.hata{margin:10px 18px;color:var(--dus)}
+</style>
+<link rel="stylesheet" href="ek.css">
+<link rel="stylesheet" href="telefon.css">
+<link rel="stylesheet" href="nabiz.css">
+<link rel="stylesheet" href="araclar.css">
+</head>
+<body>
+<div class="zemin" aria-hidden="true"></div>
+<div class="app" id="app"><div class="isw"><i></i><i></i><i></i></div></div>
+<nav class="alt" id="alt"><div></div></nav>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="app.js"></script>
+<script src="ekran.js"></script>
+<script src="nabiz.js"></script>
+<script src="araclar.js"></script>
+<script src="telefon.js"></script>
+</body>
+</html>

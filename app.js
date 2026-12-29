@@ -73,7 +73,7 @@ const isle = r => { F[r.symbol.slice(0, -4)] = { p: +r.lastPrice, o: +r.openPric
 const SABIT = new Set(["USDC", "FDUSD", "TUSD", "USDP", "DAI", "EUR", "AEUR", "EURI", "USDE", "USD1", "XUSD", "BFUSD", "RLUSD", "USDS", "BUSD"]);
 async function piyasa() {
   const d = await al("/api/v3/ticker/24hr?type=MINI"), sinir = Date.now() - 864e5;
-  liste = [];
+  liste = []; liTaze = true;
   for (const r of d) {
     if (r.symbol === "USDTTRY") kur = +r.lastPrice; else if (r.symbol === "EURUSDT") eur = +r.lastPrice;
     const s = r.symbol.slice(0, -4);
@@ -83,19 +83,19 @@ async function piyasa() {
 }
 async function yenile() {
   try {
-    if (sekme === 2 && !liste) await piyasa();
+    if (sekme === 2 && !liTaze) await piyasa();
     else {
       const s = new Set([...POP, ...COIN.filter(c => c.src === "b").map(c => c.s)]);
       if (sekme === 2) gorunen().forEach(c => s.add(c));
       if (acik && acik.src === "b") s.add(acik.s);
       const ad = [...s].filter(x => !YOK.has(x)).slice(0, 90);
-      const d = await al("/api/v3/ticker/24hr?type=MINI&symbols=" + encodeURIComponent(JSON.stringify([...ad.map(x => x + "USDT"), "USDTTRY"])))
+      const d = await ilkAl(ad) || await al("/api/v3/ticker/24hr?type=MINI&symbols=" + encodeURIComponent(JSON.stringify([...ad.map(x => x + "USDT"), "USDTTRY"])))
         .catch(() => Promise.all([...ad.map(x => x + "USDT"), "USDTTRY"].map(x => al("/api/v3/ticker/24hr?type=MINI&symbol=" + x).catch(() => (YOK.add(x.slice(0, -4)), null)))));
       let var_ = 0;
       for (const r of d) if (r) { var_ = 1; r.symbol === "USDTTRY" ? kur = +r.lastPrice : isle(r); }
       if (!var_) { YOK.clear(); throw new Error("bos"); }
     }
-    await dex(); hata = false;
+    tazelendi(); await dex(); hata = false;
   } catch (e) { hata = true; }
   acik ? guncelle() : ciz();
 }

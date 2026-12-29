@@ -8,7 +8,7 @@ let nbSaat = 0, nbYok = false;
 async function nabizAl() {
   if (sekme !== 0 || acik || Date.now() - nbSaat < 3e5) return;
   nbSaat = Date.now();
-  try { await piyasa(); nbYok = false; } catch (e) { nbYok = !liste; nbSaat = Date.now() - 24e4; }
+  try { await piyasa(); nbYok = false; sakla(); } catch (e) { nbYok = !liste; nbSaat = Date.now() - 24e4; }
   if (sekme === 0) ciz();
 }
 function nabiz() {

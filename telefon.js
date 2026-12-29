@@ -57,7 +57,7 @@ function alarmGovde() {
 }
 
 // ---- ana ekran ----
-let btc = [], btcSaat = 0;
+let btc = ESKI && ESKI.b || [], btcSaat = 0;
 async function btcMum() {
   if (Date.now() - btcSaat < 3e5) return; btcSaat = Date.now();
   try { btc = (await al("/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=24")).map(k => +k[4]); if (sekme === 0) ciz(); } catch (e) { btcSaat = 0; }
@@ -154,7 +154,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") geri(); });
 if (/SDK \d+; LOW\)/.test(navigator.userAgent)) document.body.classList.add("hafif");      // Telegram'ın yavaş telefon işareti
 
 if (tg) tg.BackButton.onClick(geri);
-const tazele = () => yenile().then(() => { btcMum(); nabizAl(); miniAl(); cvAl(); });
+const tazele = () => { if (sekme === 0) btcMum(); return yenile().then(() => { btcMum(); nabizAl(); miniAl(); cvAl(); }); };
 kabuk(); tazele(); basla();
 document.addEventListener("click", () => setTimeout(miniAl, 0));
 setInterval(() => { if (!document.hidden) tazele(); }, 6000);
