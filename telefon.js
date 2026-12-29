@@ -72,7 +72,7 @@ function evGovde() {
   const b = F.BTC, yk = ALARM.map(a => [a, kalan(a)]).filter(x => x[1]).sort((x, y) => x[1].s - y[1].s)[0], pf = COIN.filter(c => (B.f || {})[c.id]);
   let t = 0, m = 0, md = 0; for (const c of pf) { const h = B.f[c.id], p = (fiyat(c) || {}).p; if (p) { t += h[0] * p; if (h[1]) { m += h[0] * h[1]; md += h[0] * p; } } }
   const c = yk && COIN.find(x => x.id === yk[0].t);
-  return `<div class="vitrin"><button class="vit" data-ac="sBTC"><em>${logo("BTC", "sBTC")}Bitcoin</em><b>${fy(cev(b && b.p))}</b>${yzH(yz(b))}${kivilcim(btc)}</button>` +
+  return acNot() + `<div class="vitrin"><button class="vit" data-ac="sBTC"><em>${logo("BTC", "sBTC")}Bitcoin</em><b>${fy(cev(b && b.p))}</b>${yzH(yz(b))}${kivilcim(btc)}</button>` +
     (yk ? `<button class="vit" data-al="${yk[0].id}"><em>${logo(c.s, "i" + c.id)}${T.yakin}</em><b>${E(c.s)}</b><u>${E(alarmNe(yk[0]))}</u><span class="cub"><i style="width:${Math.max(4, yk[1].o * 100).toFixed(0)}%"></i></span><span class="kal">${yk[1].y}</span></button>`
       : `<button class="vit" data-hizli><em>${T.alarm}</em><b>${ALARM.length ? Y.adet(ALARM.length + (V.x || 0)) : T.ilk}</b><u>${ALARM.length ? "" : T.ilka}</u><span class="kal" style="margin-top:auto">${T.yeni}</span></button>`) +
     (pf.length ? `<button class="vit genis" data-menu="portfolio"><em>${T.pf}</em><b>${fy(cev(t))}</b>${m ? kz(md - m, m) : ""}</button>` : "") + `</div>` +
@@ -155,6 +155,6 @@ if (/SDK \d+; LOW\)/.test(navigator.userAgent)) document.body.classList.add("haf
 
 if (tg) tg.BackButton.onClick(geri);
 const tazele = () => yenile().then(() => { btcMum(); nabizAl(); miniAl(); cvAl(); });
-kabuk(); tazele();
+kabuk(); tazele(); basla();
 document.addEventListener("click", () => setTimeout(miniAl, 0));
 setInterval(() => { if (!document.hidden) tazele(); }, 6000);

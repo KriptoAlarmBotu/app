@@ -5,8 +5,11 @@ const tg = TW && (TW.initData || (TW.platform && TW.platform !== "unknown") || w
 const BOT = "kripto_nobetci_bot";
 const API = ["https://data-api.binance.vision", "https://api.binance.com"];
 const q = new URLSearchParams(location.search);
+// Kişisel bilgi yalnız mavi düğmenin adresinde gelir. Profilden açılınca aynı kişinin bu telefondaki son bilgisi kullanılır
+const KIM = ((tg && tg.initDataUnsafe || {}).user || {}).id;
+const SON = (() => { try { return !q.get("d") && KIM && JSON.parse(localStorage.getItem("son:" + KIM)) || null; } catch (e) { return null; } })();
 const V = (() => { try {
-  const s = (q.get("d") || "").replace(/-/g, "+").replace(/_/g, "/");
+  const s = (q.get("d") || SON && SON.d || "").replace(/-/g, "+").replace(/_/g, "/");
   return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(s), c => c.charCodeAt(0))));
 } catch (e) { return {}; } })();
 const KLAVYE = q.get("m") === "k" && !!tg;              // klavye düğmesinden açıldı: istek doğrudan bota gider

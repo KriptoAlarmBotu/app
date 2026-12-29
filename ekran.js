@@ -4,8 +4,10 @@ let alt = null, geldi = 4, onay = null, DEX = [], ham = "", dexIs = 0;      // a
 const ONCE = {};
 // # işaretinden sonrası sunucuya gitmez: portföy, notlar, davet linki, yönetici sayıları
 const K = (() => { try {
-  const m = /[#&?]h=([\w-]+)/.exec(location.hash);
-  return JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
+  const m = SON ? [0, SON.h] : /[#&?]h=([\w-]+)/.exec(location.hash);
+  const o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, "+").replace(/_/g, "/")), c => c.charCodeAt(0))));
+  if (!SON && tg && q.get("d") && o.u) try { localStorage.setItem("son:" + o.u, JSON.stringify({ d: q.get("d"), h: m[1], t: Date.now() })); } catch (e) {}
+  return o;
 } catch (e) { return null; } })();
 const PRO = !!(V.p && V.p[0]), B = K || {};
 const BORSA = { binance: "Binance", btcturk: "BtcTurk", okx: "OKX", kucoin: "KuCoin", gate: "Gate.io", bitget: "Bitget", mexc: "MEXC", htx: "HTX" };

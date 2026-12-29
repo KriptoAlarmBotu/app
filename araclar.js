@@ -1,14 +1,21 @@
 "use strict";
 // Çevirici, yıldızla takip, kendi yüzdeni yazma ve düzenli piyasa raporu ayarı
-const A = TR ? { cevir: "Çevirici", para: "Para birimi", tum: "Bütün coin'ler", tutar: "Tutar", kaynak: "Çevrilecek", hedef: "Karşılığı", degis: "Yer değiştir", ara: "Coin ya da para ara", arap: "Ara: BTC, Solana, TL…", kur: s => `${s} için alarm kur`, bekle: "Fiyatlar geliyor…",
+const A = TR ? { cevir: "Çevirici", para: "Para birimi", tum: "Bütün coin'ler", tutar: "Tutar", kaynak: "Çevrilecek", hedef: "Karşılığı", degis: "Yer değiştir", eski: t => `Bilgilerin ${t} itibarıyla. En yenisi için uygulamayı bot sohbetindeki mavi Uygulama düğmesinden aç.`, ilk: "Coin'lerin ve alarmların burada görünsün diye uygulamayı bir kez bot sohbetindeki mavi Uygulama düğmesinden aç.", ara: "Coin ya da para ara", arap: "Ara: BTC, Solana, TL…", kur: s => `${s} için alarm kur`, bekle: "Fiyatlar geliyor…",
   yil: s => `${s} listeme ekle`, liste: n => n === 1 ? "Seçtiğim coin'i listeme ekle" : `${n} coin'i listeme ekle`, dolu: n => `Planında en çok ${n} coin takip edebilirsin.`, cok: "Önce seçtiklerini ekle, sonra devam et.", zaten: s => `${s} zaten listende. Çıkarmak için coin'i aç.`,
   kendi: "Kendi yüzdeni yaz", art: "Yükselince", az: "Düşünce", yuzde: "Yüzde", rap: "Raporlar", oz: "Günlük özet", pr: "Piyasa raporu", pra: "BTC ve ETH'nin durumu, kaç coin'in yükseldiği ve günün en çok yükselip düşenleri sohbetine gelir. Gece 00.00-08.00 arası gelmez.",
   s: { "": "Kapalı", 24: "Her gün 09.00", 168: "Pazartesi 09.00", 12: "12 saatte bir", 8: "8 saatte bir", 4: "4 saatte bir", 1: "Her saat" }, sf: "Günlük ve haftalık rapor ücretsiz. ⭐ işaretliler Premium üyelere özel.", tab: ["Piyasa raporu", "günlük", "saatlik"] }
-  : { cevir: "Converter", para: "Currencies", tum: "All coins", tutar: "Amount", kaynak: "Convert", hedef: "To", degis: "Swap", ara: "Search a coin or currency", arap: "Search: BTC, Solana, USD…", kur: s => `Set an alert for ${s}`, bekle: "Loading prices…",
+  : { cevir: "Converter", para: "Currencies", tum: "All coins", tutar: "Amount", kaynak: "Convert", hedef: "To", degis: "Swap", eski: t => `Your data is from ${t}. For the latest, open the app with the blue App button in the bot chat.`, ilk: "To see your coins and alerts here, open the app once with the blue App button in the bot chat.", ara: "Search a coin or currency", arap: "Search: BTC, Solana, USD…", kur: s => `Set an alert for ${s}`, bekle: "Loading prices…",
   yil: s => `Add ${s} to my list`, liste: n => n === 1 ? "Add this coin to my list" : `Add ${n} coins to my list`, dolu: n => `Your plan covers up to ${n} coins.`, cok: "Add the ones you picked first, then go on.", zaten: s => `${s} is already on your list. Open the coin to remove it.`,
   kendi: "Type your own percent", art: "Goes up", az: "Goes down", yuzde: "Percent", rap: "Reports", oz: "Daily summary", pr: "Market report", pra: "How BTC and ETH are doing, how many coins are up, and the day's biggest gainers and losers, sent to your chat. None between 00:00 and 08:00 Turkey time.",
   s: { "": "Off", 24: "Daily at 09:00", 168: "Mondays at 09:00", 12: "Every 12 hours", 8: "Every 8 hours", 4: "Every 4 hours", 1: "Every hour" }, sf: "Daily and weekly reports are free. The ones marked ⭐ are for Premium members.", tab: ["Market report", "daily", "hourly"] };
 Y.m.cevir = A.cevir; Y.m.summary = A.rap; Z.prt.push(A.tab[0]);
+
+// ---- profilden açılış ----
+const acNot = () => !tg || q.get("d") ? "" : `<p class="acnot">${SON ? A.eski(new Date(SON.t).toLocaleString(YER, { day: "numeric", month: "long", hour: "2-digit", minute: "2-digit" })) : A.ilk}</p>`;
+function basla() {               // t.me/bot?startapp=BTC doğrudan o coini açar
+  const s = String((tg && tg.initDataUnsafe || {}).start_param || "").toUpperCase();
+  if (/^[A-Z0-9]{2,15}$/.test(s) && s !== "APP") ac(COIN.find(c => c.src === "b" && c.s === s) || { s, src: "b" });
+}
 
 // ---- çevirici ----
 let eur = 0, cvSaat = 0;

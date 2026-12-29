@@ -1,3 +1,4 @@
+.acnot{margin:2px 18px 10px;padding:12px 14px;font-size:15px;color:var(--yazi);border:1px solid #00eaff55;border-radius:14px;background:#10112ed9}
 .cv label{display:block;color:var(--soluk);font-weight:600}
 .cv .gir{height:64px;margin-top:6px;padding:0 6px 0 14px;border-radius:16px;border:1px solid var(--cizgi);background:#070716}
 .cv input,.cv output{flex:1;min-width:0;font-size:26px;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
