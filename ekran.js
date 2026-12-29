@@ -163,7 +163,9 @@ const EKRAN = {
     return kart("", `<p>${Z.lsa}</p><div class="sec">${Object.entries(BORSA).map(([k, a]) => `<button data-borsa="${k}" ${basili(s.has(k))}>${a}</button>`).join("")}</div>${PRO ? "" : `<p class="ipucu">${Z.lsf}</p>`}<button class="ana" data-is="ls">${Z.kaydet}</button>`); },
   summary() { const v = S.su !== undefined ? S.su : B.s == null ? "" : B.s;
     return raporKart() + kart(A.oz, `<p>${Z.oza}</p>${secim("su", [["", Z.ozk], ...[8, 9, 12, 18, 21].map(h => [h, String(h).padStart(2, "0") + ":00"])], v, "uc")}${PRO ? `<button class="ana" data-is="su">${Z.kaydet}</button><button class="ikinci" data-is="oz">${Z.ozs}</button>` : `<p class="ipucu">${Z.prgerek}</p><button class="ana" data-menu="premium">${Y.gec}</button>`}`) + `<div class="son"></div>`; },
-  premium() { const r = [["3", "100"], ["30", Z.sinir], [Z.dk(5), Z.dk(1)], [Z.yok, Z.var], [Z.yok, Z.var], [A.tab[1], A.tab[2]]];
+  premium() { const P = V.p || [];
+    const r = [[String(P[4] ?? 3), String(P[7] ?? 100)], [String(P[5] ?? 10), Z.sinir], [Z.dk(P[6] ?? 5), Z.dk(P[8] ?? 1)],
+               [Z.yok, Z.var], [Z.yok, Z.var], [A.tab[1], A.tab[2]]];
     return kart("", `<div class="tablo"><span></span><b>${Z.ucr}</b><b>Premium</b>${Z.prt.map((a, i) => `<span>${a}</span><b>${r[i][0]}</b><b>${r[i][1]}</b>`).join("")}</div><button class="ana" data-bot="premium">${PRO ? Z.pruz : Z.pral}</button><p class="ipucu">${Z.prs}</p>`) +
       kart(Z.kod, kutu("kod", "KOD", "", "", "yazi") + `<button class="ikinci" data-is="kod">${Z.kodk}</button>`) + `<div class="son"></div>`; },
   invite: () => kart("", `<p>${Z.dva}</p><p>${Z.dvn(...(B.r || [0, 0]))}</p><button class="ana" data-is="paylas">${Z.dvp}</button><button class="ikinci" data-is="kopya">${Z.dvk}</button>`),
