@@ -1,10 +1,10 @@
 "use strict";
 // Çevirici, yıldızla takip, kendi yüzdeni yazma ve düzenli piyasa raporu ayarı
-const A = TR ? { cevir: "Çevirici", para: "Para birimi", tum: "Bütün coin'ler", tutar: "Tutar", kaynak: "Çevrilecek", hedef: "Karşılığı", degis: "Yer değiştir", kur: s => `${s} için alarm kur`, bekle: "Fiyatlar geliyor…",
+const A = TR ? { cevir: "Çevirici", para: "Para birimi", tum: "Bütün coin'ler", tutar: "Tutar", kaynak: "Çevrilecek", hedef: "Karşılığı", degis: "Yer değiştir", ara: "Coin ya da para ara", arap: "Ara: BTC, Solana, TL…", kur: s => `${s} için alarm kur`, bekle: "Fiyatlar geliyor…",
   yil: s => `${s} listeme ekle`, liste: n => n === 1 ? "Seçtiğim coin'i listeme ekle" : `${n} coin'i listeme ekle`, dolu: n => `Planında en çok ${n} coin takip edebilirsin.`, cok: "Önce seçtiklerini ekle, sonra devam et.", zaten: s => `${s} zaten listende. Çıkarmak için coin'i aç.`,
   kendi: "Kendi yüzdeni yaz", art: "Yükselince", az: "Düşünce", yuzde: "Yüzde", rap: "Raporlar", oz: "Günlük özet", pr: "Piyasa raporu", pra: "BTC ve ETH'nin durumu, kaç coin'in yükseldiği ve günün en çok yükselip düşenleri sohbetine gelir. Gece 00.00-08.00 arası gelmez.",
   s: { "": "Kapalı", 24: "Her gün 09.00", 168: "Pazartesi 09.00", 12: "12 saatte bir", 8: "8 saatte bir", 4: "4 saatte bir", 1: "Her saat" }, sf: "Günlük ve haftalık rapor ücretsiz. ⭐ işaretliler Premium üyelere özel.", tab: ["Piyasa raporu", "günlük", "saatlik"] }
-  : { cevir: "Converter", para: "Currencies", tum: "All coins", tutar: "Amount", kaynak: "Convert", hedef: "To", degis: "Swap", kur: s => `Set an alert for ${s}`, bekle: "Loading prices…",
+  : { cevir: "Converter", para: "Currencies", tum: "All coins", tutar: "Amount", kaynak: "Convert", hedef: "To", degis: "Swap", ara: "Search a coin or currency", arap: "Search: BTC, Solana, USD…", kur: s => `Set an alert for ${s}`, bekle: "Loading prices…",
   yil: s => `Add ${s} to my list`, liste: n => n === 1 ? "Add this coin to my list" : `Add ${n} coins to my list`, dolu: n => `Your plan covers up to ${n} coins.`, cok: "Add the ones you picked first, then go on.", zaten: s => `${s} is already on your list. Open the coin to remove it.`,
   kendi: "Type your own percent", art: "Goes up", az: "Goes down", yuzde: "Percent", rap: "Reports", oz: "Daily summary", pr: "Market report", pra: "How BTC and ETH are doing, how many coins are up, and the day's biggest gainers and losers, sent to your chat. None between 00:00 and 08:00 Turkey time.",
   s: { "": "Off", 24: "Daily at 09:00", 168: "Mondays at 09:00", 12: "Every 12 hours", 8: "Every 8 hours", 4: "Every 4 hours", 1: "Every hour" }, sf: "Daily and weekly reports are free. The ones marked ⭐ are for Premium members.", tab: ["Market report", "daily", "hourly"] };
@@ -16,15 +16,37 @@ const CV = { a: "1", x: "sBTC", y: TR ? "TRY" : "USD" };
 const cvDolar = k => k === "USD" ? 1 : k === "TRY" ? (kur ? 1 / kur : 0) : k === "EUR" ? eur : (cvFiyat(k) || {}).p || 0;
 const cvCoin = k => COIN.find(c => "i" + c.id === k), cvFiyat = k => k[0] === "i" ? cvCoin(k) && fiyat(cvCoin(k)) : F[k.slice(1)];
 const cvPara = k => ["USD", "TRY", "EUR"].includes(k), cvAd = k => cvPara(k) ? { USD: "$", TRY: "₺", EUR: "€" }[k] : k[0] === "i" ? cvCoin(k).s : k.slice(1);
-function cvSecenek(v) {
-  const o = (k, a) => `<option value="${E(k)}"${k === v ? " selected" : ""}>${E(a)}</option>`, h = liste ? [...liste] : POP.slice();
-  if (v[0] === "s" && !h.includes(v.slice(1)) && !cvPara(v)) h.push(v.slice(1));
-  return `<optgroup label="${A.para}">${o("TRY", TR ? "₺ TL" : "₺ TRY")}${o("USD", "$ USD")}${eur ? o("EUR", "€ EUR") : ""}</optgroup>` +
-    (COIN.length ? `<optgroup label="${T.coin}">${COIN.map(c => o("i" + c.id, c.s)).join("")}</optgroup>` : "") + `<optgroup label="${A.tum}">${h.sort().map(s => o("s" + s, s)).join("")}</optgroup>`;
+// Seçim penceresi: üstte arama kutusu, altında para birimleri, listendekiler ve bütün coin'ler
+const ADI = { BTC: "BITCOIN", ETH: "ETHEREUM", SOL: "SOLANA", XRP: "RIPPLE", DOGE: "DOGECOIN", SHIB: "SHIBA INU", ADA: "CARDANO", AVAX: "AVALANCHE", TRX: "TRON", DOT: "POLKADOT", LINK: "CHAINLINK", LTC: "LITECOIN", BNB: "BINANCE COIN", TON: "TONCOIN", XLM: "STELLAR", ATOM: "COSMOS", UNI: "UNISWAP", ARB: "ARBITRUM", OP: "OPTIMISM", HBAR: "HEDERA", FIL: "FILECOIN", BCH: "BITCOIN CASH", ETC: "ETHEREUM CLASSIC", HYPE: "HYPERLIQUID", ALGO: "ALGORAND", SAND: "SANDBOX", MANA: "DECENTRALAND", GRT: "THE GRAPH", INJ: "INJECTIVE", APT: "APTOS", TRY: "TL TURK LIRASI LIRA", USD: "DOLAR DOLLAR", EUR: "EURO AVRO" };
+const adUyar = (s, a) => s.includes(a) || (ADI[s] || "").split(" ").some(x => x.startsWith(a)) || (ADI[s] || "").startsWith(a);
+const BUY = `<svg class="buy" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.5 4a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.3 15.3L20.5 20.5"/></svg>`;
+const cvLogo = k => cvPara(k) ? `<i class="logo prb" aria-hidden="true">${cvAd(k)}</i>` : logo(cvAd(k), k);
+const cvIsim = k => cvPara(k) ? k === "TRY" && TR ? "TL" : k : cvAd(k);
+const cvDugme = u => `<button class="cvb" data-cvac="${u}" aria-label="${A[u === "x" ? "kaynak" : "hedef"]}: ${E(cvIsim(CV[u]))}. ${A.ara}">${cvLogo(CV[u])}<b>${E(cvIsim(CV[u]))}</b>${BUY}</button>`;
+let cvUc = "x";
+function cvSonuc(q) {
+  const a = q.toUpperCase().replace(/[İI]/g, "I").replace(/[^A-Z0-9₺$€ ]/g, "").trim();
+  const satir = k => { const p = cvPara(k) ? null : (cvFiyat(k) || {}).p; return `<button class="cvr" data-cvsec="${E(k)}"${k === CV[cvUc] ? ' aria-current="true"' : ""}>${cvLogo(k)}<b>${E(cvIsim(k))}</b><small>${p ? fy(p, "USD") : cvPara(k) ? cvAd(k) : ""}</small></button>`; };
+  const uy = k => !a || adUyar(cvPara(k) ? k : cvAd(k).toUpperCase(), a) || cvAd(k) === a;
+  const bol = (ad, l) => l.length ? `<p>${ad}</p>${l.map(satir).join("")}` : "";
+  const hepsi = (liste ? [...liste].sort((x, y) => F[y].v - F[x].v) : POP).filter(s => !takipte(s)).map(s => "s" + s).filter(uy);
+  if (a) hepsi.sort((x, y) => { const s = z => { const c = z.slice(1); return c === a ? 0 : (ADI[c] || "").startsWith(a) ? 1 : c.startsWith(a) ? 2 : 3; }; return s(x) - s(y); });
+  return bol(A.para, ["TRY", "USD", ...(eur ? ["EUR"] : [])].filter(uy)) + bol(T.coin, COIN.map(c => "i" + c.id).filter(uy)) + bol(A.tum, hepsi.slice(0, 60)) || `<div class="bos">${Y.yok}</div>`;
 }
+function cvPencere(u) {
+  kapat(); titre(); cvUc = u;
+  document.body.insertAdjacentHTML("beforeend", `<div class="perde" data-kapat></div><section class="cekme cvp" role="dialog" aria-label="${A.ara}"><div class="cvust"><button class="tutamac" data-kapat aria-label="${T.kapat}"></button><div class="cvara">${BUY}<input id="cvq" type="search" autocomplete="off" autocapitalize="characters" enterkeyhint="done" placeholder="${A.arap}" aria-label="${A.ara}"></div></div><div id="cvl">${cvSonuc("")}</div></section>`);
+  if (tg) tg.BackButton.show();
+  cekKapat($(".cekme")); $("#cvq").focus({ preventScroll: true });
+}
+function cvSec(k) {
+  const o = cvUc === "x" ? "y" : "x"; if (CV[o] === k) CV[o] = CV[cvUc];      // aynı şey iki tarafa seçilirse yer değiştirir
+  CV[cvUc] = k; cvDugmeler(); cvYaz();
+}
+function cvDugmeler() { for (const u of ["x", "y"]) { const b = document.querySelector(`[data-cvac=${u}]`); if (b) b.outerHTML = cvDugme(u); } }
 const cvSay = (n, k) => say(n, n >= 1 || !n ? { maximumFractionDigits: cvPara(k) || n >= 1000 ? 2 : 4 } : { maximumSignificantDigits: 5 });
-EKRAN.cevir = () => kart("", `<div class="cv"><label for="cva">${A.kaynak}</label><div class="gir"><input id="cva" inputmode="decimal" autocomplete="off" aria-label="${A.tutar}" value="${E(CV.a)}"><select id="cvx" aria-label="${A.kaynak}">${cvSecenek(CV.x)}</select></div>` +
-  `<button class="cvd" data-cvd aria-label="${A.degis}">${svg("cevir")}</button><label for="cvy">${A.hedef}</label><div class="gir"><output id="cvs">…</output><select id="cvy" aria-label="${A.hedef}">${cvSecenek(CV.y)}</select></div></div><p class="ipucu" id="cvb"></p><div id="cvk"></div>`);
+EKRAN.cevir = () => kart("", `<div class="cv"><label for="cva">${A.kaynak}</label><div class="gir"><input id="cva" inputmode="decimal" autocomplete="off" aria-label="${A.tutar}" value="${E(CV.a)}">${cvDugme("x")}</div>` +
+  `<button class="cvd" data-cvd aria-label="${A.degis}">${svg("cevir")}</button><label for="cvs">${A.hedef}</label><div class="gir"><output id="cvs">…</output>${cvDugme("y")}</div></div><p class="ipucu" id="cvb"></p><div id="cvk"></div>`);
 function cvYaz() {
   const s = $("#cvs"); if (!s) return;
   const a = cvDolar(CV.x), b = cvDolar(CV.y), n = oku(CV.a), k = [CV.x, CV.y].find(c => !cvPara(c));
@@ -35,11 +57,9 @@ function cvYaz() {
 async function cvAl() {          // açıkken fiyatlar 20 saniyede bir yenilenir
   if (alt !== "cevir" || acik) return; cvYaz();
   if (Date.now() - cvSaat < 2e4) return; cvSaat = Date.now();
-  const once = !!liste && !!eur;
   try { await piyasa(); } catch (e) { cvSaat = 0; return; }
-  if (alt !== "cevir" || acik || !$("#cvx")) return;
-  if (!once) { $("#cvx").innerHTML = cvSecenek(CV.x); $("#cvy").innerHTML = cvSecenek(CV.y); }
-  cvYaz();
+  if (alt !== "cevir" || acik) return;
+  cvYaz(); const l = $("#cvl"); if (l && !$("#cvq").value && !$(".cekme").scrollTop) l.innerHTML = cvSonuc("");
 }
 
 // ---- piyasa listesinde yıldızla takip ----
@@ -92,13 +112,19 @@ document.addEventListener("click", e => {
   const b = e.target.closest("button"); setTimeout(yilBar, 0); if (!b) return; const d = b.dataset;
   if (d.yil) yildiz(d.yil);
   else if ("yilek" in d) gonder({ k: "adl", s: [...SEC].join(".") });
-  else if ("cvd" in d) { titre(); [CV.x, CV.y] = [CV.y, CV.x]; $("#cvx").innerHTML = cvSecenek(CV.x); $("#cvy").innerHTML = cvSecenek(CV.y); cvYaz(); }
+  else if ("cvd" in d) { titre(); [CV.x, CV.y] = [CV.y, CV.x]; cvDugmeler(); cvYaz(); }
+  else if (d.cvac) cvPencere(d.cvac);
+  else if (d.cvsec) { titre(); cvSec(d.cvsec); }
   else if ("kyac" in d) { g.ky = { y: 1, n: "" }; $("#kendi").innerHTML = kendi(); $("#kyuz").focus(); }
   else if (d.kyon) { titre(); g.ky.y = +d.kyon; $("#kendi").querySelectorAll("[data-kyon]").forEach(x => x.setAttribute("aria-pressed", +x.dataset.kyon === g.ky.y)); kyUygula(); }
   else if (d.rap) rapor(d.rap);
 });
+document.addEventListener("keydown", e => {          // klavyedeki Bitti: ilk sonucu seç
+  if (e.key !== "Enter" || e.target.id !== "cvq") return; const b = $("#cvl .cvr"); e.preventDefault();
+  if (b && e.target.value.trim()) { const k = b.dataset.cvsec; kapat(); cvSec(k); } else e.target.blur();
+});
 document.addEventListener("input", e => {
   if (e.target.id === "cva") { CV.a = e.target.value; cvYaz(); }
-  else if (e.target.id === "cvx" || e.target.id === "cvy") { CV[e.target.id[2]] = e.target.value; cvYaz(); }
+  else if (e.target.id === "cvq") { $("#cvl").innerHTML = cvSonuc(e.target.value); $(".cekme").scrollTop = 0; }
   else if (e.target.id === "kyuz") { g.ky.n = e.target.value; kyUygula(); }
 });

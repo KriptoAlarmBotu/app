@@ -110,7 +110,7 @@ const anahtar = c => c.src === "b" ? c.s : c.id ? "i" + c.id : "d" + c.adr;
 const fiyat = c => F[anahtar(c)] || (c.p ? { p: c.p } : null);
 function gorunen() {
   if (!liste) return [];
-  if (aranan) return liste.filter(s => s.includes(aranan)).sort((a, b) => (b === aranan) - (a === aranan) || b.startsWith(aranan) - a.startsWith(aranan) || F[b].v - F[a].v).slice(0, 40);
+  if (aranan) return liste.filter(s => adUyar(s, aranan)).sort((a, b) => (b === aranan) - (a === aranan) || b.startsWith(aranan) - a.startsWith(aranan) || F[b].v - F[a].v).slice(0, 40);
   const l = sirala === "v" ? [...liste] : liste.filter(s => F[s].v > 2e6);
   return l.sort((a, b) => sirala === "v" ? F[b].v - F[a].v : (sirala === "a" ? -1 : 1) * (yz(F[a]) - yz(F[b]))).slice(0, 40);
 }
