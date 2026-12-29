@@ -1,3 +1,4 @@
+html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .eski .fy,.eski .vit b,.eski .yz,.eski .serit small,.eski .iki{opacity:.5}
 .fy,.vit b,.yz{transition:opacity .2s}
 .isw{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:62px 18px 0}
