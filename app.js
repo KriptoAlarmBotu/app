@@ -72,7 +72,7 @@ async function piyasa() {
   const d = await al("/api/v3/ticker/24hr?type=MINI"), sinir = Date.now() - 864e5;
   liste = [];
   for (const r of d) {
-    if (r.symbol === "USDTTRY") kur = +r.lastPrice;
+    if (r.symbol === "USDTTRY") kur = +r.lastPrice; else if (r.symbol === "EURUSDT") eur = +r.lastPrice;
     const s = r.symbol.slice(0, -4);
     if (!r.symbol.endsWith("USDT") || !/^[A-Z0-9]{1,15}$/.test(s) || SABIT.has(s) || !+r.lastPrice || r.closeTime < sinir) continue;
     isle(r); liste.push(s);
@@ -193,9 +193,9 @@ function surukle() {
 function kurCiz() {
   if (g.tur === "o") return gelismisCiz();
   $("#kur").innerHTML = g.tur === "t" ? `<label class="gir"><input id="hedef" inputmode="decimal" autocomplete="off" aria-label="${Y.fiyat}"><span>${para === "TRY" ? "₺" : "$"}</span></label>
-    <div class="hizli">${[-10, -5, 5, 10].map(n => `<button data-kay="${n}" class="${n > 0 ? "art" : "dus"}">${n > 0 ? "+" : "−"}${TR ? "%" + Math.abs(n) : Math.abs(n) + "%"}</button>`).join("")}</div><button class="ana" data-kur></button><p class="ipucu" id="ipucu"></p>`
-    : `<div class="hizli">${[3, 5, 10, 20].map(n => `<button data-yuz="${n}" ${basili(g.yuzde === n)}>${TR ? "%" + n : n + "%"}</button>`).join("")}</div>
-    <div class="hizli">${[["", Y.iki], ["u", Y.yuk1], ["d", Y.dus1]].map(([k, a]) => `<button data-yon="${k}" ${basili(g.yon === k)}>${a}</button>`).join("")}</div><label class="gir kucuk"><input id="yuzkutu" inputmode="decimal" autocomplete="off" placeholder="${Z.kendi}" aria-label="${Z.kendi}" value="${[3, 5, 10, 20].includes(g.yuzde) ? "" : say(g.yuzde)}"><span>%</span></label><button class="ana" data-kur></button><p class="ipucu" id="ipucu"></p>`;
+    ${kayDugme()}<button class="ana" data-kur></button><p class="ipucu" id="ipucu"></p>`
+    : `<div class="hizli">${[3, 5, 10, 25, 50].map(n => `<button data-yuz="${n}" ${basili(g.yuzde === n)}>${TR ? "%" + n : n + "%"}</button>`).join("")}</div>
+    <div class="hizli">${[["", Y.iki], ["u", Y.yuk1], ["d", Y.dus1]].map(([k, a]) => `<button data-yon="${k}" ${basili(g.yon === k)}>${a}</button>`).join("")}</div><label class="gir kucuk"><input id="yuzkutu" inputmode="decimal" autocomplete="off" placeholder="${Z.kendi}" aria-label="${Z.kendi}" value="${[3, 5, 10, 25, 50].includes(g.yuzde) ? "" : say(g.yuzde)}"><span>%</span></label><button class="ana" data-kur></button><p class="ipucu" id="ipucu"></p>`;
   yaz(1);
 }
 const oku = s => { s = s.replace(/[^\d.,]/g, ""); if (TR) s = /,/.test(s) ? s.replace(/\./g, "").replace(",", ".") : /^\d{1,3}(\.\d{3})+$/.test(s) && !/^0/.test(s) ? s.replace(/\./g, "") : s; else s = s.replace(/,/g, ""); return +s || 0; };

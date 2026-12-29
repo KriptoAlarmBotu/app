@@ -12,13 +12,14 @@ const IK = {
   premium: "M5 19h14M5 15.5L3.5 7.5 8.5 11 12 5l3.5 6 5-3.5-1.5 8z", invite: "M5 11.5h14V20H5zM4 7.5h16v4H4zM12 7.5V20M12 7.5c-5 0-4.5-4.5-2.5-4.5S12 7.5 12 7.5s.5-4.5 2.5-4.5S17 7.5 12 7.5",
   help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 16.8v.1", support: "M4 5h16v11h-9l-5 4v-4H4zM8.5 10.5v.1M12 10.5v.1M15.5 10.5v.1",
   suggest: "M9.5 18h5M10.5 21h3M8.5 14a5.8 5.8 0 1 1 7 0c-.7.6-1 1.2-1 2h-5c0-.8-.3-1.4-1-2z", lang: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18",
+  cevir: "M7 4v14M3.5 14.5L7 18l3.5-3.5M17 20V6M13.5 9.5L17 6l3.5 3.5",
   site: "M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1", kanal: "M4 10v4h3l8 4V6l-8 4zM18.5 9c1.5 1.7 1.5 4.3 0 6",
   adm: "M4 7h8M18 7h2M4 17h2M12 17h8M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"
 };
-const RENK = { portfolio: ["#ffb52e", "#ff6a00"], listing: ["#1dff9b", "#00a86b"], summary: ["#ffe11f", "#ff9d00"], premium: ["#ff3df2", "#8b1dff"], invite: ["#ff5f8f", "#e0123f"], help: ["#00eaff", "#0077ff"],
+const RENK = { portfolio: ["#ffb52e", "#ff6a00"], cevir: ["#12e6d0", "#007f9c"], listing: ["#1dff9b", "#00a86b"], summary: ["#ffe11f", "#ff9d00"], premium: ["#ff3df2", "#8b1dff"], invite: ["#ff5f8f", "#e0123f"], help: ["#00eaff", "#0077ff"],
   support: ["#3ddc6a", "#0b8f3f"], suggest: ["#ffd84d", "#e07b00"], lang: ["#4d9bff", "#2b2bff"], site: ["#9aa5ff", "#5a4bff"], kanal: ["#2ec9ff", "#0a6fd6"], adm: ["#8a90b8", "#3c4170"] };
-const KISA = TR ? { portfolio: "Portföy", listing: "Listeleme", summary: "Özet", premium: "Premium", invite: "Davet et", help: "Yardım", support: "Destek", suggest: "Öneri", lang: "Dil", site: "Web sitesi", kanal: "Kanal", adm: "Yönetici" }
-  : { portfolio: "Portfolio", listing: "Listings", summary: "Summary", premium: "Premium", invite: "Invite", help: "Help", support: "Support", suggest: "Ideas", lang: "Language", site: "Website", adm: "Admin" };
+const KISA = TR ? { portfolio: "Portföy", cevir: "Çevirici", listing: "Listeleme", summary: "Raporlar", premium: "Premium", invite: "Davet et", help: "Yardım", support: "Destek", suggest: "Öneri", lang: "Dil", site: "Web sitesi", kanal: "Kanal", adm: "Yönetici" }
+  : { portfolio: "Portfolio", cevir: "Converter", listing: "Listings", summary: "Reports", premium: "Premium", invite: "Invite", help: "Help", support: "Support", suggest: "Ideas", lang: "Language", site: "Website", adm: "Admin" };
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const yuzdeYaz = (n, k = 1) => say(n, { maximumFractionDigits: k });
 
@@ -35,6 +36,7 @@ function koy(h) {
   const e = $("#liste"), t = document.createElement("template"); t.innerHTML = h;
   const a = [...e.children], b = [...t.content.children];
   if (!a.length || a.length !== b.length) e.innerHTML = h; else a.forEach((x, i) => isle2(x, b[i]));
+  yilBar();
 }
 
 // ---- alarma ne kadar kaldı ----
@@ -87,7 +89,7 @@ function govde() {
   if (sekme === 0) return evGovde();
   if (sekme === 1) return COIN.length ? coinListe()
     : `<div class="bos"><strong>${Y.bos1}</strong>${Y.bos1a}<br><button class="ana" data-hizli>${T.yeni}</button></div>`;
-  if (sekme === 2) { if (!liste) return hata ? "" : iskelet(); const g = gorunen(); return (g.length ? g.map(s => satir(s, F[s], kisa(F[s].v), 0, "s" + s)).join("") : "") + dexSonuc(g.length); }
+  if (sekme === 2) { if (!liste) return hata ? "" : iskelet(); const g = gorunen(); return (g.length ? g.map(piyasaSatir).join("") : "") + dexSonuc(g.length); }
   return sekme === 4 ? menuGovde() : alarmGovde();
 }
 const gun = () => { const s = new Date().toLocaleDateString(YER, { weekday: TR ? "long" : "short", day: "numeric", month: TR ? "long" : "short" }); return s[0].toLocaleUpperCase(YER) + s.slice(1); };
@@ -100,7 +102,7 @@ function kabuk() {
   ciz();
 }
 function acilis() { app.classList.remove("acil"); void app.offsetWidth; app.classList.add("acil"); setTimeout(() => app.classList.remove("acil"), 260); }
-function ekranAc(k) { geldi = /^al:/.test(k) && sekme !== 0 ? 3 : sekme === 4 ? geldi : 0; sekme = 4; alt = k; S = {}; onay = null; if (tg) tg.BackButton.show(); kabuk(); acilis(); scrollTo(0, 0); }
+function ekranAc(k) { geldi = /^al:/.test(k) && sekme !== 0 ? 3 : sekme === 4 ? geldi : 0; sekme = 4; alt = k; S = {}; onay = null; if (tg) tg.BackButton.show(); kabuk(); acilis(); scrollTo(0, 0); cvAl(); }
 
 // ---- hızlı alarm çekmecesi ----
 const POP = ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "PEPE", "SUI"];
@@ -152,7 +154,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") geri(); });
 if (/SDK \d+; LOW\)/.test(navigator.userAgent)) document.body.classList.add("hafif");      // Telegram'ın yavaş telefon işareti
 
 if (tg) tg.BackButton.onClick(geri);
-const tazele = () => yenile().then(() => { btcMum(); nabizAl(); miniAl(); });
+const tazele = () => yenile().then(() => { btcMum(); nabizAl(); miniAl(); cvAl(); });
 kabuk(); tazele();
 document.addEventListener("click", () => setTimeout(miniAl, 0));
 setInterval(() => { if (!document.hidden) tazele(); }, 6000);

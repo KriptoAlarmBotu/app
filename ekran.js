@@ -62,7 +62,7 @@ const saat = t => new Date(t * 1e3).toLocaleString(YER, { day: "2-digit", month:
 const kart = (b, i) => `<section class="kart">${b ? `<h3>${b}</h3>` : ""}${i}</section>`;
 const secim = (ad, l, v, s) => `<div class="sec ${s || ""}">${l.map(([k, a]) => `<button data-sec="${ad}" data-v="${k}" ${basili(String(v) === String(k))}>${a}</button>`).join("")}</div>`;
 const kutu = (id, p, v, b, m) => `<label class="gir kucuk"><input id="${id}" ${m === "yazi" ? "" : 'inputmode="decimal"'} autocomplete="off" placeholder="${p}" aria-label="${p}" value="${E(v == null ? "" : v)}"><span>${b || ""}</span></label>`;
-function bildir(m) { const e = document.createElement("div"); e.className = "bildir"; e.setAttribute("role", "status"); e.textContent = m; document.body.append(e); setTimeout(() => e.remove(), 3500); }
+function bildir(m) { document.querySelectorAll(".bildir").forEach(x => x.remove()); const e = document.createElement("div"); e.className = "bildir"; e.setAttribute("role", "status"); e.textContent = m; document.body.append(e); setTimeout(() => e.remove(), 3500); }
 
 // ---- logo ve fiyat yanıp sönmesi ----
 function logo(s, k) {
@@ -160,8 +160,8 @@ const EKRAN = {
   listing() { const s = S.ls = S.ls || new Set(B.l || []);
     return kart("", `<p>${Z.lsa}</p><div class="sec">${Object.entries(BORSA).map(([k, a]) => `<button data-borsa="${k}" ${basili(s.has(k))}>${a}</button>`).join("")}</div>${PRO ? "" : `<p class="ipucu">${Z.lsf}</p>`}<button class="ana" data-is="ls">${Z.kaydet}</button>`); },
   summary() { const v = S.su !== undefined ? S.su : B.s == null ? "" : B.s;
-    return kart("", `<p>${Z.oza}</p>${secim("su", [["", Z.ozk], ...[8, 9, 12, 18, 21].map(h => [h, String(h).padStart(2, "0") + ":00"])], v, "uc")}${PRO ? `<button class="ana" data-is="su">${Z.kaydet}</button><button class="ikinci" data-is="oz">${Z.ozs}</button>` : `<p class="ipucu">${Z.prgerek}</p><button class="ana" data-menu="premium">${Y.gec}</button>`}`); },
-  premium() { const r = [["3", "100"], ["30", Z.sinir], [Z.dk(5), Z.dk(1)], [Z.yok, Z.var], [Z.yok, Z.var]];
+    return raporKart() + kart(A.oz, `<p>${Z.oza}</p>${secim("su", [["", Z.ozk], ...[8, 9, 12, 18, 21].map(h => [h, String(h).padStart(2, "0") + ":00"])], v, "uc")}${PRO ? `<button class="ana" data-is="su">${Z.kaydet}</button><button class="ikinci" data-is="oz">${Z.ozs}</button>` : `<p class="ipucu">${Z.prgerek}</p><button class="ana" data-menu="premium">${Y.gec}</button>`}`) + `<div class="son"></div>`; },
+  premium() { const r = [["3", "100"], ["30", Z.sinir], [Z.dk(5), Z.dk(1)], [Z.yok, Z.var], [Z.yok, Z.var], [A.tab[1], A.tab[2]]];
     return kart("", `<div class="tablo"><span></span><b>${Z.ucr}</b><b>Premium</b>${Z.prt.map((a, i) => `<span>${a}</span><b>${r[i][0]}</b><b>${r[i][1]}</b>`).join("")}</div><button class="ana" data-bot="premium">${PRO ? Z.pruz : Z.pral}</button><p class="ipucu">${Z.prs}</p>`) +
       kart(Z.kod, kutu("kod", "KOD", "", "", "yazi") + `<button class="ikinci" data-is="kod">${Z.kodk}</button>`) + `<div class="son"></div>`; },
   invite: () => kart("", `<p>${Z.dva}</p><p>${Z.dvn(...(B.r || [0, 0]))}</p><button class="ana" data-is="paylas">${Z.dvp}</button><button class="ikinci" data-is="kopya">${Z.dvk}</button>`),
