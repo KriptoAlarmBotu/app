@@ -137,7 +137,7 @@ async function ac(c) {
   app.innerHTML = `<div class="detay${gordu() ? "" : " ogret"}"><div class="bas"><h2><button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>${logo(c.s, c.adr ? c : "")}${E(c.s)}</h2><p id="buyuk"></p><span id="degis"></span></div>
   <div class="grafik" id="grafik"><svg id="svg" preserveAspectRatio="none" aria-hidden="true"></svg><div class="tut" id="tut" role="slider" tabindex="0" aria-label="${Y.fiyat}"><em id="etiket"></em><i><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="#1b1500"><path d="M12 2a2 2 0 0 0-2 2v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2v-5a7 7 0 0 0-5-6.7V4a2 2 0 0 0-2-2zm-2.5 18a2.5 2.5 0 0 0 5 0z"/></svg></i></div><p class="not" id="not" hidden>${Y.graf}</p></div>
   <div class="aralik" id="aralik">${Y.r.map((a, i) => `<button data-ara="${i}" ${basili(!i)}>${a}</button>`).join("")}</div>
-  <div class="tur"><button data-tur="t" aria-pressed="true">${Y.fiyat}</button><button data-tur="p" aria-pressed="false">${Y.yuzde}</button><button data-tur="o" aria-pressed="false">${Z.gelismis}</button></div><div class="kur" id="kur"></div><div id="ek"></div></div>`;
+  <div id="gun"></div><div class="tur"><button data-tur="t" aria-pressed="true">${Y.fiyat}</button><button data-tur="p" aria-pressed="false">${Y.yuzde}</button><button data-tur="o" aria-pressed="false">${Z.gelismis}</button></div><div class="kur" id="kur"></div><div id="ek"></div></div>`;
   ekCiz(); acilis();
   surukle(); guncelle(); kurCiz(); await mumlar();
 }
@@ -154,7 +154,7 @@ async function mumlar() {
 const simdi = () => (fiyat(acik) || {}).p;
 function guncelle() {
   const f = fiyat(acik); if (!f || !$("#buyuk")) return;
-  $("#buyuk").textContent = fy(cev(f.p)); $("#degis").innerHTML = yzH(yz(f));
+  $("#buyuk").textContent = fy(cev(f.p)); $("#degis").innerHTML = yzH(yz(f)); gunAralik();
   if (g.hedef == null && f.p) { g.hedef = yuvarla(f.p * 1.05); olcek(); kurCiz(); }
   if (g.mum && g.mum.length) g.mum[g.mum.length - 1] = f.p;
   cizgi(); yaz();
@@ -168,6 +168,7 @@ function olcek() {
   const p = simdi(); if (!p) return;
   const m = g.mum && g.mum.length ? g.mum : [p], a = Math.min(...m, p), b = Math.max(...m, p), k = Math.max((b - a) * .45, p * .06);
   g.lo = Math.max(0, Math.min(a - k, g.tur === "t" ? g.hedef * .985 : a - k)); g.hi = Math.max(b + k, g.tur === "t" ? g.hedef * 1.015 : 0);
+  for (const x of kurulu()) { const v = x.k === "a" || x.k === "b" ? alDolar(x) : 0; if (v > p * .8 && v < p * 1.2) { g.lo = Math.min(g.lo, v * .985); g.hi = Math.max(g.hi, v * 1.015); } }      // yakındaki kurulu alarmlar da görünsün
 }
 function cizgi() {
   const kap = $("#grafik"); if (!kap || !g.hi) return;
@@ -175,7 +176,7 @@ function cizgi() {
   const d = m.map((v, i) => (i ? "L" : "M") + (i / (m.length - 1) * u).toFixed(1) + " " + y(v).toFixed(1)).join("");
   const yt = y(g.hedef), yp = y(p), s = $("#svg"); s.setAttribute("viewBox", `0 0 ${w} ${h}`);
   s.innerHTML = (g.tur === "t" ? `<rect x="0" y="${Math.min(yt, yp)}" width="${w}" height="${Math.abs(yt - yp)}" fill="#ffe11f" opacity=".1"/>` : "") +
-    `<defs><linearGradient id="alan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00eaff" stop-opacity=".3"/><stop offset="1" stop-color="#ff3df2" stop-opacity="0"/></linearGradient></defs><path d="${d}V${h}H0Z" fill="url(#alan)"/><path d="M0 ${yp}H${w}" stroke="#00eaff" stroke-dasharray="2 6" opacity=".6"/><g class="isik"><path d="${d}" fill="none" stroke="#00eaff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${u}" cy="${yp}" r="5" fill="#fff"/></g>`;
+    `<defs><linearGradient id="alan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00eaff" stop-opacity=".3"/><stop offset="1" stop-color="#ff3df2" stop-opacity="0"/></linearGradient></defs><path d="${d}V${h}H0Z" fill="url(#alan)"/><path d="M0 ${yp}H${w}" stroke="#00eaff" stroke-dasharray="2 6" opacity=".6"/>${alarmCizgi(w, y, yt)}<g class="isik"><path d="${d}" fill="none" stroke="#00eaff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${u}" cy="${yp}" r="5" fill="#fff"/></g>`;
   const t = $("#tut"); t.hidden = g.tur !== "t" || g.hedef == null; t.style.top = yt + "px";
   $("#etiket").textContent = fy(cev(g.hedef)); t.setAttribute("aria-valuetext", fy(cev(g.hedef)));
 }

@@ -51,9 +51,7 @@ function kalan(a) {              // {o: 0-1 doluluk, y: yazı, s: sıra}
 }
 function alarmGovde() {
   if (!ALARM.length) return `<div class="bos"><strong>${Y.bos3}</strong>${Y.bos3a}<br><button class="ana" data-hizli>${T.yeni}</button></div>`;
-  return ALARM.map(a => [a, kalan(a)]).sort((x, y) => (x[1] ? x[1].s : 1e9) - (y[1] ? y[1].s : 1e9)).map(([a, k]) => { const c = COIN.find(x => x.id === a.t); if (!c) return ""; const x = alarmEk(a);
-    return `<button class="alarm" data-al="${a.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><small>${E(alarmNe(a))}</small><u>${E(x)}</u></span><span class="kal">${k ? k.y : ""}<small>${Z.ayar}</small></span></button>`;
-  }).join("") + (V.x ? `<div class="bos">${Y.dahasi(V.x)}</div>` : "");
+  return ALARM.map(a => [a, kalan(a)]).sort((x, y) => (x[1] ? x[1].s : 1e9) - (y[1] ? y[1].s : 1e9)).map(([a, k]) => { const c = COIN.find(x => x.id === a.t); return c ? alarmSatir(a, k, c) : ""; }).join("") + (V.x ? `<div class="bos">${Y.dahasi(V.x)}</div>` : "");
 }
 
 // ---- ana ekran ----
@@ -76,7 +74,7 @@ function evGovde() {
     (yk ? `<button class="vit" data-al="${yk[0].id}"><em>${logo(c.s, "i" + c.id)}${T.yakin}</em><b>${E(c.s)}</b><u>${E(alarmNe(yk[0]))}</u><span class="cub"><i style="width:${Math.max(4, yk[1].o * 100).toFixed(0)}%"></i></span><span class="kal">${yk[1].y}</span></button>`
       : `<button class="vit" data-hizli><em>${T.alarm}</em><b>${ALARM.length ? Y.adet(ALARM.length + (V.x || 0)) : T.ilk}</b><u>${ALARM.length ? "" : T.ilka}</u><span class="kal" style="margin-top:auto">${T.yeni}</span></button>`) +
     (pf.length ? `<button class="vit genis" data-menu="portfolio"><em>${T.pf}</em><b>${fy(cev(t))}</b>${m ? kz(md - m, m) : ""}</button>` : "") + `</div>` +
-    `<div class="serit">${COIN.map(c => coinSimge(c.s, "i" + c.id, fiyat(c))).join("")}<button data-hizli><i class="ekle" aria-hidden="true">+</i><span>${T.ekle}</span></button></div>` +
+    `<div class="serit">${serit()}<button data-hizli><i class="ekle" aria-hidden="true">+</i><span>${T.ekle}</span></button></div><div class="vitrin alti">${nabiz()}</div>` +
     `<div class="simge">${Object.keys(KISA).filter(k => k !== "adm" || B.a).map(k => `<button class="im" data-menu="${k}"><i style="--r1:${RENK[k][0]};--r2:${RENK[k][1]}">${svg(k)}${k === "listing" && (B.l || []).length ? `<s>${B.l.length}</s>` : k === "invite" && (B.r || [0])[0] ? `<s>${B.r[0]}</s>` : ""}</i>${KISA[k]}</button>`).join("")}</div>` + hesapKart();
 }
 function hesapKart() {
@@ -87,7 +85,7 @@ function hesapKart() {
 const iskelet = () => `<div class="isk"></div>`.repeat(8);
 function govde() {
   if (sekme === 0) return evGovde();
-  if (sekme === 1) return COIN.length ? COIN.map(c => { const n = ALARM.filter(a => a.t === c.id).length, f = fiyat(c); return satir(c.s, f, n ? Y.adet(n) : kisa(f && f.v), n, "i" + c.id); }).join("")
+  if (sekme === 1) return COIN.length ? coinListe()
     : `<div class="bos"><strong>${Y.bos1}</strong>${Y.bos1a}<br><button class="ana" data-hizli>${T.yeni}</button></div>`;
   if (sekme === 2) { if (!liste) return hata ? "" : iskelet(); const g = gorunen(); return (g.length ? g.map(s => satir(s, F[s], kisa(F[s].v), 0, "s" + s)).join("") : "") + dexSonuc(g.length); }
   return sekme === 4 ? menuGovde() : alarmGovde();
@@ -154,5 +152,7 @@ addEventListener("keydown", e => { if (e.key === "Escape") geri(); });
 if (/SDK \d+; LOW\)/.test(navigator.userAgent)) document.body.classList.add("hafif");      // Telegram'ın yavaş telefon işareti
 
 if (tg) tg.BackButton.onClick(geri);
-kabuk(); yenile(); btcMum();
-setInterval(() => { if (document.hidden) return; yenile(); btcMum(); }, 6000);
+const tazele = () => yenile().then(() => { btcMum(); nabizAl(); miniAl(); });
+kabuk(); tazele();
+document.addEventListener("click", () => setTimeout(miniAl, 0));
+setInterval(() => { if (!document.hidden) tazele(); }, 6000);
