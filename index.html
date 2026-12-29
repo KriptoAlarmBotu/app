@@ -319,7 +319,8 @@ body:has(.yilbar) .app{padding-bottom:calc(176px + var(--alt))}
 "use strict";
 // Klavye düğmesinden açılınca Telegram initData'yı boş verir; Telegram'da olduğumuzu platformdan anlarız
 const TW = window.Telegram && Telegram.WebApp;
-const tg = TW && (TW.initData || (TW.platform && TW.platform !== "unknown") || window.TelegramWebviewProxy || parent !== window) ? TW : null;
+const WEB = new URLSearchParams(location.search).get("web") === "1";      // web sitesindeki canlı deneme
+const tg = TW && !WEB && (TW.initData || (TW.platform && TW.platform !== "unknown") || window.TelegramWebviewProxy || parent !== window) ? TW : null;
 const BOT = "kripto_nobetci_bot";
 const API = ["https://data-api.binance.vision", "https://api.binance.com"];
 const q = new URLSearchParams(location.search);
@@ -887,6 +888,7 @@ const A = TR ? { cevir: "Çevirici", para: "Para birimi", tum: "Bütün coin'ler
   yil: s => `Add ${s} to my list`, liste: n => n === 1 ? "Add this coin to my list" : `Add ${n} coins to my list`, dolu: n => `Your plan covers up to ${n} coins.`, cok: "Add the ones you picked first, then go on.", zaten: s => `${s} is already on your list. Open the coin to remove it.`,
   kendi: "Type your own percent", art: "Goes up", az: "Goes down", yuzde: "Percent", rap: "Reports", oz: "Daily summary", pr: "Market report", pra: "How BTC and ETH are doing, how many coins are up, and the day's biggest gainers and losers, sent to your chat. None between 00:00 and 08:00 Turkey time.",
   s: { "": "Off", 24: "Daily at 09:00", 168: "Mondays at 09:00", 12: "Every 12 hours", 8: "Every 8 hours", 4: "Every 4 hours", 1: "Every hour" }, sf: "Daily and weekly reports are free. The ones marked ⭐ are for Premium members.", tab: ["Market report", "daily", "hourly"] };
+if (WEB) Z.klavye = TR ? "Bunun için botu Telegram'da aç: @" + BOT : "Open the bot on Telegram to do this: @" + BOT;
 Y.m.cevir = A.cevir; Y.m.summary = A.rap; Z.prt.push(A.tab[0]);
 
 // ---- profilden açılış ----

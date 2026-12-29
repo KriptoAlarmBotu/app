@@ -1,7 +1,8 @@
 "use strict";
 // Klavye düğmesinden açılınca Telegram initData'yı boş verir; Telegram'da olduğumuzu platformdan anlarız
 const TW = window.Telegram && Telegram.WebApp;
-const tg = TW && (TW.initData || (TW.platform && TW.platform !== "unknown") || window.TelegramWebviewProxy || parent !== window) ? TW : null;
+const WEB = new URLSearchParams(location.search).get("web") === "1";      // web sitesindeki canlı deneme
+const tg = TW && !WEB && (TW.initData || (TW.platform && TW.platform !== "unknown") || window.TelegramWebviewProxy || parent !== window) ? TW : null;
 const BOT = "kripto_nobetci_bot";
 const API = ["https://data-api.binance.vision", "https://api.binance.com"];
 const q = new URLSearchParams(location.search);
