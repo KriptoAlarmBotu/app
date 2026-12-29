@@ -44,7 +44,7 @@ const Y = TR ? {
 const COIN = (V.t || []).map(([id, s, src, adr, p]) => ({ id, s, src, adr, p }));
 const ALARM = (V.a || []).map(([id, t, k, v, c, d, r, e, z]) => ({ id, t, k, v, c, d, r, e, z }));
 const F = {}, YOK = new Set();                    // anahtar -> {p, o, h, l, v}
-let kur = 0, para = "USD", sekme = COIN.length ? 1 : 2, sirala = "v", aranan = "", liste = null, acik = null, hata = false;
+let kur = 0, para = "USD", sekme = 0, sirala = "v", aranan = "", liste = null, acik = null, hata = false;
 try { para = localStorage.getItem("para") === "TRY" ? "TRY" : "USD"; } catch (e) {}
 const $ = s => document.querySelector(s), app = $("#app");
 const E = s => String(s).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
@@ -82,7 +82,7 @@ async function yenile() {
   try {
     if (sekme === 2 && !liste) await piyasa();
     else {
-      const s = new Set(COIN.filter(c => c.src === "b").map(c => c.s));
+      const s = new Set([...POP, ...COIN.filter(c => c.src === "b").map(c => c.s)]);
       if (sekme === 2) gorunen().forEach(c => s.add(c));
       if (acik && acik.src === "b") s.add(acik.s);
       const ad = [...s].filter(x => !YOK.has(x)).slice(0, 90);
@@ -118,26 +118,8 @@ function satir(s, f, alt, vurgu, k) {
   return `<button class="satir" data-ac="${E(k)}">${logo(s, k)}<span><b>${E(s)}</b><small${vurgu ? ' class="var"' : ""}>${E(alt)}</small></span><span class="fy${parla(k, f && f.p)}">${fy(cev(f && f.p))}</span>${yzH(yz(f))}</button>`;
 }
 const kisa = n => n == null ? "" : say(n * (para === "TRY" && kur ? kur : 1), { notation: "compact", maximumSignificantDigits: 3 }) + (para === "TRY" ? " ₺ " : " $ ") + Y.hac;
-function govde() {
-  if (sekme === 1) return COIN.length ? COIN.map(c => { const n = ALARM.filter(a => a.t === c.id).length, f = fiyat(c); return satir(c.s, f, n ? Y.adet(n) : kisa(f && f.v), n, "i" + c.id); }).join("")
-    : `<div class="bos"><strong>${Y.bos1}</strong>${Y.bos1a}<br><button class="ana" data-sekme="2">${Y.git}</button></div>`;
-  if (sekme === 2) {
-    if (!liste) return `<div class="bos">${hata ? "" : Y.yuk}</div>`;
-    const g = gorunen();
-    return (g.length ? g.map(s => satir(s, F[s], kisa(F[s].v), 0, "s" + s)).join("") : "") + dexSonuc(g.length);
-  }
-  return sekme === 4 ? menuGovde() : alarmGovde();
-}
-const SIMGE = { portfolio: "💼", listing: "🆕", summary: "☀️", premium: "⭐", invite: "🎁", help: "❓", support: "💬", suggest: "💡", lang: "🌐", site: "🔗", kanal: "📣" };
 const tme = u => tg ? tg.openTelegramLink(u) : open(u, "_blank", "noopener");
 const basili = b => `aria-pressed="${!!b}"`;
-function kabuk() {
-  $("#alt").hidden = false;
-  $("#alt div").innerHTML = [Y.s1, Y.s2, Y.s3, Y.s4].map((a, i) => `<button data-sekme="${i + 1}"${(/^al:/.test(alt) ? 3 : sekme) === i + 1 ? ' aria-current="page"' : ""}>${a}</button>`).join("");
-  app.innerHTML = `<header class="ust"><h1>${sekme === 4 && alt ? altBaslik() : [Y.s1, Y.s2, Y.s3, Y.s4][sekme - 1]}</h1><div class="para"${sekme === 4 ? " hidden" : ""}><button data-para="USD" ${basili(para === "USD")}>$</button><button data-para="TRY" ${basili(para === "TRY")}>₺</button></div></header>` +
-    (sekme === 2 ? `<input class="ara" id="ara" type="search" autocomplete="off" autocapitalize="characters" placeholder="${Y.ara}" aria-label="${Y.ara}" value="${E(aranan)}"><div class="sira" id="sira"></div>` : "") + `<main id="liste"></main>`;
-  ciz();
-}
 function ciz() {
   if (acik || !$("#liste") || (sekme === 4 && $("#liste").innerHTML && alt !== "portfolio")) return;
   const s = $("#sira"); if (s) { s.hidden = !!aranan; s.innerHTML = [["v", Y.hacim], ["a", Y.artan], ["d", Y.azalan]].map(([k, a]) => `<button data-sira="${k}" ${basili(sirala === k)}>${a}</button>`).join(""); }
@@ -147,15 +129,16 @@ function ciz() {
 // ---- coin ekranı: alarm çizgisi ----
 let g = null;                    // {mum, ara, hedef, tur, yuzde, yon, lo, hi}
 const ARA = [["15m", 96, "minute", 15], ["1h", 168, "hour", 1], ["4h", 180, "hour", 4]], AG = { ethereum: "eth", polygon: "polygon_pos", avalanche: "avax" };
+function gordu(y) { try { if (y) localStorage.surukledi = 1; return !!localStorage.surukledi; } catch (e) { return true; } }      // çizgi hareketi ipucu bir kez
 async function ac(c) {
   acik = c; g = { mum: null, ara: 0, tur: "t", yuzde: 5, yon: "", hedef: null };
-  $("#alt").hidden = true; scrollTo(0, 0); alt = null;
+  $("#alt").hidden = true; scrollTo(0, 0);
   if (tg) tg.BackButton.show();
-  app.innerHTML = `<div class="detay">${tg ? "" : `<button class="geri" data-geri>${Y.geri}</button>`}<div class="bas"><h2>${logo(c.s, c.adr ? c : "")}${E(c.s)}</h2><p id="buyuk"></p><span id="degis"></span></div>
+  app.innerHTML = `<div class="detay${gordu() ? "" : " ogret"}"><div class="bas"><h2><button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>${logo(c.s, c.adr ? c : "")}${E(c.s)}</h2><p id="buyuk"></p><span id="degis"></span></div>
   <div class="grafik" id="grafik"><svg id="svg" preserveAspectRatio="none" aria-hidden="true"></svg><div class="tut" id="tut" role="slider" tabindex="0" aria-label="${Y.fiyat}"><em id="etiket"></em><i><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="#1b1500"><path d="M12 2a2 2 0 0 0-2 2v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2v-5a7 7 0 0 0-5-6.7V4a2 2 0 0 0-2-2zm-2.5 18a2.5 2.5 0 0 0 5 0z"/></svg></i></div><p class="not" id="not" hidden>${Y.graf}</p></div>
   <div class="aralik" id="aralik">${Y.r.map((a, i) => `<button data-ara="${i}" ${basili(!i)}>${a}</button>`).join("")}</div>
   <div class="tur"><button data-tur="t" aria-pressed="true">${Y.fiyat}</button><button data-tur="p" aria-pressed="false">${Y.yuzde}</button><button data-tur="o" aria-pressed="false">${Z.gelismis}</button></div><div class="kur" id="kur"></div><div id="ek"></div></div>`;
-  ekCiz();
+  ekCiz(); acilis();
   surukle(); guncelle(); kurCiz(); await mumlar();
 }
 async function mumlar() {
@@ -200,7 +183,7 @@ function surukle() {
   const kap = $("#grafik"); let id = null, son = 0;
   const git = e => { const r = kap.getBoundingClientRect(), o = Math.min(1, Math.max(0, (e.clientY - r.top) / r.height));
     g.hedef = yuvarla(Math.max(g.hi - o * (g.hi - g.lo), simdi() * .01)); const t = Math.round(o * 40); if (t !== son) { son = t; titre(); } cizgi(); yaz(1); };
-  kap.addEventListener("pointerdown", e => { if (g.tur !== "t" || !g.hi) return; id = e.pointerId; kap.setPointerCapture(id); git(e); });
+  kap.addEventListener("pointerdown", e => { if (g.tur !== "t" || !g.hi) return; id = e.pointerId; gordu(1); kap.setPointerCapture(id); git(e); });
   kap.addEventListener("pointermove", e => { if (e.pointerId === id) git(e); });
   const bit = e => { if (e.pointerId === id) { id = null; olcek(); cizgi(); } };
   kap.addEventListener("pointerup", bit); kap.addEventListener("pointercancel", bit);
@@ -234,11 +217,6 @@ function gonder(o) {
   $("#ipucu").textContent = Y.bitti;
   if (tg) { titre("ok"); tg.openTelegramLink(url); setTimeout(() => tg.close(), 400); } else open(url, "_blank", "noopener");
 }
-function geri() {
-  if (acik) { acik = null; g = null; } else if (alt) { alt = null; sekme = geldi; }
-  if (tg && !alt) tg.BackButton.hide();
-  kabuk(); ciz(); scrollTo(0, 0);
-}
 document.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
   if (ekTik(d, b)) return;
@@ -261,4 +239,4 @@ document.addEventListener("input", e => {
   if (e.target.id === "hedef") { const n = oku(e.target.value); if (n) { g.hedef = para === "TRY" ? n / kur : n; olcek(); cizgi(); yaz(); } else $("[data-kur]").disabled = true; }
 });
 addEventListener("resize", () => acik && cizgi());
-if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#070716"); tg.setBackgroundColor("#070716"); tg.disableVerticalSwipes(); } catch (e) {} tg.BackButton.onClick(geri); }
+if (tg) { tg.ready(); tg.expand(); try { tg.setHeaderColor("#070716"); tg.setBackgroundColor("#070716"); tg.disableVerticalSwipes(); } catch (e) {} }

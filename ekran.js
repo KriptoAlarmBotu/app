@@ -57,14 +57,6 @@ const Z = TR ? {
   dsa: "Describe the problem. The reply comes in the bot chat.", ona: "Tell us the feature you want. We read them all.", yazp: "Your message", gonder: "Send", dla: "The bot writes in this language. The app is in Turkish and English.",
   yon1: "Admin", y: ["users", "active", "Premium", "coins", "alerts", "stars"]
 };
-// Listeyi yerinde günceller: sıra aynıysa yalnız değişen yazılar yenilenir, logolar titremez
-function koy(h) {
-  const e = $("#liste"), t = document.createElement("template"); t.innerHTML = h;
-  const a = [...e.children], b = [...t.content.children], ad = x => x.tagName + (x.dataset.ac || x.dataset.al || x.className);
-  if (!a.length || a.length !== b.length || !a.every((x, i) => ad(x) === ad(b[i]))) { e.innerHTML = h; return; }
-  a.forEach((x, i) => { if (!x.dataset.ac && !x.dataset.al) { if (x.outerHTML !== b[i].outerHTML) x.replaceWith(b[i]); return; }
-    const yeni = [...b[i].children]; [...x.children].forEach((c, j) => { if (!c.classList.contains("logo") && c.outerHTML !== yeni[j].outerHTML) c.replaceWith(yeni[j]); }); });
-}
 const kimlik = c => c.id ? { i: c.id } : c.adr ? { h: c.src, w: c.adr } : { s: c.s };
 const saat = t => new Date(t * 1e3).toLocaleString(YER, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const kart = (b, i) => `<section class="kart">${b ? `<h3>${b}</h3>` : ""}${i}</section>`;
@@ -76,7 +68,7 @@ function bildir(m) { const e = document.createElement("div"); e.className = "bil
 function logo(s, k) {
   const c = k && typeof k === "object" ? k : /^i/.test(k) ? COIN.find(x => "i" + x.id === k) : /^d/.test(k) ? DEX[+k.slice(1)] : null;
   const u = c && c.adr ? `https://dd.dexscreener.com/ds-data/tokens/${encodeURIComponent(c.src)}/${encodeURIComponent(c.adr)}.png?size=lg` : `https://icon.gateimg.com/images/coin_icon/64/${encodeURIComponent(String(s).toLowerCase())}.png`;
-  return `<i class="logo" aria-hidden="true" style="font-style:normal">${E(String(s)[0] || "?")}<img src="${E(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></i>`;
+  return `<i class="logo" data-l="${E(k && k.adr || k || s)}" aria-hidden="true" style="font-style:normal">${E(String(s)[0] || "?")}<img src="${E(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></i>`;
 }
 function parla(k, p) { const o = ONCE[k]; if (p) ONCE[k] = p; return !o || !p || o === p ? "" : p > o ? " yuk" : " dusu"; }
 
@@ -112,12 +104,6 @@ document.addEventListener("input", e => {
 // ---- alarmlar ----
 const alarmNe = a => Z.ks[a.k] ? Z.ks[a.k](say(a.v)) : a.k === "p" ? (TR ? `%${say(a.v)} ${Y.p[a.d || ""]}` : `${Y.p[a.d || ""]} ${say(a.v)}%`) : !Y.yon[a.k] ? Y.diger : TR ? `${fy(a.v, a.c || "USD")} ${Y.yon[a.k]}` : `${Y.yon[a.k]} ${fy(a.v, a.c || "USD")}`;
 const alarmEk = a => [a.z ? Z.suskun(saat(a.z)) : "", a.r ? Z.her : "", a.e ? Z.kadar(saat(a.e)) : "", (B.n || {})[a.id] || ""].filter(Boolean).join(", ");
-function alarmGovde() {
-  if (!ALARM.length) return `<div class="bos"><strong>${Y.bos3}</strong>${Y.bos3a}<br><button class="ana" data-sekme="2">${Y.git}</button></div>`;
-  return ALARM.map(a => { const c = COIN.find(x => x.id === a.t); if (!c) return ""; const x = alarmEk(a);
-    return `<button class="alarm" data-al="${a.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><small>${E(alarmNe(a))}</small>${x ? `<u>${E(x)}</u>` : ""}</span><em>${Z.ayar}</em></button>`;
-  }).join("") + (V.x ? `<div class="bos">${Y.dahasi(V.x)}</div>` : "");
-}
 let S = {};                      // açık ekrandaki seçimler
 function alarmAyar(id) {
   const a = ALARM.find(x => x.id === id); if (!a) return "";
@@ -159,12 +145,7 @@ const kz = (d, c) => `<span class="${d >= 0 ? "art" : "dus"}">${d >= 0 ? "+" : "
 const pfSatir = (h, p) => `<p>${Z.deger}: <b>${fy(cev(h[0] * p))}</b></p>${h[1] ? `<p>${Z.kz}: ${kz(h[0] * (p - h[1]), h[0] * h[1])}</p>` : ""}`;
 
 // ---- menü ----
-function menuGovde() {
-  if (alt) return /^al:/.test(alt) ? alarmAyar(+alt.slice(3)) : (EKRAN[alt] || (() => ""))();
-  const h = V.p, o = (a, n, m) => `<div class="olcu"><span>${a}</span><i style="--d:${Math.min(100, n / m * 100)}%"></i><b>${m > 9999 ? say(n) : say(n) + " / " + say(m)}</b></div>`;
-  return (h ? `<section class="hesap"><strong>${h[0] ? (h[0] > 32e8 || h[0] - Date.now() / 1e3 > 3e8 ? "Premium" : Y.pre(new Date(h[0] * 1e3).toLocaleDateString(YER))) : Y.ucr}</strong>${o(Y.coin, COIN.length, h[1])}${o(Y.alarm, ALARM.length + (V.x || 0), h[2])}<p class="ipucu">${Y.dk(h[3])}</p>${h[0] ? "" : `<button class="ana" data-menu="premium">${Y.gec}</button>`}</section>` : "") +
-    `<div class="menu">${Object.entries(Y.m).map(([k, a]) => `<button data-menu="${k}"><span aria-hidden="true">${SIMGE[k]}</span>${a}</button>`).join("")}${B.a ? `<button data-menu="adm"><span aria-hidden="true">🛠</span>${Z.yon1}</button>` : ""}</div>`;
-}
+const menuGovde = () => /^al:/.test(alt) ? alarmAyar(+alt.slice(3)) : (EKRAN[alt] || (() => ""))();
 const altBaslik = () => /^al:/.test(alt) ? Z.ayar : alt === "adm" ? Z.yon1 : Y.m[alt] || Y.s4;
 const yazEkran = (n, a) => () => kart("", `<p>${a}</p><textarea id="yazi" maxlength="1500" placeholder="${Z.yazp}" aria-label="${Z.yazp}"></textarea><button class="ana" data-is="yaz" data-n="${n}">${Z.gonder}</button>`);
 const link = () => `https://t.me/${BOT}?start=ref_${B.u}`;
@@ -202,15 +183,14 @@ function menu(k) {
   if (k === "kanal") return tme("https://t.me/kriptofiyatalarmi");
   if (!K && ["portfolio", "listing", "summary", "invite"].includes(k)) return botta(k);     // kişisel bilgi gelmediyse sohbette aç
   if (acik) { acik = null; g = null; }
-  sekme = 4; ekranAc(k);
+  ekranAc(k);
 }
 function botta(k) { if (KLAVYE) tg.sendData(JSON.stringify({ k: "m", n: k })); else { tme(`https://t.me/${BOT}?start=mn_${k}`); if (tg) setTimeout(() => tg.close(), 400); } }
-function ekranAc(k) { geldi = /^al:/.test(k) ? 3 : 4; alt = k; S = {}; onay = null; if (tg) tg.BackButton.show(); kabuk(); if (!tg) $("#liste").insertAdjacentHTML("afterbegin", `<button class="geri" data-geri>${Y.geri}</button>`); scrollTo(0, 0); }
 function tekrar() { const y = scrollY, n = $("#alnot"); if (n) S.n = n.value; $("#liste").innerHTML = menuGovde(); scrollTo(0, y); }
 const deger = id => ($("#" + id) || { value: "" }).value.trim();
 async function kopyala(m, n) { try { await navigator.clipboard.writeText(m); } catch (e) { const t = document.createElement("textarea"); t.value = m; document.body.append(t); t.select(); document.execCommand("copy"); t.remove(); } bildir(n); titre("ok"); }
 function ekTik(d, b) {           // bu dosyanın düğmeleri; işlediyse true
-  if (d.al) { sekme = 4; ekranAc("al:" + d.al); return true; }
+  if (d.al) { ekranAc("al:" + d.al); return true; }
   if (d.sec) { titre(); if (d.sec === "lg") { gonder({ k: "lg", c: d.v }); return true; } S[d.sec] = d.v; tekrar(); return true; }
   if (d.borsa) { titre(); const s = S.ls; if (s.has(d.borsa)) s.delete(d.borsa); else { if (!PRO) s.clear(); s.add(d.borsa); } tekrar(); return true; }
   if (d.gne) { titre(); g.ne = d.gne; g.nx = +d.ilk; gelismisCiz(); return true; }
@@ -243,5 +223,3 @@ function ekTik(d, b) {           // bu dosyanın düğmeleri; işlediyse true
   else if (i === "rehber") { const u = "https://kriptoalarmbotu.netlify.app/" + (TR ? "rehber/telegram-kripto-fiyat-alarmi-nasil-kurulur/" : "en/guides/how-to-set-a-crypto-price-alert-on-telegram/"); tg ? tg.openLink(u) : open(u, "_blank", "noopener"); }
   return true;
 }
-kabuk(); yenile();
-setInterval(() => document.hidden || yenile(), 6000);

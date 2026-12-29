@@ -1,0 +1,69 @@
+:root{--alt:max(10px,env(safe-area-inset-bottom),var(--tg-safe-area-inset-bottom,0px))}
+.app{padding-top:var(--tg-content-safe-area-inset-top,0px);padding-bottom:calc(104px + var(--alt))}
+.ust{padding:14px 18px 8px}
+.ust h1{font-size:25px}
+.geriok{display:grid;place-items:center;width:44px;height:44px;margin:-6px -4px -6px -10px;color:var(--fiyat)}
+.geriok svg,.dock svg,.im svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.dock{inset:auto 0 var(--alt);padding:0 12px;background:none;border:0;pointer-events:none}
+.dock div{pointer-events:auto;align-items:center;padding:6px 6px;border-radius:28px;background:#161842;border:1px solid #3b3f8c;box-shadow:0 10px 34px #000c,0 0 26px #00eaff22}
+.dock::before{content:"";position:absolute;inset:-26px 0 calc(-1*var(--alt));z-index:-1;background:linear-gradient(#07071600,#070716 55%)}
+.dock button{display:grid;justify-items:center;gap:3px;height:58px;margin:0;padding:6px 0 0;border:0;border-radius:20px;font-size:12.5px;line-height:1.2;white-space:nowrap}
+.dock [aria-current=page]{color:var(--fiyat);background:#00eaff1f;box-shadow:none;text-shadow:none}
+.dock .arti{flex:none;width:58px;margin:0 4px;padding:0;place-content:center;border-radius:20px;color:#1b1500;background:var(--alarm);box-shadow:0 0 24px #ffe11f88}
+.dock .arti svg{width:30px;height:30px;stroke-width:2.6}
+.vitrin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 18px 0}
+.vit{display:flex;flex-direction:column;min-height:148px;padding:14px;text-align:left;border-radius:24px;border:1px solid #30346f;background:#12143af0;overflow:hidden}
+.vit:active,.im:active i{transform:scale(.96)}
+.vit.genis{grid-column:1/-1;min-height:0}
+.vit em{display:flex;align-items:center;gap:8px;font-style:normal;color:var(--soluk);font-size:15px;font-weight:600;line-height:1.2}
+.vit .logo{width:26px;height:26px;font-size:12px}
+.vit b{margin-top:6px;font-size:25px;font-weight:800;line-height:1.15;letter-spacing:-.01em}
+.vit u{margin-bottom:8px;text-decoration:none;font-size:15px;color:var(--soluk)}
+.vit .yz{text-align:left;font-size:16px}
+.vit svg.cz{display:block;width:calc(100% + 28px);height:44px;margin:auto -14px -14px}
+.vit .cub{height:8px;margin-top:auto;border-radius:9px;background:var(--cizgi);overflow:hidden}
+.vit .cub i{display:block;height:100%;border-radius:9px;background:var(--alarm);box-shadow:0 0 12px var(--alarm)}
+.vit .kal{margin-top:7px;color:var(--alarm);font-weight:600;font-size:16px}
+.serit{display:flex;gap:6px;overflow-x:auto;padding:16px 14px 2px;scrollbar-width:none}
+.serit::-webkit-scrollbar{display:none}
+.serit button{flex:none;width:72px;display:grid;justify-items:center;gap:4px;align-content:start;font-size:14px;font-weight:600}
+.serit .logo{width:50px;height:50px;font-size:20px;box-shadow:0 0 0 2px var(--gece),0 0 0 4px var(--h,#30346f)}
+.serit small{font-size:13px;font-weight:600}
+.ekle{display:grid;place-items:center;width:50px;height:50px;border-radius:50%;border:2px dashed #4a4fa3;color:var(--fiyat);font-size:26px;font-style:normal;line-height:1}
+.simge{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 4px;padding:18px 12px 4px}
+.im{position:relative;display:grid;justify-items:center;align-content:start;gap:6px;font-size:14px;line-height:1.15;text-align:center}
+.im i{position:relative;display:grid;place-items:center;width:60px;height:60px;border-radius:17px;color:#fff;background:linear-gradient(150deg,var(--r1),var(--r2));box-shadow:0 6px 18px #0009,inset 0 1px 0 #ffffff55;transition:transform .12s}
+.im svg{width:30px;height:30px}
+.im s{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--dus);color:#fff;font-size:13px;font-weight:800;font-style:normal;line-height:22px;text-decoration:none}
+.hesap{margin-top:18px}
+.alarm .kal{color:var(--fiyat);font-weight:600;font-size:16px;text-align:right}
+.alarm .kal small{display:block;color:var(--soluk);font-size:13px;font-weight:400}
+.isk{height:64px;border-bottom:1px solid var(--cizgi);background:linear-gradient(90deg,#10112e 20%,#20235c 50%,#10112e 80%) 0/300% 100%;animation:isk 1.3s linear infinite}
+@keyframes isk{from{background-position:100% 0}to{background-position:0 0}}
+.perde{position:fixed;inset:0;z-index:8;background:#04040fb8;animation:sol .18s}
+.cekme{position:fixed;inset:auto 0 0;z-index:9;max-width:560px;max-height:82%;margin:0 auto;overflow:auto;padding:10px 0 calc(18px + var(--alt));border-radius:26px 26px 0 0;background:#12143a;border-top:1px solid #3b3f8c;box-shadow:0 -12px 40px #000c;animation:yuksel .22s cubic-bezier(.2,.8,.2,1)}
+.cekme::before{content:"";display:block;width:42px;height:5px;margin:0 auto 12px;border-radius:9px;background:#4a4fa3}
+.cekme h2{padding:0 18px;font-size:22px;font-weight:800}
+.cekme .serit{flex-wrap:wrap;gap:14px 0;padding:16px 10px 6px}
+.cekme .serit button{width:25%}
+.cekme p{padding:12px 18px 0;color:var(--soluk);font-weight:600}
+.cekme .ikinci{width:calc(100% - 36px);margin:14px 18px 0}
+@keyframes sol{from{opacity:0}}
+@keyframes yuksel{from{transform:translateY(60%)}}
+@keyframes acil{from{opacity:0;transform:scale(.86)}}
+.acil .bas,.acil .grafik,.acil #liste{animation:acil .2s cubic-bezier(.2,.8,.2,1);transform-origin:var(--ox,50%) var(--oy,40%)}
+.detay{padding:10px 0 calc(84px + var(--alt))}
+.bas{position:relative}
+.bas h2{margin-bottom:2px}
+.grafik{height:clamp(190px,36vh,300px)}
+.kur .ana[data-kur]{position:fixed;left:max(18px,calc(50% - 262px));right:max(18px,calc(50% - 262px));bottom:calc(6px + var(--alt));z-index:4;width:auto;margin:0;border-radius:18px;box-shadow:0 0 0 14px #070716e6,0 0 30px 10px #070716,0 0 26px #ffe11f66}
+.ana{border-radius:16px}.ikinci{border-radius:14px}
+.kart{border-radius:22px}
+.ogret .tut{animation:ogret 1.5s .5s ease-in-out 1}
+@keyframes ogret{25%{transform:translateY(-16px)}65%{transform:translateY(16px)}}
+.bildir{bottom:calc(96px + var(--alt))}
+.hafif *{text-shadow:none!important;animation:none!important}
+.hafif .isik{filter:none}
+@media (max-width:350px){.im i{width:54px;height:54px}.im{font-size:13px}.vit b{font-size:22px}.dock button{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.acil *,.perde,.cekme,.ogret .tut,.isk{animation:none}}
+.app:has(+.dock[hidden]){padding-bottom:var(--alt)}
