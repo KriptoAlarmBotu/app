@@ -1,9 +1,9 @@
 "use strict";
 // Telefon görünümü: ana ekran (widget'lar, coin şeridi, uygulama simgeleri), alt dock ve hızlı alarm çekmecesi.
 const T = TR ? { ev: "Ana ekran", coin: "Coin'lerim", yeni: "Alarm kur", piyasa: "Piyasa", alarm: "Alarmlarım", yakin: "En yakın alarm", ilk: "İlk alarmını kur", ilka: "Coin seç, çizgiyi sürükle.",
-  kaldi: n => `%${n} kaldı`, suan: "şu an", hangi: "Hangi coin için?", senin: "Coin'lerin", populer: "Popüler", ara: "Başka coin ara", ekle: "Ekle", pf: "Portföyüm", listen: "Listen boş", geri: "Geri" }
+  kaldi: n => `%${n} kaldı`, suan: "şu an", hangi: "Hangi coin için?", senin: "Coin'lerin", populer: "Popüler", ara: "Başka coin ara", ekle: "Ekle", pf: "Portföyüm", listen: "Listen boş", geri: "Geri", kapat: "Kapat" }
   : { ev: "Home", coin: "My coins", yeni: "New alert", piyasa: "Market", alarm: "Alerts", yakin: "Closest alert", ilk: "Set your first alert", ilka: "Pick a coin, drag the line.",
-  kaldi: n => `${n}% to go`, suan: "now", hangi: "Which coin?", senin: "Your coins", populer: "Popular", ara: "Search another coin", ekle: "Add", pf: "My portfolio", listen: "Your list is empty", geri: "Back" };
+  kaldi: n => `${n}% to go`, suan: "now", hangi: "Which coin?", senin: "Your coins", populer: "Popular", ara: "Search another coin", ekle: "Add", pf: "My portfolio", listen: "Your list is empty", geri: "Back", kapat: "Close" };
 const IK = {
   ev: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", coin: "M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6L3.4 9.8l6-.8z", arti: "M12 5v14M5 12h14", piyasa: "M4 20h16M7 16v-5M12 16V5M17 16V9",
   alarm: "M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21.5h4", geri: "M15 5l-7 7 7 7",
@@ -67,7 +67,7 @@ function kivilcim(m) {
   const a = Math.min(...m), b = Math.max(...m), r = m[m.length - 1] >= m[0] ? "#1dff9b" : "#ff4570", d = m.map((v, i) => `${i ? "L" : "M"}${(i / (m.length - 1) * 160).toFixed(1)} ${(38 - (v - a) / (b - a || 1) * 32).toFixed(1)}`).join("");
   return `<svg class="cz" viewBox="0 0 160 44" preserveAspectRatio="none" aria-hidden="true"><path d="${d}V44H0Z" fill="${r}" opacity=".16"/><path d="${d}" fill="none" stroke="${r}" stroke-width="2.5" vector-effect="non-scaling-stroke"/></svg>`;
 }
-const coinSimge = (s, k, f) => { const y = yz(f); return `<button data-ac="${E(k)}" style="--h:${y == null ? "#30346f" : y >= 0 ? "#1dff9b" : "#ff4570"}">${logo(s, k)}<span>${E(s.slice(0, 8))}</span><small class="${y == null ? "" : y >= 0 ? "art" : "dus"}">${y == null ? "" : (y >= 0 ? "+" : "−") + (TR ? "%" : "") + yuzdeYaz(Math.abs(y)) + (TR ? "" : "%")}</small></button>`; };
+const coinSimge = (s, k, f) => { let y = yz(f); if (y != null && Math.abs(y) < .05) y = 0; return `<button data-ac="${E(k)}" style="--h:${y == null ? "#30346f" : y >= 0 ? "#1dff9b" : "#ff4570"}">${logo(s, k)}<span>${E(s.slice(0, 8))}</span><small class="${y == null ? "" : y >= 0 ? "art" : "dus"}">${y == null ? "" : (y > 0 ? "+" : y < 0 ? "−" : "") + (TR ? "%" : "") + yuzdeYaz(Math.abs(y)) + (TR ? "" : "%")}</small></button>`; };
 function evGovde() {
   const b = F.BTC, yk = ALARM.map(a => [a, kalan(a)]).filter(x => x[1]).sort((x, y) => x[1].s - y[1].s)[0], pf = COIN.filter(c => (B.f || {})[c.id]);
   let t = 0, m = 0, md = 0; for (const c of pf) { const h = B.f[c.id], p = (fiyat(c) || {}).p; if (p) { t += h[0] * p; if (h[1]) { m += h[0] * h[1]; md += h[0] * p; } } }
@@ -109,8 +109,30 @@ const POP = ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "PEPE", "SUI"];
 function cekmece() {
   kapat(); titre();
   const s = COIN.slice(0, 12), p = POP.filter(x => !COIN.some(c => c.src === "b" && c.s === x));
-  document.body.insertAdjacentHTML("beforeend", `<div class="perde" data-kapat></div><section class="cekme" role="dialog" aria-label="${T.hangi}"><h2>${T.hangi}</h2>${s.length ? `<p>${T.senin}</p><div class="serit">${s.map(c => coinSimge(c.s, "i" + c.id, fiyat(c))).join("")}</div>` : ""}${p.length ? `<p>${T.populer}</p><div class="serit">${p.map(x => coinSimge(x, "s" + x, F[x])).join("")}</div>` : ""}<button class="ikinci" data-ara2>${T.ara}</button></section>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="perde" data-kapat></div><section class="cekme" role="dialog" aria-label="${T.hangi}"><button class="tutamac" data-kapat aria-label="${T.kapat}"></button><h2>${T.hangi}</h2>${s.length ? `<p>${T.senin}</p><div class="serit">${s.map(c => coinSimge(c.s, "i" + c.id, fiyat(c))).join("")}</div>` : ""}${p.length ? `<p>${T.populer}</p><div class="serit">${p.map(x => coinSimge(x, "s" + x, F[x])).join("")}</div>` : ""}<button class="ikinci" data-ara2>${T.ara}</button></section>`);
   if (tg) tg.BackButton.show();
+  cekKapat($(".cekme"));
+}
+// Çekmeceyi aşağı çekerek kapatma: içerik en üstteyken nereden tutulursa tutulsun çalışır
+function cekKapat(c) {
+  let y0 = null, dy = 0, t0 = 0;
+  c.addEventListener("touchstart", e => { y0 = e.touches.length === 1 && c.scrollTop <= 0 ? e.touches[0].clientY : null; dy = 0; t0 = Date.now(); }, { passive: true });
+  c.addEventListener("touchmove", e => {
+    if (y0 === null) return;
+    dy = e.touches[0].clientY - y0;
+    if (dy < -6) { y0 = null; c.style.transform = ""; $(".perde").style.opacity = ""; return; }          // yukarı: olağan kaydırma
+    if (dy < 6) return;
+    e.preventDefault(); c.style.animation = "none"; c.style.transition = "none"; c.style.transform = `translateY(${dy}px)`;
+    $(".perde").style.opacity = Math.max(.15, 1 - dy / c.offsetHeight);
+  }, { passive: false });
+  const bit = () => {
+    if (y0 === null) return; y0 = null;
+    if (dy < 6) return;
+    c.style.transition = "transform .18s ease-out";
+    if (dy > 90 || dy > 30 && dy / (Date.now() - t0) > .5) { titre(); c.style.transform = "translateY(105%)"; setTimeout(kapat, 170); }
+    else { c.style.transform = ""; $(".perde").style.opacity = ""; }
+  };
+  c.addEventListener("touchend", bit); c.addEventListener("touchcancel", bit);
 }
 function kapat() { const c = $(".cekme"); if (!c) return false; c.remove(); $(".perde").remove(); if (tg && !acik && !alt) tg.BackButton.hide(); return true; }
 function geri() {
