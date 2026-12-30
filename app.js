@@ -81,6 +81,9 @@ async function al(yol) {
 }
 const isle = r => { F[r.symbol.slice(0, -4)] = { p: +r.lastPrice, o: +r.openPrice, h: +r.highPrice, l: +r.lowPrice, v: +r.quoteVolume }; };
 const SABIT = new Set(["USDC", "FDUSD", "TUSD", "USDP", "DAI", "EUR", "AEUR", "EURI", "USDE", "USD1", "XUSD", "BFUSD", "RLUSD", "USDS", "BUSD"]);
+// Piyasa listesinde yalnız büyük coin'ler: 24 saatlik hacmi bunun altındakiler listelenmez.
+// Arama bundan etkilenmez, aranan her coin bulunur.
+const BUYUK = 5e7;
 async function piyasa() {
   const d = await al("/api/v3/ticker/24hr?type=MINI"), sinir = Date.now() - 864e5;
   liste = []; liTaze = true;
@@ -124,7 +127,8 @@ const fiyat = c => F[anahtar(c)] || (c.p ? { p: c.p } : null);
 function gorunen() {
   if (!liste) return [];
   if (aranan) return liste.filter(s => adUyar(s, aranan)).sort((a, b) => (b === aranan) - (a === aranan) || b.startsWith(aranan) - a.startsWith(aranan) || F[b].v - F[a].v).slice(0, 40);
-  const l = sirala === "v" ? [...liste] : liste.filter(s => F[s].v > 2e6);
+  let l = liste.filter(s => F[s].v >= BUYUK);
+  if (l.length < 10) l = sirala === "v" ? [...liste] : liste.filter(s => F[s].v > 2e6);   // veri eksikse eski davranış
   return l.sort((a, b) => sirala === "v" ? F[b].v - F[a].v : (sirala === "a" ? -1 : 1) * (yz(F[a]) - yz(F[b]))).slice(0, 40);
 }
 function satir(s, f, alt, vurgu, k) {
