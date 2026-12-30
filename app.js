@@ -15,8 +15,16 @@ const V = (() => { try {
 } catch (e) { return {}; } })();
 const KLAVYE = q.get("m") === "k" && !!tg;              // klavye düğmesinden açıldı: istek doğrudan bota gider
 const dil = V.l || q.get("l") || (tg && tg.initDataUnsafe.user || {}).language_code || navigator.language || "tr";
-const TR = dil.startsWith("tr"), YER = TR ? "tr-TR" : "en-US";
-document.documentElement.lang = TR ? "tr" : "en";
+const TR = dil.startsWith("tr");
+const DK = (dil.split(/[-_]/)[0] || "en").toLowerCase();        // iki harfli dil kodu
+const CEV = (!TR && typeof UYG !== "undefined" && UYG[DK]) || null;   // uygulama çevirisi; yoksa İngilizce kalır
+const YER = TR ? "tr-TR" : CEV ? DK : "en-US";                  // sayı ve tarih biçimi
+/** Çeviriyi İngilizce metinlerin üstüne yazar; çevrilmemiş anahtar İngilizce kalır. */
+const kat = (o, y) => { for (const k in (y || {})) { const v = y[k];
+    if (v && typeof v === "object" && !Array.isArray(v) && o[k] && typeof o[k] === "object" && !Array.isArray(o[k])) Object.assign(o[k], v);
+    else o[k] = v; } return o; };
+document.documentElement.lang = TR ? "tr" : CEV ? DK : "en";
+if (CEV && (DK === "ar" || DK === "fa")) document.documentElement.dir = "rtl";
 const Y = TR ? {
   s4: "Menü", ucr: "Ücretsiz plan", pre: t => `Premium, ${t} tarihine kadar`, dk: n => `Fiyatların ${n} dakikada bir kontrol edilir.`, coin: "Coin", alarm: "Alarm", gec: "Premium'a geç",
   m: { portfolio: "Portföyüm", listing: "Listeleme alarmı", summary: "Günlük özet", premium: "Premium", invite: "Arkadaşını davet et", help: "Nasıl kullanılır", support: "Destek", suggest: "Öneri gönder", lang: "Dil değiştir", site: "Web sitesi", kanal: "Kanalımız" },
@@ -44,6 +52,7 @@ const Y = TR ? {
   adet: n => n + (n === 1 ? " alert" : " alerts"), hac: "volume", sil: "Delete", r: ["24 hours", "7 days", "30 days"], graf: "No chart for this coin. Type a price to set an alert.",
   dahasi: n => `${n} more alerts are in the bot, under My alerts.`, yon: { a: "goes above", b: "falls below" }, p: { u: "rises", d: "drops", "": "moves" }, diger: "custom alert", bitti: "Tap Start in the bot chat to set the alert."
 };
+if (CEV) kat(Y, CEV.Y);
 // Kullanıcının coin'leri: {id, s, src, adr, p}; alarmları: {id, t, k, v, c, d}
 const COIN = (V.t || []).map(([id, s, src, adr, p]) => ({ id, s, src, adr, p }));
 const ALARM = (V.a || []).map(([id, t, k, v, c, d, r, e, z]) => ({ id, t, k, v, c, d, r, e, z }));

@@ -11,7 +11,7 @@ const K = (() => { try {
 } catch (e) { return null; } })();
 const PRO = !!(V.p && V.p[0]), B = K || {};
 const BORSA = { binance: "Binance", btcturk: "BtcTurk", okx: "OKX", kucoin: "KuCoin", gate: "Gate.io", bitget: "Bitget", mexc: "MEXC", htx: "HTX" };
-const DIL = { tr: "Türkçe", en: "English", ru: "Русский", uk: "Українська", es: "Español", pt: "Português", de: "Deutsch", fr: "Français", id: "Indonesia", vi: "Tiếng Việt", ar: "العربية", fa: "فارسی" };
+const DIL = { tr: "Türkçe", en: "English", ru: "Русский", uk: "Українська", es: "Español", pt: "Português", de: "Deutsch", fr: "Français", it: "Italiano", pl: "Polski", nl: "Nederlands", ro: "Română", el: "Ελληνικά", cs: "Čeština", sv: "Svenska", hu: "Magyar", id: "Indonesia", vi: "Tiếng Việt", ar: "العربية", fa: "فارسی" };
 const Z = TR ? {
   gelismis: "Gelişmiş", kendi: "Kendi yüzdeni yaz", klavye: "Bunun için uygulamayı bot sohbetindeki mavi Uygulama düğmesinden aç.", uzun: "Not uzun geldi, biraz kısalt.", kop: "Metnin kopyalandı. Sohbette Başlat'a bas, sonra yapıştırıp gönder.",
   dex: "Diğer borsalar ve DEX", dexu: "Aynı adla sahte coin'ler olabilir. Emin değilsen kontrat adresini yapıştır.", ariyor: "Aranıyor…", botta: "Botta ara",
@@ -28,12 +28,12 @@ const Z = TR ? {
   lsa: "Seçtiğin borsada yeni bir coin işleme açılınca haber veririm.", lsf: "Ücretsiz planda 1 borsa seçebilirsin, Premium'da hepsini.",
   oza: "Her gün seçtiğin saatte coin'lerinin fiyatını ve değişimini gönderirim.", ozk: "Kapalı", ozs: "Şimdi gönder", prgerek: "Bu özellik Premium üyelere özel.",
   prt: ["Coin", "Alarm", "Fiyat kontrolü", "Analiz ve gelişmiş alarm", "Günlük özet"], sinir: "sınırsız", dk: n => n + " dk", yok: "yok", var: "var", ucr: "Ücretsiz",
-  pral: "100 Yıldız ile 30 gün Premium", pruz: "30 gün uzat (100 Yıldız)", prs: "Ödeme ekranı bot sohbetinde açılır. Telegram Yıldızı ile ödenir, otomatik yenilenmez.", kod: "Premium kodun var mı?", kodk: "Kodu kullan",
+  pral: "100 Yıldız ile 30 gün Premium", pruz: "30 gün uzat (100 Yıldız)", prs: "Ödeme ekranı bot sohbetinde açılır. Telegram Yıldızı ile ödenir, otomatik yenilenmez.", kod: "Premium kodun var mı?", kodk: "Kodu kullan", kody: "KOD",
   dva: "Linkinden gelen arkadaşın ilk coin'ini ekleyince ikiniz de 3 gün Premium kazanırsınız.", dvn: (n, r) => `Linkinle gelen: ${n}. Hediye kazandıran: ${r}.`, dvp: "Arkadaşına gönder", dvk: "Linki kopyala", dvo: "Link kopyalandı",
   dvm: "Kripto fiyat alarmlarımı bu botla kuruyorum, ücretsiz deneyebilirsin 👇",
   yrd: ["Piyasa'dan bir coin seç ya da adını ara. Borsada olmayan coin'ler için kontrat adresini yapıştır.", "Sarı çizgiyi istediğin fiyata sürükle ya da yüzde seç.", "Sarı düğmeye bas. Fiyat oraya gelince bot sana mesaj atar.", "Alarmlarım'da alarma dokunup tekrar, süre, not ve susturma ayarlarını değiştir."],
   yre: "Uygulama yalnızca haber verir, yatırım tavsiyesi vermez.", rehber: "Ayrıntılı rehber", kosul: "Kullanım koşulları",
-  dsa: "Sorununu yaz, yanıt bot sohbetinden gelir.", ona: "Aklındaki özelliği yaz, okuyoruz.", yazp: "Mesajın", gonder: "Gönder", dla: "Bot bu dilde yazar. Uygulama Türkçe ve İngilizce.",
+  dsa: "Sorununu yaz, yanıt bot sohbetinden gelir.", ona: "Aklındaki özelliği yaz, okuyoruz.", yazp: "Mesajın", gonder: "Gönder", dla: "Bot ve uygulama bu dilde yazar.",
   yon1: "Yönetici", y: ["kullanıcı", "aktif", "Premium", "coin", "alarm", "yıldız"]
 } : {
   gelismis: "Advanced", kendi: "Type your own percent", klavye: "To do this, open the app with the blue App button in the bot chat.", uzun: "The note is too long, shorten it a little.", kop: "Your text is copied. Press Start in the chat, then paste and send it.",
@@ -51,14 +51,15 @@ const Z = TR ? {
   lsa: "I'll tell you when a new coin starts trading on the exchanges you pick.", lsf: "The free plan covers 1 exchange, Premium covers all.",
   oza: "Every day at the time you pick, I send your coins' prices and changes.", ozk: "Off", ozs: "Send it now", prgerek: "This feature is for Premium members.",
   prt: ["Coins", "Alerts", "Price checks", "Analysis and advanced alerts", "Daily summary"], sinir: "unlimited", dk: n => n + " min", yok: "no", var: "yes", ucr: "Free",
-  pral: "30 days of Premium for 100 Stars", pruz: "Extend by 30 days (100 Stars)", prs: "Payment opens in the bot chat. You pay with Telegram Stars, and it doesn't renew by itself.", kod: "Have a Premium code?", kodk: "Use code",
+  pral: "30 days of Premium for 100 Stars", pruz: "Extend by 30 days (100 Stars)", prs: "Payment opens in the bot chat. You pay with Telegram Stars, and it doesn't renew by itself.", kod: "Have a Premium code?", kodk: "Use code", kody: "CODE",
   dva: "When a friend joins with your link and adds a first coin, you both get 3 days of Premium.", dvn: (n, r) => `Joined with your link: ${n}. Earned you a gift: ${r}.`, dvp: "Send to a friend", dvk: "Copy link", dvo: "Link copied",
   dvm: "I set my crypto price alerts with this bot, you can try it for free 👇",
   yrd: ["Pick a coin from the market or search for it. For coins not on exchanges, paste the contract address.", "Drag the yellow line to the price you want, or pick a percent.", "Press the yellow button. The bot messages you when the price gets there.", "Tap an alert under My alerts to change repeat, expiry, note and mute."],
   yre: "The app only notifies you. It gives no investment advice.", rehber: "Full guide", kosul: "Terms of use",
-  dsa: "Describe the problem. The reply comes in the bot chat.", ona: "Tell us the feature you want. We read them all.", yazp: "Your message", gonder: "Send", dla: "The bot writes in this language. The app is in Turkish and English.",
+  dsa: "Describe the problem. The reply comes in the bot chat.", ona: "Tell us the feature you want. We read them all.", yazp: "Your message", gonder: "Send", dla: "The bot and the app use this language.",
   yon1: "Admin", y: ["users", "active", "Premium", "coins", "alerts", "stars"]
 };
+if (CEV) kat(Z, CEV.Z);
 const kimlik = c => c.id ? { i: c.id } : c.adr ? { h: c.src, w: c.adr } : { s: c.s };
 const saat = t => new Date(t * 1e3).toLocaleString(YER, { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 const kart = (b, i) => `<section class="kart">${b ? `<h3>${b}</h3>` : ""}${i}</section>`;
@@ -167,7 +168,7 @@ const EKRAN = {
     const r = [[String(P[4] ?? 3), String(P[7] ?? 100)], [String(P[5] ?? 10), Z.sinir], [Z.dk(P[6] ?? 5), Z.dk(P[8] ?? 1)],
                [Z.yok, Z.var], [Z.yok, Z.var], [A.tab[1], A.tab[2]]];
     return kart("", `<div class="tablo"><span></span><b>${Z.ucr}</b><b>Premium</b>${Z.prt.map((a, i) => `<span>${a}</span><b>${r[i][0]}</b><b>${r[i][1]}</b>`).join("")}</div><button class="ana" data-bot="premium">${PRO ? Z.pruz : Z.pral}</button><p class="ipucu">${Z.prs}</p>`) +
-      kart(Z.kod, kutu("kod", "KOD", "", "", "yazi") + `<button class="ikinci" data-is="kod">${Z.kodk}</button>`) + `<div class="son"></div>`; },
+      kart(Z.kod, kutu("kod", Z.kody, "", "", "yazi") + `<button class="ikinci" data-is="kod">${Z.kodk}</button>`) + `<div class="son"></div>`; },
   invite: () => kart("", `<p>${Z.dva}</p><p>${Z.dvn(...(B.r || [0, 0]))}</p><button class="ana" data-is="paylas">${Z.dvp}</button><button class="ikinci" data-is="kopya">${Z.dvk}</button>`),
   help: () => kart("", `<ol>${Z.yrd.map(a => `<li>${a}</li>`).join("")}</ol><p>${Z.yre}</p><button class="ikinci" data-is="rehber">${Z.rehber}</button><button class="ikinci" data-dugme="terms">${Z.kosul}</button>`),
   support: yazEkran("support", Z.dsa), suggest: yazEkran("suggest", Z.ona),

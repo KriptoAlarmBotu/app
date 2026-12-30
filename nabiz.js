@@ -2,6 +2,7 @@
 // Piyasa havası, liste içi küçük grafikler, günün aralığı, grafikte kurulu alarmlar ve portföy dağılımı
 const N = TR ? { bugun: "Piyasa bugün", yuk: n => `${n} coin yükselişte`, dus: n => `${n} coin düşüşte`, en: "Günün en çok yükselenleri", yokal: "Alarm yok", ekle: "Coin ekle", dip: "En düşük", tepe: "En yüksek", gun: "Son 24 saat", hac: "İşlem hacmi", kurulu: "Kurulu alarmların", dag: "Dağılım" }
   : { bugun: "Market today", yuk: n => `${n} coins up`, dus: n => `${n} coins down`, en: "Today's biggest gainers", yokal: "No alert", ekle: "Add a coin", dip: "Low", tepe: "High", gun: "Last 24 hours", hac: "Volume", kurulu: "Your alerts", dag: "Breakdown" };
+if (CEV) kat(N, CEV.N);
 
 // ---- ana ekran: piyasanın genel havası ----
 let nbSaat = 0, nbYok = false;

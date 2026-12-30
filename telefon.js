@@ -4,6 +4,7 @@ const T = TR ? { ev: "Ana ekran", coin: "Coin'lerim", yeni: "Alarm kur", piyasa:
   kaldi: n => `%${n} kaldı`, suan: "şu an", hangi: "Hangi coin için?", senin: "Coin'lerin", populer: "Popüler", ara: "Başka coin ara", ekle: "Ekle", pf: "Portföyüm", listen: "Listen boş", geri: "Geri", kapat: "Kapat" }
   : { ev: "Home", coin: "My coins", yeni: "New alert", piyasa: "Market", alarm: "Alerts", yakin: "Closest alert", ilk: "Set your first alert", ilka: "Pick a coin, drag the line.",
   kaldi: n => `${n}% to go`, suan: "now", hangi: "Which coin?", senin: "Your coins", populer: "Popular", ara: "Search another coin", ekle: "Add", pf: "My portfolio", listen: "Your list is empty", geri: "Back", kapat: "Close" };
+if (CEV) kat(T, CEV.T);
 const IK = {
   ev: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", coin: "M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6L3.4 9.8l6-.8z", arti: "M12 5v14M5 12h14", piyasa: "M4 20h16M7 16v-5M12 16V5M17 16V9",
   alarm: "M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21.5h4", geri: "M15 5l-7 7 7 7",
@@ -20,6 +21,7 @@ const RENK = { portfolio: ["#ffb52e", "#ff6a00"], cevir: ["#12e6d0", "#007f9c"],
   support: ["#3ddc6a", "#0b8f3f"], suggest: ["#ffd84d", "#e07b00"], lang: ["#4d9bff", "#2b2bff"], site: ["#9aa5ff", "#5a4bff"], kanal: ["#2ec9ff", "#0a6fd6"], adm: ["#8a90b8", "#3c4170"] };
 const KISA = TR ? { portfolio: "Portföy", cevir: "Çevirici", listing: "Listeleme", summary: "Raporlar", premium: "Premium", invite: "Davet et", help: "Yardım", support: "Destek", suggest: "Öneri", lang: "Dil", site: "Web sitesi", kanal: "Kanal", adm: "Yönetici" }
   : { portfolio: "Portfolio", cevir: "Converter", listing: "Listings", summary: "Reports", premium: "Premium", invite: "Invite", help: "Help", support: "Support", suggest: "Ideas", lang: "Language", site: "Website", adm: "Admin" };
+if (CEV) kat(KISA, CEV.KISA);
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const yuzdeYaz = (n, k = 1) => say(n, { maximumFractionDigits: k });
 

@@ -8,6 +8,7 @@ const A = TR ? { cevir: "Çevirici", para: "Para birimi", tum: "Bütün coin'ler
   yil: s => `Add ${s} to my list`, liste: n => n === 1 ? "Add this coin to my list" : `Add ${n} coins to my list`, dolu: n => `Your plan covers up to ${n} coins.`, cok: "Add the ones you picked first, then go on.", zaten: s => `${s} is already on your list. Open the coin to remove it.`,
   kendi: "Type your own percent", art: "Goes up", az: "Goes down", yuzde: "Percent", rap: "Reports", oz: "Daily summary", pr: "Market report", pra: "How BTC and ETH are doing, how many coins are up, and the day's biggest gainers and losers, sent to your chat. None between 00:00 and 08:00 Turkey time.",
   s: { "": "Off", 24: "Daily at 09:00", 168: "Mondays at 09:00", 12: "Every 12 hours", 8: "Every 8 hours", 4: "Every 4 hours", 1: "Every hour" }, sf: "Daily and weekly reports are free. The ones marked ⭐ are for Premium members.", tab: ["Market report", "daily", "hourly"] };
+if (CEV) kat(A, CEV.A);
 if (WEB) Z.klavye = TR ? "Bunun için botu Telegram'da aç: @" + BOT : "Open the bot on Telegram to do this: @" + BOT;
 Y.m.cevir = A.cevir; Y.m.summary = A.rap; Z.prt.push(A.tab[0]);
 
