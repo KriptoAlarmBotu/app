@@ -68,9 +68,11 @@ button{cursor:pointer}
 .aralik{display:flex;padding:0 18px;border-bottom:1px solid var(--cizgi)}
 .aralik button{flex:1;height:44px;color:var(--soluk);font-weight:600}
 .aralik [aria-pressed=true]{color:var(--fiyat);text-shadow:0 0 12px #00eaff99}
-.tur{display:flex;gap:22px;padding:16px 18px 6px}
-.tur button{padding:0;height:40px;font-size:19px;font-weight:600;color:var(--soluk);border-bottom:3px solid transparent}
-.tur [aria-pressed=true]{color:var(--pembe);border-color:var(--pembe);text-shadow:0 0 12px #ff3df288}
+.tur{display:flex;gap:3px;margin:16px 18px 6px;padding:3px;background:var(--panel);border:1px solid var(--cizgi);border-radius:12px}
+.tur button{flex:1 1 auto;min-width:0;min-height:42px;padding:5px 4px;font-size:16px;font-weight:600;line-height:1.15;color:var(--soluk);border-radius:9px}
+.tur button:active{background:#ffffff0f}
+.tur [aria-pressed=true]{background:var(--pembe);color:#1c0019;font-weight:800;text-shadow:none;box-shadow:0 0 16px #ff3df2aa}
+.tur [aria-pressed=true]:active{background:var(--pembe)}
 .kur{padding:10px 18px 0}
 .gir{display:flex;align-items:center;height:56px;background:var(--panel);border-radius:10px;padding:0 14px}
 .gir input{flex:1;min-width:0;height:100%;font-size:24px;font-weight:800;outline:0}
