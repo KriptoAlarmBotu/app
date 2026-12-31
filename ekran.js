@@ -145,7 +145,7 @@ function ekCiz() {
 }
 const sayTam = n => say(n, { maximumFractionDigits: 12 });
 const kz = (d, c) => `<span class="${d >= 0 ? "art" : "dus"}">${d >= 0 ? "+" : "−"}${fy(Math.abs(cev(d)))} (${TR ? "%" : ""}${say(Math.abs(d / c * 100), { maximumFractionDigits: 1 })}${TR ? "" : "%"})</span>`;
-const pfSatir = (h, p) => `<p>${Z.deger}: <b>${fy(cev(h[0] * p))}</b></p>${h[1] ? `<p>${Z.kz}: ${kz(h[0] * (p - h[1]), h[0] * h[1])}</p>` : ""}`;
+const pfSatir = (h, p) => `<p>${Z.deger}: ${sayTam(h[0])} × ${fy(cev(p))} = <b>${fy(cev(h[0] * p))}</b></p>${h[1] ? `<p>${Z.kz}: ${kz(h[0] * (p - h[1]), h[0] * h[1])}</p>` : ""}`;
 
 // ---- menü ----
 const menuGovde = () => /^al:/.test(alt) ? alarmAyar(+alt.slice(3)) : (EKRAN[alt] || (() => ""))();
@@ -157,7 +157,7 @@ const EKRAN = {
     const f = COIN.filter(c => (B.f || {})[c.id]); if (!f.length) return `<div class="bos"><strong>${Z.pfbos}</strong>${Z.pfbosa}<br><button class="ana" data-sekme="1">${Y.s1}</button></div>`;
     let t = 0, m = 0, md = 0;
     const s = f.map(c => { const h = B.f[c.id], p = (fiyat(c) || {}).p; if (p) { t += h[0] * p; if (h[1]) { m += h[0] * h[1]; md += h[0] * p; } }
-      return `<button class="alarm" data-ac="i${c.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><u>${sayTam(h[0])}</u></span><span style="text-align:right"><b>${p ? fy(cev(h[0] * p)) : "…"}</b>${p && h[1] ? kz(h[0] * (p - h[1]), h[0] * h[1]) : ""}</span></button>`; }).join("");
+      return `<button class="alarm" data-ac="i${c.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><u>${sayTam(h[0])}${p ? ` × ${fy(cev(p))}` : ""}</u></span><span style="text-align:right"><b>${p ? fy(cev(h[0] * p)) : "…"}</b>${p && h[1] ? kz(h[0] * (p - h[1]), h[0] * h[1]) : ""}</span></button>`; }).join("");
     return kart("", `<p>${Z.toplam}</p><p class="buyuk">${fy(cev(t))}</p>${m ? `<p>${Z.kz}: ${kz(md - m, m)}</p>` : ""}${dagilim(f, t)}`) + `<div class="son"></div>${s}`;
   },
   listing() { const s = S.ls = S.ls || new Set(B.l || []);
