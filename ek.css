@@ -1,6 +1,6 @@
 body{background:#070716}
 .zemin{position:fixed;inset:0;z-index:-1;background:#070716 url(zemin.svg) center/cover no-repeat;opacity:.62}
-.tur{background:#10112ed9}
+.tur,.sira{background:#10112ed9}
 body:has(.detay) .zemin{opacity:.2}
 .satir{grid-template-columns:auto 1fr auto 78px;background:#070716a6}
 .satir small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.satir span{min-width:0}.fy{white-space:nowrap}

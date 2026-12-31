@@ -31,9 +31,11 @@ button{cursor:pointer}
 .ara{display:block;width:calc(100% - 36px);margin:2px 18px 8px;height:46px;padding:0 14px;background:var(--panel);border:1px solid #00eaff66;border-radius:10px;outline-offset:0}
 .ara:focus{outline:0;border-color:var(--fiyat);box-shadow:0 0 16px #00eaff66}
 .ara::placeholder{color:var(--soluk)}
-.sira{display:flex;gap:18px;padding:4px 18px 6px}
-.sira button{padding:0;height:36px;color:var(--soluk);font-weight:600;border-bottom:2px solid transparent}
-.sira [aria-pressed=true]{color:var(--fiyat);border-color:var(--fiyat);text-shadow:0 0 12px #00eaff99}
+.sira{display:flex;gap:3px;margin:4px 18px 8px;padding:3px;background:var(--panel);border:1px solid var(--cizgi);border-radius:11px}
+.sira button{flex:1 1 auto;min-width:0;min-height:38px;padding:4px;font-size:16px;font-weight:600;line-height:1.15;color:var(--soluk);border-radius:8px}
+.sira button:active{background:#ffffff0f}
+.sira [aria-pressed=true]{background:var(--fiyat);color:#001c22;font-weight:800;text-shadow:none;box-shadow:0 0 16px #00eaffaa}
+.sira [aria-pressed=true]:active{background:var(--fiyat)}
 .satir{display:grid;grid-template-columns:1fr auto 78px;align-items:center;gap:12px;width:100%;min-height:64px;padding:8px 18px;text-align:left;border-bottom:1px solid var(--cizgi)}
 .satir b{font-size:19px;font-weight:800;display:block}
 .satir small{color:var(--soluk);font-size:14px}

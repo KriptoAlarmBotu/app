@@ -41,7 +41,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .yilbar .ana{margin:0;box-shadow:0 0 0 1px #070716,0 10px 30px #000c,0 0 26px #ffe11f55}
 body:has(.yilbar) .bildir{bottom:calc(162px + var(--alt))}
 body:has(.yilbar) .app{padding-bottom:calc(176px + var(--alt))}
-@media (max-width:345px){.tur{gap:3px}.tur button{font-size:14px;padding:5px 3px}}
+@media (max-width:345px){.tur,.sira{gap:3px}.tur button,.sira button{font-size:14px;padding:5px 3px}}
 .hizli.sekiz{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .kyac{display:block;width:100%;height:46px;margin-top:8px;font-weight:600;color:var(--fiyat);border:1px dashed #4a4fa3;border-radius:10px;background:#10112ed9}
 .kendi{display:grid;grid-template-columns:60px 60px minmax(0,1fr);gap:8px;margin-top:8px}
