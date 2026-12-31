@@ -1661,6 +1661,7 @@ function menu(k) {
   if (k === "site") { const u = "https://kriptoalarmbotu.netlify.app/" + (TR ? "" : "en/"); return tg ? tg.openLink(u) : open(u, "_blank", "noopener"); }
   if (k === "kanal") return tme("https://t.me/kriptofiyatalarmi");
   if (!K && ["portfolio", "listing", "summary", "invite"].includes(k)) return botta(k);     // kişisel bilgi gelmediyse sohbette aç
+  if (!KLAVYE && (k === "support" || k === "suggest")) return botta(k);   // uzun metin bağlantıya sığmaz: kutu yerine sohbette yazdır
   if (acik) { acik = null; g = null; }
   ekranAc(k);
 }
