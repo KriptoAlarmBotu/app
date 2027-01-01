@@ -72,7 +72,7 @@ function bildir(m) { document.querySelectorAll(".bildir").forEach(x => x.remove(
 // ---- logo ve fiyat yanıp sönmesi ----
 function logo(s, k) {
   const c = k && typeof k === "object" ? k : /^i/.test(k) ? COIN.find(x => "i" + x.id === k) : /^d/.test(k) ? DEX[+k.slice(1)] : null;
-  const u = c && c.adr ? `https://dd.dexscreener.com/ds-data/tokens/${encodeURIComponent(c.src)}/${encodeURIComponent(c.adr)}.png?size=lg` : `https://icon.gateimg.com/images/coin_icon/64/${encodeURIComponent(String(s).toLowerCase())}.png`;
+  const u = c && c.resim ? c.resim : c && c.adr ? `https://dd.dexscreener.com/ds-data/tokens/${encodeURIComponent(c.src)}/${encodeURIComponent(c.adr)}.png?size=lg` : `https://icon.gateimg.com/images/coin_icon/64/${encodeURIComponent(String(s).toLowerCase())}.png`;
   return `<i class="logo" data-l="${E(k && k.adr || k || s)}" aria-hidden="true" style="font-style:normal">${E(String(s)[0] || "?")}<img src="${E(u)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()"></i>`;
 }
 function parla(k, p) { const o = ONCE[k]; if (p) ONCE[k] = p; return !o || !p || o === p ? "" : p > o ? " yuk" : " dusu"; }
@@ -92,11 +92,12 @@ function dexAra() {
     let d = [];
     try { d = (await (await fetch("https://api.dexscreener.com/latest/dex/search?q=" + encodeURIComponent(q0.slice(0, 120)))).json()).pairs || []; } catch (e) {}
     if (q0 !== ham) return;
-    const g = new Set(), adres = q0.length > 24;
+    const g = new Set(), adres = q0.length > 24, im = {};
+    for (const p of d) { const r = (p.info || {}).imageUrl; if (r && p.baseToken && !im[p.chainId + p.baseToken.address]) im[p.chainId + p.baseToken.address] = r; }      // görsel bilgisi olan herhangi bir havuzdan
     DEX = d.filter(p => p.baseToken && +p.priceUsd && ((p.liquidity || {}).usd || 0) >= (adres ? 0 : 1000) && (!adres || p.baseToken.address.toLowerCase() === q0.toLowerCase() || p.pairAddress.toLowerCase() === q0.toLowerCase()))
       .sort((a, b) => ((b.liquidity || {}).usd || 0) - ((a.liquidity || {}).usd || 0)).filter(p => { const k = p.chainId + p.baseToken.address; return !g.has(k) && g.add(k); }).slice(0, 8)
       .map(p => { const y = (p.priceChange || {}).h24, u = +p.priceUsd; F["d" + p.baseToken.address] = { p: u, o: y == null ? null : u / (1 + y / 100), v: (p.volume || {}).h24 };
-        return { s: p.baseToken.symbol.slice(0, 15), src: p.chainId, adr: p.baseToken.address, lik: (p.liquidity || {}).usd || 0, havuz: p.pairAddress }; });
+        return { s: p.baseToken.symbol.slice(0, 15), src: p.chainId, adr: p.baseToken.address, lik: (p.liquidity || {}).usd || 0, havuz: p.pairAddress, resim: im[p.chainId + p.baseToken.address] }; });
     dexIs = 2; ciz();
   }, 450);
 }

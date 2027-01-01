@@ -121,6 +121,8 @@ async function dex() {
     for (const c of cs) {
       const x = d.filter(p => p.baseToken.address.toLowerCase() === c.adr.toLowerCase()).sort((m, n) => ((n.liquidity || {}).usd || 0) - ((m.liquidity || {}).usd || 0))[0];
       if (x) { const y = (x.priceChange || {}).h24, p = +x.priceUsd; F[anahtar(c)] = { p, o: y == null ? null : p / (1 + y / 100), v: (x.volume || {}).h24 }; c.havuz = x.pairAddress; }
+      const r = d.map(p => p.baseToken.address.toLowerCase() === c.adr.toLowerCase() && (p.info || {}).imageUrl).find(Boolean);      // DexScreener'in verdiği coin görseli (bottakiyle aynı)
+      if (r && c.resim !== r) { c.resim = r; document.querySelectorAll(".logo[data-l]").forEach(l => { if (l.dataset.l === c.adr || (c.id && l.dataset.l === "i" + c.id)) { l.querySelector("img")?.remove(); const im = document.createElement("img"); im.src = r; im.alt = ""; im.referrerPolicy = "no-referrer"; im.onerror = () => im.remove(); l.append(im); } }); }
     } } catch (e) {} }));
 }
 const anahtar = c => c.src === "b" ? c.s : c.id ? "i" + c.id : "d" + c.adr;
