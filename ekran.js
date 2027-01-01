@@ -23,6 +23,7 @@ const Z = TR ? {
   ks: { l: n => `likidite %${n} düşünce`, v: n => `hacim ${n} katına çıkınca`, rl: n => `RSI ${n} altına inince`, rh: n => `RSI ${n} üstüne çıkınca` },
   ki: { l: "Havuzdan para çekilirse seni uyarır.", v: "Hacim normalinin kaç katına çıkarsa haber verilsin?", rl: "1 saatlik RSI. 30'un altı aşırı satım sayılır.", rh: "1 saatlik RSI. 70'in üstü aşırı alım sayılır." },
   kyok: "Bu coin için gelişmiş alarm yok.", kpro: "Gelişmiş alarmlar Premium üyelere özel.",
+  kombo: "Birleşik", kkur: "Birleşik alarmı kur", kipu: "Şartların hepsi aynı anda olunca bir kez haber verir.",
   ayar: "Ayarla", yon: "Yön", tekrar: "Tekrar", bir: "Bir kez", her: "Her geçişte", sure: "Süre", s: { 0: "Süresiz", 1: "1 gün", 7: "7 gün", 30: "30 gün" }, sus: "Sustur", su: { 0: "Kapalı", 1: "1 saat", 24: "1 gün" },
   not: "Not", notp: "Örnek: Buradan satacağım", alsil: "Alarmı sil", kadar: t => `${t} tarihine kadar`, suskun: t => `${t} saatine kadar susturuldu`,
   lsa: "Seçtiğin borsada yeni bir coin işleme açılınca haber veririm.", lsf: "Ücretsiz planda 1 borsa seçebilirsin, Premium'da hepsini.",
@@ -46,6 +47,7 @@ const Z = TR ? {
   ks: { l: n => `liquidity drops ${n}%`, v: n => `volume hits ${n}x`, rl: n => `RSI falls below ${n}`, rh: n => `RSI rises above ${n}` },
   ki: { l: "Warns you if money is pulled from the pool.", v: "How many times its normal volume?", rl: "1-hour RSI. Below 30 counts as oversold.", rh: "1-hour RSI. Above 70 counts as overbought." },
   kyok: "No advanced alerts for this coin.", kpro: "Advanced alerts are for Premium members.",
+  kombo: "Combined", kkur: "Set combined alert", kipu: "Fires once when all conditions are true at the same time.",
   ayar: "Edit", yon: "Direction", tekrar: "Repeat", bir: "Once", her: "Every crossing", sure: "Expires", s: { 0: "Never", 1: "1 day", 7: "7 days", 30: "30 days" }, sus: "Mute", su: { 0: "Off", 1: "1 hour", 24: "1 day" },
   not: "Note", notp: "Example: I'll sell here", alsil: "Delete alert", kadar: t => `until ${t}`, suskun: t => `muted until ${t}`,
   lsa: "I'll tell you when a new coin starts trading on the exchanges you pick.", lsf: "The free plan covers 1 exchange, Premium covers all.",
@@ -121,16 +123,35 @@ function alarmAyar(id) {
 }
 
 // ---- gelişmiş alarm (coin ekranı) ----
-const turler = c => c.adr ? ["l", "v"] : F[c.s] ? ["rl", "rh"] : [];
+const turler = c => (c.adr ? ["l", "v"] : F[c.s] ? ["rl", "rh"] : []).concat("k");   // k: birleşik alarm
+const KT = { a: "↑ $", b: "↓ $", u: "↑ %", d: "↓ %", l: "RSI ↓", h: "RSI ↑" };          // çeviri gerekmez
+const kombSatir = x => `${KT[x.t]} ${x.t === "a" || x.t === "b" ? fy(cev(x.v)) : say(x.v)}`;
+const kombSpec = l => l.map(x => x.t + sade(x.v).replace(".", "d")).join("-");
 function gelismisCiz() {
-  const t = turler(acik), ilk = { l: 30, v: 5, rl: 30, rh: 70 };
+  const t = turler(acik), ilk = { l: 30, v: 5, rl: 30, rh: 70, k: 0 };
   if (!t.length) { $("#kur").innerHTML = `<p class="ipucu">${Z.kyok}</p>`; return; }
   if (!t.includes(g.ne)) { g.ne = t[0]; g.nx = ilk[g.ne]; }
-  $("#kur").innerHTML = `<div class="sec">${t.map(k => `<button data-gne="${k}" data-ilk="${ilk[k]}" ${basili(g.ne === k)}>${Z.k[k]}</button>`).join("")}</div>${kutu("gkutu", Z.k[g.ne], say(g.nx), Z.b[g.ne])}` +
+  const ad = k => k === "k" ? Z.kombo : Z.k[k];
+  const sec = `<div class="sec">${t.map(k => `<button data-gne="${k}" data-ilk="${ilk[k]}" ${basili(g.ne === k)}>${ad(k)}</button>`).join("")}</div>`;
+  if (g.ne === "k") { $("#kur").innerHTML = sec + komboGovde(); yaz(1); return; }
+  $("#kur").innerHTML = sec + kutu("gkutu", Z.k[g.ne], say(g.nx), Z.b[g.ne]) +
     (PRO ? `<button class="ana" data-kur></button><p class="ipucu" id="ipucu"></p>` : `<button class="ana" data-menu="premium">${Y.gec}</button><p class="ipucu" id="ipucu">${Z.kpro}</p>`);
   yaz(1);
 }
+function komboTurler() {                       // fiyat ve yüzde her coinde, RSI yalnız borsa coinlerinde
+  return ["a", "b", "u", "d"].concat(F[acik.s] && !acik.adr ? ["l", "h"] : []);
+}
+function komboGovde() {
+  g.kl = g.kl || []; g.kt = komboTurler().includes(g.kt) ? g.kt : "b";
+  const eklenen = g.kl.map((x, n) => `<button class="satir ksat" data-ksil="${n}"><span>${kombSatir(x)}</span><b>×</b></button>`).join("");
+  const dolu = g.kl.length >= 3;
+  return `<div class="sec alti">${komboTurler().map(k => `<button data-kt="${k}" ${basili(g.kt === k)}>${KT[k]}</button>`).join("")}</div>` +
+    (dolu ? "" : `<div class="kekle">${kutu("kkutu", KT[g.kt], "", g.kt === "a" || g.kt === "b" ? (para === "TRY" ? "₺" : "$") : g.kt === "u" || g.kt === "d" ? "%" : "RSI")}<button class="ikinci" data-kadd>+</button></div>`) +
+    (eklenen || "") +
+    `<button class="ana" data-kur ${g.kl.length < 2 ? "disabled" : ""}>${Z.kkur}</button><p class="ipucu" id="ipucu">${g.kl.length < 2 ? Z.kipu : g.kl.map(kombSatir).join("  +  ")}</p>`;
+}
 function gelismisYaz(b, i) {
+  if (g.ne === "k") return;                    // kombo kendi düğmesini komboGovde'de yazar
   const [a, c] = { l: [5, 99], v: [2, 100], rl: [5, 95], rh: [5, 95] }[g.ne] || [1, 0];
   b.disabled = !(g.nx >= a && g.nx <= c); b.textContent = Z.kc[g.ne](acik.s, say(g.nx || 0)); i.textContent = Z.ki[g.ne];
 }
@@ -212,6 +233,15 @@ function ekTik(d, b) {           // bu dosyanın düğmeleri; işlediyse true
   if (d.sec) { titre(); if (d.sec === "lg") { gonder({ k: "lg", c: d.v }); return true; } S[d.sec] = d.v; tekrar(); return true; }
   if (d.borsa) { titre(); const s = S.ls; if (s.has(d.borsa)) s.delete(d.borsa); else { if (!PRO) s.clear(); s.add(d.borsa); } tekrar(); return true; }
   if (d.gne) { titre(); g.ne = d.gne; g.nx = +d.ilk; gelismisCiz(); return true; }
+  if (d.kt) { titre(); g.kt = d.kt; gelismisCiz(); return true; }
+  if ("ksil" in d) { titre(); g.kl.splice(+d.ksil, 1); gelismisCiz(); return true; }
+  if ("kadd" in d) {
+    const e = $("#kkutu"), v = oku(e ? e.value : "");
+    const dolar = g.kt === "a" || g.kt === "b" ? (para === "TRY" && kur ? v / kur : v) : v;
+    if (!dolar || (g.kt === "l" || g.kt === "h") && (dolar < 5 || dolar > 95)) { titre(); return true; }
+    g.kl = (g.kl || []).filter(x => x.t !== g.kt).concat({ t: g.kt, v: dolar }).slice(0, 3);
+    gelismisCiz(); return true;
+  }
   if (d.bot) { botta(d.bot); return true; }
   if (d.dugme) { gonder({ k: "b", n: d.dugme }); return true; }
   if (d.komut) { gonder({ k: "c", n: d.komut }); return true; }

@@ -231,8 +231,11 @@ const sade = n => { n = +n.toPrecision(7); let s = String(n); if (/e/.test(s)) s
 function gonder(o) {
   if (KLAVYE) { titre("ok"); tg.sendData(JSON.stringify(o)); return; }
   if (tg && B.k) return baglan(o);
-  if (o.w || !/^[tp]$/.test(o.k)) { $("#ipucu") ? $("#ipucu").textContent = Z.klavye : 0; bildir(Z.klavye); return; }
-  const kim = o.i ? "i" + o.i : "s" + o.s, p = o.k === "t" ? `ma_${kim}_t${o.c === "TRY" ? "l" : "u"}_${o.x.replace(".", "d")}` : `ma_${kim}_p${o.d || "b"}_${o.x}`;
+  if (o.w || !/^(t|p|kk)$/.test(o.k)) { $("#ipucu") ? $("#ipucu").textContent = Z.klavye : 0; bildir(Z.klavye); return; }
+  const kim = o.i ? "i" + o.i : "s" + o.s;
+  const p = o.k === "kk" ? `ma_${kim}_k_${o.x}`
+    : o.k === "t" ? `ma_${kim}_t${o.c === "TRY" ? "l" : "u"}_${o.x.replace(".", "d")}`
+    : `ma_${kim}_p${o.d || "b"}_${o.x}`;
   const url = `https://t.me/${BOT}?start=${p}`;
   $("#ipucu").textContent = Y.bitti;
   if (tg) { titre("ok"); tg.openTelegramLink(url); setTimeout(() => tg.close(), 400); } else open(url, "_blank", "noopener");
@@ -252,7 +255,11 @@ document.addEventListener("click", e => {
   else if (d.yuz) { g.yuzde = +d.yuz; kurCiz(); }
   else if ("yon" in d) { g.yon = d.yon; kurCiz(); }
   else if (d.sil) gonder({ k: "x", a: +d.sil });
-  else if ("kur" in d) gonder(Object.assign(kimlik(acik), g.tur === "o" ? { k: "o", n: g.ne, x: g.nx } : g.tur === "t" ? { k: "t", x: sade(cev(g.hedef)), c: para } : { k: "p", x: String(g.yuzde), d: g.yon }));
+  else if ("kur" in d) gonder(Object.assign(kimlik(acik),
+    g.tur === "o" && g.ne === "k" ? { k: "kk", x: kombSpec(g.kl || []) }
+      : g.tur === "o" ? { k: "o", n: g.ne, x: g.nx }
+      : g.tur === "t" ? { k: "t", x: sade(cev(g.hedef)), c: para }
+      : { k: "p", x: String(g.yuzde), d: g.yon }));
 });
 document.addEventListener("input", e => {
   if (e.target.id === "ara") { aranan = e.target.value.trim().toUpperCase().replace(/[^A-Z0-9]/g, ""); ciz(); }

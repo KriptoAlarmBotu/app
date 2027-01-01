@@ -35,6 +35,14 @@ body:has(.detay) .zemin{opacity:.2}
 .sec.uc{grid-template-columns:repeat(3,minmax(0,1fr))}
 .sec button{min-height:48px;padding:6px 10px;font-weight:600;background:#070716;border:1px solid var(--cizgi);border-radius:10px;line-height:1.2}
 .sec [aria-pressed=true]{color:var(--fiyat);border-color:var(--fiyat);box-shadow:0 0 14px #00eaff55}
+/* birleşik alarm: tür seçimi, değer girişi ve eklenen şartların listesi */
+.sec.alti{grid-template-columns:repeat(3,minmax(0,1fr))}
+.sec.alti button{min-height:44px;font-size:16px}
+.kekle{display:flex;align-items:center;gap:8px;margin-top:10px}
+.kekle .gir{flex:1;margin:0}
+.kekle [data-kadd]{flex:none;width:52px;min-height:48px;margin:0;font-size:24px;font-weight:700;line-height:1}
+.ksat{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:8px;padding:0 14px;background:#070716;border:1px solid var(--cizgi);border-radius:10px;font-weight:600}
+.ksat b{color:var(--dus,#ff5f8f);font-size:20px;line-height:1}
 .ikinci{display:block;width:100%;min-height:50px;margin-top:10px;font-weight:600;border:1px solid var(--fiyat);border-radius:10px;color:var(--fiyat);background:#070716}
 .tehlike{border-color:var(--dus);color:var(--dus)}
 .tablo{display:grid;grid-template-columns:1fr auto auto;gap:10px 18px;margin-top:12px}
