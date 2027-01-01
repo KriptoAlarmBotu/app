@@ -2,6 +2,10 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
+<script>/* eski kopya kalmasın: sürüm numarası değiştiyse sayfayı önbelleği atlayarak yeniden aç */
+(function(){try{var B="1798839001",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
+fetch("v.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();
+if(/^\d+$/.test(t)&&t!==B&&u.searchParams.get("v")!==t){u.searchParams.set("v",t);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <meta name="robots" content="noindex">
 <title>KriptoAlarmBotu</title>
