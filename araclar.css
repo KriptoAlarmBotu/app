@@ -15,8 +15,10 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .cvb b{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
 .cvb .logo{width:28px;height:28px;font-size:14px}
 @media (max-width:345px){.cvb .logo{display:none}}
-.logo.prb{font-style:normal;background:#fff}
-.logo.prb svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.logo.prb{font-style:normal;font-weight:800;color:#fff;background:#3f63d0}
+.logo.prb-TRY{background:#cd3f58}
+.logo.prb-USD{background:#2fa36b}
+.logo.prb-EUR{background:#3f63d0}
 .buy{flex:none;width:21px;height:21px;fill:none;stroke:var(--fiyat);stroke-width:2.4;stroke-linecap:round}
 .cekme.cvp{height:88%;max-height:88%;padding-bottom:45vh}
 .cvust{position:sticky;top:0;z-index:1;padding-bottom:10px;background:#12143a}
