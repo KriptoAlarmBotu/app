@@ -1620,7 +1620,9 @@ function alarmAyar(id) {
 // ---- gelişmiş alarm (coin ekranı) ----
 const turler = c => (c.adr ? ["l", "v"] : F[c.s] ? ["rl", "rh"] : []).concat("k");   // k: birleşik alarm
 const KT = { a: "↑ $", b: "↓ $", u: "↑ %", d: "↓ %", l: "RSI ↓", h: "RSI ↑" };          // çeviri gerekmez
-const kombSatir = x => `${KT[x.t]} ${x.t === "a" || x.t === "b" ? fy(cev(x.v)) : say(x.v)}`;
+const kombSatir = x => x.t === "a" || x.t === "b" ? `${x.t === "a" ? "↑" : "↓"} ${fy(cev(x.v))}`
+  : x.t === "u" || x.t === "d" ? `${x.t === "u" ? "↑" : "↓"} ${TR ? "%" + say(x.v) : say(x.v) + "%"}`
+  : `${KT[x.t]} ${say(x.v)}`;
 const kombSpec = l => l.map(x => x.t + sade(x.v).replace(".", "d")).join("-");
 function gelismisCiz() {
   const t = turler(acik), ilk = { l: 30, v: 5, rl: 30, rh: 70, k: 0 };
