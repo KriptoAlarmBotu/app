@@ -1,0 +1,14 @@
+/* coin ekranı: hakkında kartı; sayfa yakınlaştırması kapalı (grafik kendi iki parmak hareketini kullanır) */
+html{touch-action:pan-x pan-y}
+.bilgi h3{margin-bottom:12px}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 14px;margin:0}
+.bgrid div{min-width:0}
+.bgrid dt{font-size:13px;color:var(--soluk)}
+.bgrid dd{margin:2px 0 0;font-size:15px;font-weight:700;overflow-wrap:anywhere}
+.bac{margin:14px 0 0;font-size:15px;line-height:1.5;color:#dfe2ff;overflow-wrap:anywhere}
+.bac.kisa{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.blink{margin-top:6px;padding:6px 0;color:var(--fiyat);font-weight:700}
+.bbag{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.bchip{padding:8px 14px;border:1px solid var(--cizgi);border-radius:99px;background:#0e0e26;color:#dfe2ff;font-size:14px;font-weight:600}
+.bkont{margin-top:14px;font-family:ui-monospace,monospace;font-size:13px}
+.bnot{margin:12px 0 0;font-size:12.5px;line-height:1.4;color:var(--soluk)}
