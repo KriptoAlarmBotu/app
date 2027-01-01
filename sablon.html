@@ -73,7 +73,15 @@ button{cursor:pointer}
 .sifir svg{width:18px;height:18px}
 .isik{filter:drop-shadow(0 0 5px var(--fiyat)) drop-shadow(0 0 14px #00eaff88)}
 .tut{position:absolute;right:0;left:0;height:52px;margin-top:-26px;cursor:ns-resize}
+.tut{pointer-events:none}
+.tut i{pointer-events:auto;touch-action:none}
+.cap{position:absolute;left:54px;top:6px;right:84px;z-index:3;padding:6px 10px;background:#0b0b22ea;border:1px solid var(--cizgi);border-radius:10px;font-size:12px;line-height:1.5;pointer-events:none}
+.cap b{font-weight:700}
+.cap div{display:flex;flex-wrap:wrap;gap:0 9px;font-size:12px}
+.cap i{font-style:normal;color:var(--soluk)}
+.cap em{font-style:normal;font-weight:700}
 .tut::before{content:"";position:absolute;left:0;right:0;top:25px;border-top:2px solid var(--alarm);box-shadow:0 0 14px 1px var(--alarm)}
+.tut i::after{content:"";position:absolute;inset:-12px}
 .tut i{position:absolute;right:14px;top:4px;width:44px;height:44px;border-radius:50%;background:var(--alarm);box-shadow:0 0 22px #ffe11faa;display:grid;place-items:center}
 .tut em{position:absolute;left:18px;top:12px;padding:3px 9px;border-radius:6px;background:var(--alarm);color:#1b1500;font-style:normal;font-weight:800;font-size:16px}
 .not{position:absolute;inset:auto 18px 10px;color:var(--soluk);font-size:14px}
