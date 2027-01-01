@@ -55,7 +55,7 @@ function kalan(a) {              // {o: 0-1 doluluk, y: yazı, s: sıra}
   return { o: Math.max(0, Math.min(1, g / a.v)), y: T.kaldi(yuzdeYaz(r)), s: r };
 }
 function alarmGovde() {
-  if (!ALARM.length) return `<div class="bos"><strong>${Y.bos3}</strong>${Y.bos3a}<br><button class="ana" data-hizli>${T.yeni}</button></div>`;
+  if (!ALARM.length) return `<div class="bos"><strong>${Y.bos3}</strong>${Y.bos3a}<br><button class="ana" data-hizli>${T.yeni}</button></div>${sabH()}`;
   return ALARM.map(a => [a, kalan(a)]).sort((x, y) => (x[1] ? x[1].s : 1e9) - (y[1] ? y[1].s : 1e9)).map(([a, k]) => { const c = COIN.find(x => x.id === a.t); return c ? alarmSatir(a, k, c) : ""; }).join("") + (V.x ? `<div class="bos">${Y.dahasi(V.x)}</div>` : "");
 }
 
@@ -79,7 +79,7 @@ function evGovde() {
     (yk ? `<button class="vit" data-al="${yk[0].id}"><em>${logo(c.s, "i" + c.id)}${T.yakin}</em><b>${E(c.s)}</b><u>${E(alarmNe(yk[0]))}</u><span class="cub"><i style="width:${Math.max(4, yk[1].o * 100).toFixed(0)}%"></i></span><span class="kal">${yk[1].y}</span></button>`
       : `<button class="vit" data-hizli><em>${T.alarm}</em><b>${ALARM.length ? Y.adet(ALARM.length + (V.x || 0)) : T.ilk}</b><u>${ALARM.length ? "" : T.ilka}</u><span class="kal" style="margin-top:auto">${T.yeni}</span></button>`) +
     (pf.length ? `<button class="vit genis" data-menu="portfolio"><em>${T.pf}</em><b>${fy(cev(t))}</b>${m ? kz(md - m, m) : ""}</button>` : "") + `</div>` +
-    `<p class="seritb">${COIN.length ? T.senin : T.populer}</p><div class="serit">${serit()}<button data-hizli><i class="ekle" aria-hidden="true">+</i><span>${T.ekle}</span></button></div><div class="vitrin alti">${nabiz()}</div>` +
+    `${ALARM.length ? "" : sabH()}<p class="seritb">${COIN.length ? T.senin : T.populer}</p><div class="serit">${serit()}<button data-hizli><i class="ekle" aria-hidden="true">+</i><span>${T.ekle}</span></button></div><div class="vitrin alti">${nabiz()}</div>` +
     `<div class="simge">${Object.keys(KISA).filter(k => k !== "adm" || B.a).map(k => `<button class="im" data-menu="${k}"><i style="--r1:${RENK[k][0]};--r2:${RENK[k][1]}">${svg(k)}${k === "listing" && (B.l || []).length ? `<s>${B.l.length}</s>` : k === "invite" && (B.r || [0])[0] ? `<s>${B.r[0]}</s>` : ""}</i>${KISA[k]}</button>`).join("")}</div>` + hesapKart();
 }
 function hesapKart() {
