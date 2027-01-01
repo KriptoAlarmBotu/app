@@ -182,7 +182,7 @@ const EKRAN = {
     let t = 0, m = 0, md = 0;
     const s = f.map(c => { const h = B.f[c.id], p = (fiyat(c) || {}).p; if (p) { t += h[0] * p; if (h[1]) { m += h[0] * h[1]; md += h[0] * p; } }
       return `<button class="alarm" data-ac="i${c.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><u>${sayTam(h[0])}${p ? ` × ${fy(cev(p))}` : ""}</u></span><span style="text-align:right"><b>${p ? fy(cev(h[0] * p)) : "…"}</b>${p && h[1] ? kz(h[0] * (p - h[1]), h[0] * h[1]) : ""}</span></button>`; }).join("");
-    return kart("", `<p>${Z.toplam}</p><p class="buyuk">${fy(cev(t))}</p>${m ? `<p>${Z.kz}: ${kz(md - m, m)}</p>` : ""}${dagilim(f, t)}`) + `<div class="son"></div>${s}`;
+    return kart("", `<p>${Z.toplam}</p><p class="buyuk">${fy(cev(t))}</p>${m ? `<p>${Z.kz}: ${kz(md - m, m)}</p>` : ""}${dagilim(f, t)}`) + pfKart() + `<div class="son"></div>${s}`;
   },
   listing() { const s = S.ls = S.ls || new Set(B.l || []);
     return kart("", `<p>${Z.lsa}</p><div class="sec">${Object.entries(BORSA).map(([k, a]) => `<button data-borsa="${k}" ${basili(s.has(k))}>${a}</button>`).join("")}</div>${PRO ? "" : `<p class="ipucu">${Z.lsf}</p>`}<button class="ana" data-is="ls">${Z.kaydet}</button>`); },
