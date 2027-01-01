@@ -134,8 +134,11 @@ function gorunen() {
   if (l.length < HAVUZ) l = [...liste].sort((a, b) => F[b].v - F[a].v).slice(0, HAVUZ);   // durgun piyasa: en büyük HAVUZ coin
   return l.sort((a, b) => sirala === "v" ? F[b].v - F[a].v : (sirala === "a" ? -1 : 1) * (yz(F[a]) - yz(F[b]))).slice(0, 40);
 }
+// fiyat iki satır: seçili para biriminde büyük, diğer para biriminde karşılığı küçük (~$47.570)
+const fy2 = f => { if (!f || f.p == null) return ""; const o = para === "TRY" ? "USD" : "TRY"; if (o === "TRY" && !kur) return ""; return "~" + fy(o === "TRY" ? f.p * kur : f.p, o); };
+const fiyatH = (k, f) => `<span class="fiyat2"><span class="fy${parla(k, f && f.p)}">${fy(cev(f && f.p))}</span><small class="fy2">${E(fy2(f))}</small></span>`;
 function satir(s, f, alt, vurgu, k) {
-  return `<button class="satir" data-ac="${E(k)}">${logo(s, k)}<span><b>${E(s)}</b><small${vurgu ? ' class="var"' : ""}>${E(alt)}</small></span><span class="fy${parla(k, f && f.p)}">${fy(cev(f && f.p))}</span>${yzH(yz(f))}</button>`;
+  return `<button class="satir" data-ac="${E(k)}">${logo(s, k)}<span><b>${E(s)}</b><small${vurgu ? ' class="var"' : ""}>${E(alt)}</small></span>${fiyatH(k, f)}${yzH(yz(f))}</button>`;
 }
 const kisa = n => n == null ? "" : say(n * (para === "TRY" && kur ? kur : 1), { notation: "compact", maximumSignificantDigits: 3 }) + (para === "TRY" ? " ₺ " : " $ ") + Y.hac;
 const tme = u => tg ? tg.openTelegramLink(u) : open(u, "_blank", "noopener");

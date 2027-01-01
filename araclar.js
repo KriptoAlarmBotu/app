@@ -91,7 +91,7 @@ const SEC = new Set(), takipte = s => COIN.some(c => c.src === "b" && c.s === s)
 const YIL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6L3.4 9.8l6-.8z"/></svg>`;
 function piyasaSatir(s) {
   const f = F[s], v = takipte(s);
-  return `<div class="satir yild"><button class="yil${v ? " var" : ""}" data-yil="${s}" aria-label="${E(A.yil(s))}" ${basili(v || SEC.has(s))}>${YIL}</button><button class="sg" data-ac="s${s}">${logo(s, "s" + s)}<span><b>${s}</b><small>${E(kisa(f.v))}</small></span><span class="ikat"><span class="fy${parla("s" + s, f.p)}">${fy(cev(f.p))}</span>${yzH(yz(f))}</span></button></div>`;
+  return `<div class="satir yild"><button class="yil${v ? " var" : ""}" data-yil="${s}" aria-label="${E(A.yil(s))}" ${basili(v || SEC.has(s))}>${YIL}</button><button class="sg" data-ac="s${s}">${logo(s, "s" + s)}<span><b>${s}</b><small>${E(kisa(f.v).replace(" " + Y.hac, ""))}</small></span>${fiyatH("s" + s, f)}${yzH(yz(f))}</button></div>`;
 }
 function yilBar() {
   const n = sekme === 2 && !acik ? SEC.size : 0; let b = $(".yilbar");

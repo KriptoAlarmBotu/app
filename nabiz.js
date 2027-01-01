@@ -37,7 +37,7 @@ function coinListe() {
   return COIN.map(c => { const f = fiyat(c), n = ALARM.filter(a => a.t === c.id).length, h = (MINI[c.id] || {}).m || [], m = f && f.o && h.length > 2 ? [f.o, ...h.slice(1, -1), f.p] : h;
     const pf = (B.f || {})[c.id];                                   // portföyde adet varsa: kaç tane ve şu an kaç para
     const pfy = pf && f && f.p ? ` · ${sayTam(pf[0])} = ${fy(cev(pf[0] * f.p))}` : "";
-    return `<button class="satir minili" data-ac="i${c.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><small${n ? ' class="var"' : ""}>${n ? Y.adet(n) : N.yokal}${pfy}</small></span><span class="mini">${kivilcim(m)}</span><span class="ikat"><span class="fy${parla("i" + c.id, f && f.p)}">${fy(cev(f && f.p))}</span>${yzH(yz(f))}</span></button>`; }).join("") +
+    return `<button class="satir minili" data-ac="i${c.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><small${n ? ' class="var"' : ""}>${n ? Y.adet(n) : N.yokal}${pfy}</small></span>${fiyatH("i" + c.id, f)}${yzH(yz(f))}</button>`; }).join("") +
     `<button class="satir ekli" data-hizli><i class="ekle" aria-hidden="true">+</i><span>${N.ekle}</span></button>`;
 }
 

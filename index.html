@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* eski kopya kalmasın: sürüm numarası değiştiyse sayfayı önbelleği atlayarak yeniden aç */
-(function(){try{var B="1798839626",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
+(function(){try{var B="1798839812",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
 fetch("v.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();
 if(/^\d+$/.test(t)&&t!==B&&u.searchParams.get("v")!==t){u.searchParams.set("v",t);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -50,9 +50,11 @@ button{cursor:pointer}
 .satir small.var{color:var(--alarm)}
 .fy{font-size:18px;font-weight:600;text-align:right}
 .yz{font-weight:800;text-align:right}
-.satir .yz.art,.satir .yz.dus{padding:5px 0;text-align:center;border:1px solid;border-radius:7px}
+.satir .yz.art,.satir .yz.dus{padding:10px 0;text-align:center;border:0;border-radius:10px;color:#fff;font-size:16px;font-weight:700;text-shadow:none}
+.fiyat2{display:grid;justify-items:end;gap:1px;min-width:0}
+.fy2{color:var(--soluk);font-size:13.5px;white-space:nowrap}
 .art{color:var(--art);text-shadow:0 0 12px #1dff9b88}.dus{color:var(--dus);text-shadow:0 0 12px #ff457099}
-.satir .art{background:#1dff9b1c}.satir .dus{background:#ff457021}
+.satir .yz.art{background:#45b37d}.satir .yz.dus{background:#e0505c}
 .bos{padding:36px 18px;color:var(--soluk);max-width:36ch}
 .bos strong{display:block;color:var(--yazi);font-size:21px;margin-bottom:6px}
 .bos button{margin-top:18px}
@@ -123,7 +125,7 @@ body{background:#070716}
 .zemin{position:fixed;inset:0;z-index:-1;background:#070716 url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 390 844' preserveAspectRatio='xMidYMid slice'><defs><radialGradient id='a'><stop stop-color='%2300eaff' stop-opacity='.34'/><stop offset='1' stop-color='%2300eaff' stop-opacity='0'/></radialGradient><radialGradient id='b'><stop stop-color='%23ff3df2' stop-opacity='.36'/><stop offset='1' stop-color='%23ff3df2' stop-opacity='0'/></radialGradient><linearGradient id='c' x1='0' y1='0' x2='1' y2='1'><stop stop-color='%2300eaff'/><stop offset='1' stop-color='%23ff3df2'/></linearGradient><linearGradient id='d' x1='0' y1='0' x2='0' y2='1'><stop stop-color='%23070716'/><stop offset='.25' stop-color='%23070716' stop-opacity='0'/></linearGradient></defs><rect width='390' height='844' fill='%23070716'/><circle cx='300' cy='250' r='270' fill='url(%23a)'/><circle cx='60' cy='700' r='300' fill='url(%23b)'/><g stroke='%23ff3df2' fill='none' opacity='.3'><path d='M195 560L-600 844M195 560L-520 844M195 560L-440 844M195 560L-360 844M195 560L-280 844M195 560L-200 844M195 560L-120 844M195 560L-40 844M195 560L40 844M195 560L120 844M195 560L200 844M195 560L280 844M195 560L360 844M195 560L440 844M195 560L520 844M195 560L600 844M195 560L680 844M195 560L760 844M195 560L840 844M195 560L920 844M0 564H390M0 574H390M0 592H390M0 616H390M0 648H390M0 686H390M0 732H390M0 784H390M0 844H390'/></g><rect y='556' width='390' height='120' fill='url(%23d)'/><g opacity='.34'><path d='M12 515h11v5h-11zM35 505h11v10h-11zM58 479h11v27h-11zM81 474h11v5h-11zM104 466h11v7h-11zM127 455h11v11h-11zM173 455h11v8h-11zM196 442h11v13h-11zM219 422h11v20h-11zM311 426h11v21h-11zM334 410h11v16h-11zM380 395h11v29h-11z' fill='%231dff9b'/><path d='M17.5 506V528M40.5 496V523M63.5 470V513M86.5 465V487M109.5 457V482M132.5 446V474M178.5 446V471M201.5 433V463M224.5 413V450M316.5 417V455M339.5 401V434M385.5 386V432' stroke='%231dff9b'/><path d='M150 455h11v8h-11zM242 422h11v12h-11zM265 433h11v5h-11zM288 435h11v12h-11zM357 410h11v14h-11z' fill='%23ff4570'/><path d='M155.5 446V471M247.5 413V441M270.5 424V443M293.5 426V455M362.5 401V432' stroke='%23ff4570'/></g><g fill='none' stroke='url(%23c)' stroke-linecap='round' stroke-linejoin='round'><path d='M195 132c-50 0-82 38-82 90v62l-24 34v12h212v-12l-24-34v-62c0-52-32-90-82-90zM195 132v-18M168 344a27 27 0 0 0 54 0M78 176a140 140 0 0 0-14 92M312 176a140 140 0 0 1 14 92M50 160a176 176 0 0 0-18 118M340 160a176 176 0 0 1 18 118' stroke-width='22' opacity='0.06'/><path d='M195 132c-50 0-82 38-82 90v62l-24 34v12h212v-12l-24-34v-62c0-52-32-90-82-90zM195 132v-18M168 344a27 27 0 0 0 54 0M78 176a140 140 0 0 0-14 92M312 176a140 140 0 0 1 14 92M50 160a176 176 0 0 0-18 118M340 160a176 176 0 0 1 18 118' stroke-width='12' opacity='0.09'/><path d='M195 132c-50 0-82 38-82 90v62l-24 34v12h212v-12l-24-34v-62c0-52-32-90-82-90zM195 132v-18M168 344a27 27 0 0 0 54 0M78 176a140 140 0 0 0-14 92M312 176a140 140 0 0 1 14 92M50 160a176 176 0 0 0-18 118M340 160a176 176 0 0 1 18 118' stroke-width='4' opacity='0.5'/><path d='M138 292l32-32 22 18 50-54M218 222h26v26' stroke='%23ffe11f' stroke-width='14' opacity='.08'/><path d='M138 292l32-32 22 18 50-54M218 222h26v26' stroke='%23ffe11f' stroke-width='5' opacity='.55'/></g></svg>") center/cover no-repeat;opacity:.62}
 .tur,.sira{background:#10112ed9}
 body:has(.detay) .zemin{opacity:.2}
-.satir{grid-template-columns:auto 1fr auto 78px;background:#070716a6}
+.satir{grid-template-columns:auto 1fr auto 86px;background:#070716a6}
 .satir small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.satir span{min-width:0}.fy{white-space:nowrap}
 .satir:active{background:#10112ed9}
 .logo{position:relative;display:grid;place-items:center;width:36px;height:36px;flex:none;border-radius:50%;overflow:hidden;background:linear-gradient(135deg,#00eaff55,#ff3df255);font-size:15px;font-weight:800}
@@ -274,11 +276,11 @@ body:has(.detay) .zemin{opacity:.2}
 .yildiz strong{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:800;line-height:1.15}
 .yildiz .logo{width:32px;height:32px}
 .yildiz .yz{font-size:14.5px;white-space:nowrap}
-.satir.minili{grid-template-columns:auto minmax(0,1fr) 76px minmax(92px,auto);min-height:74px}
+.satir.minili{grid-template-columns:auto minmax(0,1fr) auto 84px;min-height:74px}
 .mini{height:38px}
 .ikat{display:grid;justify-items:end;gap:3px}
 .satir .ikat .yz{padding:1px 8px;font-size:15px}
-@media (max-width:340px){.satir.minili{grid-template-columns:auto minmax(0,1fr) 48px auto;gap:9px}}
+@media (max-width:340px){.satir.minili{grid-template-columns:auto minmax(0,1fr) auto 74px;gap:9px}}
 .mini svg{display:block;width:100%;height:100%}
 @media (max-width:345px){.yildiz .logo{display:none}}
 .satir.ekli{grid-template-columns:auto 1fr;color:var(--fiyat);font-weight:600;border:0}
@@ -337,7 +339,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .yil svg{width:25px;height:25px;fill:none;stroke:#7a80c4;stroke-width:1.9;stroke-linejoin:round}
 .yil[aria-pressed=true] svg{fill:var(--alarm);stroke:var(--alarm);filter:drop-shadow(0 0 6px #ffe11f88)}
 .hafif .yil svg{filter:none!important}
-.sg{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:72px;text-align:left}
+.sg{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto 76px;align-items:center;gap:9px;min-height:72px;text-align:left}
 .sg span{min-width:0}
 .yilbar{position:fixed;left:18px;right:18px;bottom:calc(88px + var(--alt));z-index:4;max-width:524px;margin:0 auto;animation:sol .18s}
 .yilbar .ana{margin:0;box-shadow:0 0 0 1px #070716,0 10px 30px #000c,0 0 26px #ffe11f55}
@@ -1398,8 +1400,11 @@ function gorunen() {
   if (l.length < HAVUZ) l = [...liste].sort((a, b) => F[b].v - F[a].v).slice(0, HAVUZ);   // durgun piyasa: en büyük HAVUZ coin
   return l.sort((a, b) => sirala === "v" ? F[b].v - F[a].v : (sirala === "a" ? -1 : 1) * (yz(F[a]) - yz(F[b]))).slice(0, 40);
 }
+// fiyat iki satır: seçili para biriminde büyük, diğer para biriminde karşılığı küçük (~$47.570)
+const fy2 = f => { if (!f || f.p == null) return ""; const o = para === "TRY" ? "USD" : "TRY"; if (o === "TRY" && !kur) return ""; return "~" + fy(o === "TRY" ? f.p * kur : f.p, o); };
+const fiyatH = (k, f) => `<span class="fiyat2"><span class="fy${parla(k, f && f.p)}">${fy(cev(f && f.p))}</span><small class="fy2">${E(fy2(f))}</small></span>`;
 function satir(s, f, alt, vurgu, k) {
-  return `<button class="satir" data-ac="${E(k)}">${logo(s, k)}<span><b>${E(s)}</b><small${vurgu ? ' class="var"' : ""}>${E(alt)}</small></span><span class="fy${parla(k, f && f.p)}">${fy(cev(f && f.p))}</span>${yzH(yz(f))}</button>`;
+  return `<button class="satir" data-ac="${E(k)}">${logo(s, k)}<span><b>${E(s)}</b><small${vurgu ? ' class="var"' : ""}>${E(alt)}</small></span>${fiyatH(k, f)}${yzH(yz(f))}</button>`;
 }
 const kisa = n => n == null ? "" : say(n * (para === "TRY" && kur ? kur : 1), { notation: "compact", maximumSignificantDigits: 3 }) + (para === "TRY" ? " ₺ " : " $ ") + Y.hac;
 const tme = u => tg ? tg.openTelegramLink(u) : open(u, "_blank", "noopener");
@@ -1940,7 +1945,7 @@ function coinListe() {
   return COIN.map(c => { const f = fiyat(c), n = ALARM.filter(a => a.t === c.id).length, h = (MINI[c.id] || {}).m || [], m = f && f.o && h.length > 2 ? [f.o, ...h.slice(1, -1), f.p] : h;
     const pf = (B.f || {})[c.id];                                   // portföyde adet varsa: kaç tane ve şu an kaç para
     const pfy = pf && f && f.p ? ` · ${sayTam(pf[0])} = ${fy(cev(pf[0] * f.p))}` : "";
-    return `<button class="satir minili" data-ac="i${c.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><small${n ? ' class="var"' : ""}>${n ? Y.adet(n) : N.yokal}${pfy}</small></span><span class="mini">${kivilcim(m)}</span><span class="ikat"><span class="fy${parla("i" + c.id, f && f.p)}">${fy(cev(f && f.p))}</span>${yzH(yz(f))}</span></button>`; }).join("") +
+    return `<button class="satir minili" data-ac="i${c.id}">${logo(c.s, "i" + c.id)}<span><b>${E(c.s)}</b><small${n ? ' class="var"' : ""}>${n ? Y.adet(n) : N.yokal}${pfy}</small></span>${fiyatH("i" + c.id, f)}${yzH(yz(f))}</button>`; }).join("") +
     `<button class="satir ekli" data-hizli><i class="ekle" aria-hidden="true">+</i><span>${N.ekle}</span></button>`;
 }
 
@@ -2068,7 +2073,7 @@ const SEC = new Set(), takipte = s => COIN.some(c => c.src === "b" && c.s === s)
 const YIL = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6L3.4 9.8l6-.8z"/></svg>`;
 function piyasaSatir(s) {
   const f = F[s], v = takipte(s);
-  return `<div class="satir yild"><button class="yil${v ? " var" : ""}" data-yil="${s}" aria-label="${E(A.yil(s))}" ${basili(v || SEC.has(s))}>${YIL}</button><button class="sg" data-ac="s${s}">${logo(s, "s" + s)}<span><b>${s}</b><small>${E(kisa(f.v))}</small></span><span class="ikat"><span class="fy${parla("s" + s, f.p)}">${fy(cev(f.p))}</span>${yzH(yz(f))}</span></button></div>`;
+  return `<div class="satir yild"><button class="yil${v ? " var" : ""}" data-yil="${s}" aria-label="${E(A.yil(s))}" ${basili(v || SEC.has(s))}>${YIL}</button><button class="sg" data-ac="s${s}">${logo(s, "s" + s)}<span><b>${s}</b><small>${E(kisa(f.v).replace(" " + Y.hac, ""))}</small></span>${fiyatH("s" + s, f)}${yzH(yz(f))}</button></div>`;
 }
 function yilBar() {
   const n = sekme === 2 && !acik ? SEC.size : 0; let b = $(".yilbar");

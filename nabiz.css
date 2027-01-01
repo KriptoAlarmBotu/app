@@ -16,11 +16,11 @@
 .yildiz strong{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:800;line-height:1.15}
 .yildiz .logo{width:32px;height:32px}
 .yildiz .yz{font-size:14.5px;white-space:nowrap}
-.satir.minili{grid-template-columns:auto minmax(0,1fr) 76px minmax(92px,auto);min-height:74px}
+.satir.minili{grid-template-columns:auto minmax(0,1fr) auto 84px;min-height:74px}
 .mini{height:38px}
 .ikat{display:grid;justify-items:end;gap:3px}
 .satir .ikat .yz{padding:1px 8px;font-size:15px}
-@media (max-width:340px){.satir.minili{grid-template-columns:auto minmax(0,1fr) 48px auto;gap:9px}}
+@media (max-width:340px){.satir.minili{grid-template-columns:auto minmax(0,1fr) auto 74px;gap:9px}}
 .mini svg{display:block;width:100%;height:100%}
 @media (max-width:345px){.yildiz .logo{display:none}}
 .satir.ekli{grid-template-columns:auto 1fr;color:var(--fiyat);font-weight:600;border:0}

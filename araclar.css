@@ -38,7 +38,7 @@ html{scrollbar-width:none}html::-webkit-scrollbar{display:none}
 .yil svg{width:25px;height:25px;fill:none;stroke:#7a80c4;stroke-width:1.9;stroke-linejoin:round}
 .yil[aria-pressed=true] svg{fill:var(--alarm);stroke:var(--alarm);filter:drop-shadow(0 0 6px #ffe11f88)}
 .hafif .yil svg{filter:none!important}
-.sg{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;min-height:72px;text-align:left}
+.sg{flex:1;min-width:0;display:grid;grid-template-columns:auto minmax(0,1fr) auto 76px;align-items:center;gap:9px;min-height:72px;text-align:left}
 .sg span{min-width:0}
 .yilbar{position:fixed;left:18px;right:18px;bottom:calc(88px + var(--alt));z-index:4;max-width:524px;margin:0 auto;animation:sol .18s}
 .yilbar .ana{margin:0;box-shadow:0 0 0 1px #070716,0 10px 30px #000c,0 0 26px #ffe11f55}
