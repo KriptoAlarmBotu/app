@@ -15,7 +15,7 @@
 .arabtn{display:flex;align-items:center;gap:9px;width:calc(100% - 36px);margin:2px 18px 10px;height:46px;padding:0 14px;background:var(--panel);border:1px solid #00eaff66;border-radius:10px;color:var(--soluk);font-size:17px;font-weight:500;text-align:left}
 .arabtn svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--fiyat);stroke-width:2;stroke-linecap:round}
 .arabtn:active{border-color:var(--fiyat);box-shadow:0 0 16px #00eaff55}
-.cekme .arabtn{width:auto;margin:0 0 14px}
+.cekme .arabtn{width:100%;margin:0 0 16px}
 .seritb{margin:14px 18px 6px;color:var(--soluk);font-size:15px;font-weight:600}
 .vitrin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 18px 0}
 .vit{display:flex;flex-direction:column;min-height:148px;padding:14px;text-align:left;border-radius:24px;border:1px solid #30346f;background:#12143af0;overflow:hidden}
