@@ -162,9 +162,9 @@ async function ac(c) {
   app.innerHTML = `<div class="detay${gordu() ? "" : " ogret"}"><div class="bas"><h2><button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>${logo(c.s, c.adr ? c : "")}${E(c.s)}</h2><p id="buyuk"></p><span id="degis"></span></div>
   <div class="grafik" id="grafik"><div class="cap" id="cap" hidden></div><button class="sifir" id="sifir" hidden aria-label="${TR ? "Görünümü sıfırla" : "Reset view"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><svg id="svg" preserveAspectRatio="none" aria-hidden="true"></svg><div class="tut" id="tut" role="slider" tabindex="0" aria-label="${Y.fiyat}"><em id="etiket"></em><i><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="#1b1500"><path d="M12 2a2 2 0 0 0-2 2v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2v-5a7 7 0 0 0-5-6.7V4a2 2 0 0 0-2-2zm-2.5 18a2.5 2.5 0 0 0 5 0z"/></svg></i></div><p class="not" id="not" hidden>${Y.graf}</p></div>
   <div class="aralik" id="aralik">${ETK.map((a, i) => `<button data-ara="${i}" ${basili(i === g.ara)}>${a}</button>`).join("")}</div>
-  <div id="gun"></div><div class="tur"><button data-tur="t" aria-pressed="true">${Y.fiyat}</button><button data-tur="p" aria-pressed="false">${Y.yuzde}</button><button data-tur="o" aria-pressed="false">${Z.gelismis}</button></div><div class="kur" id="kur"></div><div id="ek"></div><div id="bilgi"></div></div>`;
+  <div id="czbar"></div><div id="gun"></div><div class="tur"><button data-tur="t" aria-pressed="true">${Y.fiyat}</button><button data-tur="p" aria-pressed="false">${Y.yuzde}</button><button data-tur="o" aria-pressed="false">${Z.gelismis}</button></div><div class="kur" id="kur"></div><div id="ek"></div><div id="bilgi"></div></div>`;
   ekCiz(); acilis();
-  surukle(); guncelle(); kurCiz(); bilgiYukle(c); await mumlar();
+  surukle(); if (typeof cizAc === "function") cizAc(); guncelle(); kurCiz(); bilgiYukle(c); await mumlar();
 }
 async function mumlar() {
   const c = acik, [ar, n, bir, kac, kat] = ARA[g.ara], no = g.ara;
@@ -225,19 +225,29 @@ function cizgi() {
   // fiyat ölçeği: mumların sağında, mumlara karşılık gelen fiyatlar (zamana göre soldan sağa, fiyata göre alttan üste)
   const ham = (g.hi - g.lo) / 6, us = Math.pow(10, Math.floor(Math.log10(ham))), adim = ([1, 2, 2.5, 5, 10].find(k => ham <= k * us) || 10) * us, yakin = t => g.tur === "t" && Math.abs(t - yt) < 26;
   const YZ = 'font-size="11" font-weight="600" text-anchor="end" stroke="#070716" stroke-width="3" stroke-linejoin="round" paint-order="stroke"';
+  const rc = m.length && m[m.length - 1][0] > p ? "#ef5350" : "#26a69a";
   let eks = "";
+  if (m.length) {                                  // alt eksen: dikey ızgara + saat/tarih (TradingView gibi)
+    const n = Math.max(1, Math.ceil(80 / dl));
+    for (let i = Math.ceil(sol / n) * n; i < sol + gor; i += n) {
+      const k = m[i]; if (!k || !k[4]) continue; const xx = (i - sol + .5) * dl; if (xx < 22 || xx > u - 22) continue;
+      const dd = new Date(k[4]), tx = g.ara <= 3 ? dd.toLocaleTimeString(YER, { hour: "2-digit", minute: "2-digit" }) : dd.toLocaleDateString(YER, { day: "2-digit", month: "short" });
+      eks += `<path d="M${xx.toFixed(1)} 0V${h}" stroke="#fff" opacity=".06"/><text x="${xx.toFixed(1)}" y="${h - 5}" fill="#8b90c0" font-size="10.5" font-weight="600" text-anchor="middle" stroke="#070716" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${E(tx)}</text>`;
+    }
+  }
   if (adim > 0 && isFinite(adim)) for (let i = Math.ceil(g.lo / adim), v = i * adim; v <= g.hi && i < Math.ceil(g.lo / adim) + 12; v = ++i * adim) {
     const t = y(v); if (t < 10 || t > h - 8 || yakin(t) || Math.abs(t - yp) < 15) continue;
-    eks += `<path d="M0 ${t.toFixed(1)}H${u}" stroke="#a3a9dc" opacity=".14" stroke-dasharray="1 5"/><text x="${w - 6}" y="${(t + 4).toFixed(1)}" fill="#a3a9dc" ${YZ}>${E(fy(cev(v)))}</text>`;
+    eks += `<path d="M0 ${t.toFixed(1)}H${u}" stroke="#fff" opacity=".07"/><text x="${w - 6}" y="${(t + 4).toFixed(1)}" fill="#a3a9dc" ${YZ}>${E(fy(cev(v)))}</text>`;
   }
-  if (!yakin(yp)) eks += `<text x="${w - 6}" y="${(yp + 4).toFixed(1)}" fill="#00eaff" ${YZ} font-weight="800">${E(fy(cev(p)))}</text>`;
+  if (!yakin(yp)) eks += `<rect x="${w - 76}" y="${(yp - 10).toFixed(1)}" width="72" height="20" rx="4" fill="${rc}"/><text x="${w - 40}" y="${(yp + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${E(fy(cev(p)))}</text>`;
   s.innerHTML = (g.tur === "t" ? `<rect x="0" y="${Math.min(yt, yp)}" width="${w}" height="${Math.abs(yt - yp)}" fill="#ffe11f" opacity=".1"/>` : "") +
-    eks + `<path d="M0 ${yp}H${w}" stroke="#00eaff" stroke-dasharray="2 6" opacity=".6"/><clipPath id="kp"><rect width="${u}" height="${h}"/></clipPath><g shape-rendering="crispEdges" clip-path="url(#kp)"><path d="${fitil[0]}" stroke="#1dff9b" stroke-width="1.3" fill="none"/><path d="${fitil[1]}" stroke="#ff4570" stroke-width="1.3" fill="none"/><path d="${govde[0]}" fill="#1dff9b"/><path d="${govde[1]}" fill="#ff4570"/></g>${alarmCizgi(w, y, yt)}${xh}<g class="isik">${xs < u ? "" : "<!--"}<circle cx="${xs.toFixed(1)}" cy="${yp}" r="5" fill="#fff"/>${xs < u ? "" : "-->"}</g>`;
+    eks + `<path d="M0 ${yp}H${u}" stroke="${rc}" stroke-dasharray="3 3" opacity=".75"/><clipPath id="kp"><rect width="${u}" height="${h}"/></clipPath><g shape-rendering="crispEdges" clip-path="url(#kp)"><path d="${fitil[0]}" stroke="#26a69a" stroke-width="1.3" fill="none"/><path d="${fitil[1]}" stroke="#ef5350" stroke-width="1.3" fill="none"/><path d="${govde[0]}" fill="#26a69a"/><path d="${govde[1]}" fill="#ef5350"/></g>${alarmCizgi(w, y, yt)}${xh}<g class="isik">${xs < u ? "" : "<!--"}<circle cx="${xs.toFixed(1)}" cy="${yp}" r="5" fill="#fff"/>${xs < u ? "" : "-->"}</g>`;
+  if (typeof cizCiz === "function") cizCiz(s, w, h, u, y, dl, sol, m);
   const t = $("#tut"); t.hidden = g.tur !== "t" || g.hedef == null || yt < -4 || yt > h + 4; t.style.top = yt + "px";
   $("#etiket").textContent = fy(cev(g.hedef)); t.setAttribute("aria-valuetext", fy(cev(g.hedef)));
 }
 function capYaz(k) {
-  const d = k[4] ? new Date(k[4]) : null, yz = k[0] ? (k[3] - k[0]) / k[0] * 100 : 0, r = yz >= 0 ? "#1dff9b" : "#ff4570", L = TR ? ["A", "Y", "D", "K"] : ["O", "H", "L", "C"], v = x => E(fy(cev(x)).replace(/\s?[$₺]\s?/, "").trim()),
+  const d = k[4] ? new Date(k[4]) : null, yz = k[0] ? (k[3] - k[0]) / k[0] * 100 : 0, r = yz >= 0 ? "#26a69a" : "#ef5350", L = TR ? ["A", "Y", "D", "K"] : ["O", "H", "L", "C"], v = x => E(fy(cev(x)).replace(/\s?[$₺]\s?/, "").trim()),
     tarih = d && !isNaN(d) ? d.toLocaleString(YER, g.ara >= 6 ? { day: "2-digit", month: "short", year: "numeric" } : { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
   $("#cap").innerHTML = `<b>${E(tarih)}</b> <span style="color:${r}">${yz >= 0 ? "+" : "−"}${say(Math.abs(yz), { maximumFractionDigits: 2 })}%</span><div>${[[0, L[0]], [1, L[1]], [2, L[2]], [3, L[3]]].map(([i, a]) => `<span><i>${a}</i> <em style="color:${r}">${v(k[i])}</em></span>`).join("")}</div>`;
 }

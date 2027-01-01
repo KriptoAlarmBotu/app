@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* eski kopya kalmasın: sürüm numarası değiştiyse sayfayı önbelleği atlayarak yeniden aç */
-(function(){try{var B="1798839812",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
+(function(){try{var B="1798840686",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
 fetch("v.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();
 if(/^\d+$/.test(t)&&t!==B&&u.searchParams.get("v")!==t){u.searchParams.set("v",t);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -369,6 +369,37 @@ html{touch-action:pan-x pan-y}
 .bchip{padding:8px 14px;border:1px solid var(--cizgi);border-radius:99px;background:#0e0e26;color:#dfe2ff;font-size:14px;font-weight:600}
 .bkont{margin-top:14px;font-family:ui-monospace,monospace;font-size:13px}
 .bnot{margin:12px 0 0;font-size:12.5px;line-height:1.4;color:var(--soluk)}
+</style>
+<style>
+#czbar{margin:10px 0 0;padding:0 12px}
+.czust{display:flex;align-items:center;gap:10px;min-height:40px}
+.czac{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px;border-radius:19px;border:1px solid #3b3f8c;background:#1a1d4d;color:#fff;font-size:15px;font-weight:800}
+.czac[aria-pressed=true]{border-color:#39d0ff;background:#15386a;box-shadow:0 0 14px #39d0ff55}
+.czac svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.czac .kil{width:15px;height:15px;opacity:.8}
+.czip{flex:1;min-width:0;color:var(--soluk);font-size:13px;font-weight:600;line-height:1.25}
+.cztep{display:flex;gap:6px;margin:8px -2px 0;padding:2px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
+.cztep::-webkit-scrollbar{display:none}
+.cztep>button,.czsoluk{flex:none;display:grid;justify-items:center;gap:4px;width:76px;padding:9px 4px 7px;border-radius:14px;border:1px solid #2c306e;background:#14173f;color:#dfe3ff;font-size:11.5px;font-weight:700;line-height:1.15;text-align:center}
+.cztep>button[aria-pressed=true]{border-color:#39d0ff;background:#15386a;color:#fff}
+.cztep svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.cztep circle{fill:#14173f;stroke-width:1.5}
+.cztep.tam{flex-wrap:wrap;margin:12px 0}
+.cztep.tam .czsoluk{opacity:.55}
+.czalt{display:flex;align-items:center;gap:10px;margin:10px 0 0;flex-wrap:wrap}
+.czr{width:30px;height:30px;border-radius:50%;background:var(--c);border:2px solid #0006}
+.czr[aria-pressed=true]{box-shadow:0 0 0 3px #12143a,0 0 0 5px var(--c)}
+.czsil{height:34px;padding:0 14px;border-radius:17px;border:1px solid #ef535099;color:#ff8a87;background:#ef535018;font-weight:800;font-size:14px}
+.czkilit{margin:12px 0;padding:16px;border-radius:16px;border:1px solid #ff3df255;background:linear-gradient(150deg,#2a1450,#14173f)}
+.czkilit b{display:flex;align-items:center;gap:8px;font-size:17px}
+.czkilit .kil{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.czkilit p{margin:8px 0 12px;color:#cdd0f5;font-weight:600}
+.czgiris{padding:4px 2px 12px;color:var(--soluk);font-weight:600}
+.cvara.czq{margin:0 0 6px}
+.czbaslik{padding:12px 18px 4px;color:var(--soluk);font-weight:700}
+#czl .cvr{padding:6px 6px}
+#svg .czt{fill:#e7e9ff;font-size:10.5px;font-weight:700;stroke:#070716;stroke-width:3;paint-order:stroke;stroke-linejoin:round}
+#svg .czm{fill:#fff;font-size:11px;font-weight:800}
 </style>
 </head>
 <body>
@@ -1428,9 +1459,9 @@ async function ac(c) {
   app.innerHTML = `<div class="detay${gordu() ? "" : " ogret"}"><div class="bas"><h2><button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>${logo(c.s, c.adr ? c : "")}${E(c.s)}</h2><p id="buyuk"></p><span id="degis"></span></div>
   <div class="grafik" id="grafik"><div class="cap" id="cap" hidden></div><button class="sifir" id="sifir" hidden aria-label="${TR ? "Görünümü sıfırla" : "Reset view"}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button><svg id="svg" preserveAspectRatio="none" aria-hidden="true"></svg><div class="tut" id="tut" role="slider" tabindex="0" aria-label="${Y.fiyat}"><em id="etiket"></em><i><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="#1b1500"><path d="M12 2a2 2 0 0 0-2 2v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2v-5a7 7 0 0 0-5-6.7V4a2 2 0 0 0-2-2zm-2.5 18a2.5 2.5 0 0 0 5 0z"/></svg></i></div><p class="not" id="not" hidden>${Y.graf}</p></div>
   <div class="aralik" id="aralik">${ETK.map((a, i) => `<button data-ara="${i}" ${basili(i === g.ara)}>${a}</button>`).join("")}</div>
-  <div id="gun"></div><div class="tur"><button data-tur="t" aria-pressed="true">${Y.fiyat}</button><button data-tur="p" aria-pressed="false">${Y.yuzde}</button><button data-tur="o" aria-pressed="false">${Z.gelismis}</button></div><div class="kur" id="kur"></div><div id="ek"></div><div id="bilgi"></div></div>`;
+  <div id="czbar"></div><div id="gun"></div><div class="tur"><button data-tur="t" aria-pressed="true">${Y.fiyat}</button><button data-tur="p" aria-pressed="false">${Y.yuzde}</button><button data-tur="o" aria-pressed="false">${Z.gelismis}</button></div><div class="kur" id="kur"></div><div id="ek"></div><div id="bilgi"></div></div>`;
   ekCiz(); acilis();
-  surukle(); guncelle(); kurCiz(); bilgiYukle(c); await mumlar();
+  surukle(); if (typeof cizAc === "function") cizAc(); guncelle(); kurCiz(); bilgiYukle(c); await mumlar();
 }
 async function mumlar() {
   const c = acik, [ar, n, bir, kac, kat] = ARA[g.ara], no = g.ara;
@@ -1491,19 +1522,29 @@ function cizgi() {
   // fiyat ölçeği: mumların sağında, mumlara karşılık gelen fiyatlar (zamana göre soldan sağa, fiyata göre alttan üste)
   const ham = (g.hi - g.lo) / 6, us = Math.pow(10, Math.floor(Math.log10(ham))), adim = ([1, 2, 2.5, 5, 10].find(k => ham <= k * us) || 10) * us, yakin = t => g.tur === "t" && Math.abs(t - yt) < 26;
   const YZ = 'font-size="11" font-weight="600" text-anchor="end" stroke="#070716" stroke-width="3" stroke-linejoin="round" paint-order="stroke"';
+  const rc = m.length && m[m.length - 1][0] > p ? "#ef5350" : "#26a69a";
   let eks = "";
+  if (m.length) {                                  // alt eksen: dikey ızgara + saat/tarih (TradingView gibi)
+    const n = Math.max(1, Math.ceil(80 / dl));
+    for (let i = Math.ceil(sol / n) * n; i < sol + gor; i += n) {
+      const k = m[i]; if (!k || !k[4]) continue; const xx = (i - sol + .5) * dl; if (xx < 22 || xx > u - 22) continue;
+      const dd = new Date(k[4]), tx = g.ara <= 3 ? dd.toLocaleTimeString(YER, { hour: "2-digit", minute: "2-digit" }) : dd.toLocaleDateString(YER, { day: "2-digit", month: "short" });
+      eks += `<path d="M${xx.toFixed(1)} 0V${h}" stroke="#fff" opacity=".06"/><text x="${xx.toFixed(1)}" y="${h - 5}" fill="#8b90c0" font-size="10.5" font-weight="600" text-anchor="middle" stroke="#070716" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${E(tx)}</text>`;
+    }
+  }
   if (adim > 0 && isFinite(adim)) for (let i = Math.ceil(g.lo / adim), v = i * adim; v <= g.hi && i < Math.ceil(g.lo / adim) + 12; v = ++i * adim) {
     const t = y(v); if (t < 10 || t > h - 8 || yakin(t) || Math.abs(t - yp) < 15) continue;
-    eks += `<path d="M0 ${t.toFixed(1)}H${u}" stroke="#a3a9dc" opacity=".14" stroke-dasharray="1 5"/><text x="${w - 6}" y="${(t + 4).toFixed(1)}" fill="#a3a9dc" ${YZ}>${E(fy(cev(v)))}</text>`;
+    eks += `<path d="M0 ${t.toFixed(1)}H${u}" stroke="#fff" opacity=".07"/><text x="${w - 6}" y="${(t + 4).toFixed(1)}" fill="#a3a9dc" ${YZ}>${E(fy(cev(v)))}</text>`;
   }
-  if (!yakin(yp)) eks += `<text x="${w - 6}" y="${(yp + 4).toFixed(1)}" fill="#00eaff" ${YZ} font-weight="800">${E(fy(cev(p)))}</text>`;
+  if (!yakin(yp)) eks += `<rect x="${w - 76}" y="${(yp - 10).toFixed(1)}" width="72" height="20" rx="4" fill="${rc}"/><text x="${w - 40}" y="${(yp + 4).toFixed(1)}" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">${E(fy(cev(p)))}</text>`;
   s.innerHTML = (g.tur === "t" ? `<rect x="0" y="${Math.min(yt, yp)}" width="${w}" height="${Math.abs(yt - yp)}" fill="#ffe11f" opacity=".1"/>` : "") +
-    eks + `<path d="M0 ${yp}H${w}" stroke="#00eaff" stroke-dasharray="2 6" opacity=".6"/><clipPath id="kp"><rect width="${u}" height="${h}"/></clipPath><g shape-rendering="crispEdges" clip-path="url(#kp)"><path d="${fitil[0]}" stroke="#1dff9b" stroke-width="1.3" fill="none"/><path d="${fitil[1]}" stroke="#ff4570" stroke-width="1.3" fill="none"/><path d="${govde[0]}" fill="#1dff9b"/><path d="${govde[1]}" fill="#ff4570"/></g>${alarmCizgi(w, y, yt)}${xh}<g class="isik">${xs < u ? "" : "<!--"}<circle cx="${xs.toFixed(1)}" cy="${yp}" r="5" fill="#fff"/>${xs < u ? "" : "-->"}</g>`;
+    eks + `<path d="M0 ${yp}H${u}" stroke="${rc}" stroke-dasharray="3 3" opacity=".75"/><clipPath id="kp"><rect width="${u}" height="${h}"/></clipPath><g shape-rendering="crispEdges" clip-path="url(#kp)"><path d="${fitil[0]}" stroke="#26a69a" stroke-width="1.3" fill="none"/><path d="${fitil[1]}" stroke="#ef5350" stroke-width="1.3" fill="none"/><path d="${govde[0]}" fill="#26a69a"/><path d="${govde[1]}" fill="#ef5350"/></g>${alarmCizgi(w, y, yt)}${xh}<g class="isik">${xs < u ? "" : "<!--"}<circle cx="${xs.toFixed(1)}" cy="${yp}" r="5" fill="#fff"/>${xs < u ? "" : "-->"}</g>`;
+  if (typeof cizCiz === "function") cizCiz(s, w, h, u, y, dl, sol, m);
   const t = $("#tut"); t.hidden = g.tur !== "t" || g.hedef == null || yt < -4 || yt > h + 4; t.style.top = yt + "px";
   $("#etiket").textContent = fy(cev(g.hedef)); t.setAttribute("aria-valuetext", fy(cev(g.hedef)));
 }
 function capYaz(k) {
-  const d = k[4] ? new Date(k[4]) : null, yz = k[0] ? (k[3] - k[0]) / k[0] * 100 : 0, r = yz >= 0 ? "#1dff9b" : "#ff4570", L = TR ? ["A", "Y", "D", "K"] : ["O", "H", "L", "C"], v = x => E(fy(cev(x)).replace(/\s?[$₺]\s?/, "").trim()),
+  const d = k[4] ? new Date(k[4]) : null, yz = k[0] ? (k[3] - k[0]) / k[0] * 100 : 0, r = yz >= 0 ? "#26a69a" : "#ef5350", L = TR ? ["A", "Y", "D", "K"] : ["O", "H", "L", "C"], v = x => E(fy(cev(x)).replace(/\s?[$₺]\s?/, "").trim()),
     tarih = d && !isNaN(d) ? d.toLocaleString(YER, g.ara >= 6 ? { day: "2-digit", month: "short", year: "numeric" } : { day: "2-digit", month: "short", hour: "2-digit", minute: "2-digit" }) : "";
   $("#cap").innerHTML = `<b>${E(tarih)}</b> <span style="color:${r}">${yz >= 0 ? "+" : "−"}${say(Math.abs(yz), { maximumFractionDigits: 2 })}%</span><div>${[[0, L[0]], [1, L[1]], [2, L[2]], [3, L[3]]].map(([i, a]) => `<span><i>${a}</i> <em style="color:${r}">${v(k[i])}</em></span>`).join("")}</div>`;
 }
@@ -2217,6 +2258,230 @@ document.addEventListener("gesturestart", e => e.preventDefault());      // iOS:
 </script>
 <script>
 "use strict";
+// Premium grafik çizim araçları (TradingView "Çizimler" gibi): trend çizgisi, ışın, yatay/dikey çizgi, kanal, Fibonacci, dikdörtgen, ölçü, dirgen.
+// Çizimler (zaman, fiyat) olarak saklanır; kaydırma, yakınlaştırma ve mum aralığı değişince grafiğe oturur. Hepsi aynı anda kullanılabilir.
+const CZT = TR ? {
+  btn: "Çizim", baslik: "Grafik çizimi", giris: "Bir coin seç, grafiğinde çizim araçlarını aç. Çizimler bu cihazda coin başına saklanır.",
+  ara: "Coin ara", nokta: (n, t) => t === 1 ? "Grafiğe dokun" : `Dokun ya da sürükle: ${n}/${t}. nokta`, sec: "Taşımak için sürükle, köşelerden uzat",
+  ipucu: "Bir araç seç, sonra grafiğe dokun", sil: "Sil", hepsi: "Hepsini sil", emin: "Emin misin?", renk: "Renk", mum: "mum",
+  kilit: "Çizim araçları Premium'a özel", kd: "Trend çizgisi, Fibonacci, kanal ve daha fazlası. Hepsini aynı anda, istediğin coin'de kullan.", coin: "Coin'lerim", tum: "Bütün coin'ler", yok: "Sonuç yok"
+} : {
+  btn: "Draw", baslik: "Chart drawing", giris: "Pick a coin and open the drawing tools on its chart. Drawings are saved per coin on this device.",
+  ara: "Search coins", nokta: (n, t) => t === 1 ? "Tap the chart" : `Tap or drag: point ${n} of ${t}`, sec: "Drag to move, pull the corners to resize",
+  ipucu: "Pick a tool, then tap the chart", sil: "Delete", hepsi: "Clear all", emin: "Sure?", renk: "Color", mum: "bars",
+  kilit: "Drawing tools are Premium", kd: "Trend lines, Fibonacci, channels and more. Use them all together on any coin.", coin: "My coins", tum: "All coins", yok: "No results"
+};
+const cs = (d, n = []) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/>${n.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2"/>`).join("")}</svg>`;
+// [kod, gereken nokta, ad, simge]
+const CZA = [
+  ["tr", 2, TR ? "Trend çizgisi" : "Trend line", cs("M5 19L19 5", [[5, 19], [19, 5]])],
+  ["ray", 2, TR ? "Işın" : "Ray", cs("M5 18L21 6", [[5, 18]])],
+  ["ext", 2, TR ? "Uzatılmış çizgi" : "Extended line", cs("M3 20L21 4", [[8, 15.5], [16, 8.5]])],
+  ["hor", 1, TR ? "Yatay çizgi" : "Horizontal line", cs("M3 12h18", [[12, 12]])],
+  ["hray", 1, TR ? "Yatay ışın" : "Horizontal ray", cs("M6 12h15", [[6, 12]])],
+  ["ver", 1, TR ? "Dikey çizgi" : "Vertical line", cs("M12 3v18", [[12, 12]])],
+  ["cross", 1, TR ? "Kesişen çizgi" : "Cross line", cs("M3 12h18M12 3v18", [[12, 12]])],
+  ["chan", 3, TR ? "Paralel kanal" : "Parallel channel", cs("M4 13L15 5M9 20L20 12", [[4, 13], [15, 5], [9, 20]])],
+  ["fib", 2, TR ? "Fibonacci" : "Fib retracement", cs("M4 5h16M4 10h16M4 15h16M4 20h16")],
+  ["rect", 2, TR ? "Dikdörtgen" : "Rectangle", cs("M5 7h14v10H5z")],
+  ["olc", 2, TR ? "Ölçü" : "Measure", cs("M12 3v18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3")],
+  ["pitch", 3, TR ? "Dirgen" : "Pitchfork", cs("M4 20L20 4M4 11L11 4M13 20L20 13", [[4, 20], [4, 11], [13, 20]])]
+];
+const CZR = ["#4d9bff", "#ffe11f", "#26a69a", "#ef5350", "#ff3df2", "#ffffff"], FIB = [0, .236, .382, .5, .618, .786, 1], EXT = 4000;
+let CZ = null, CK = null, cizHemen = false;
+Y.m.ciz = CZT.baslik;
+
+// ---- saklama: cihazda (localStorage), olursa Telegram bulutunda da ----
+const czAnah = () => "cz_" + String(anahtar(acik)).replace(/[^\w-]/g, "").slice(0, 100);
+function czYukle() { try { const v = JSON.parse(localStorage.getItem(czAnah())); if (v && Array.isArray(v.l)) return { l: v.l, t: v.t || 0 }; } catch (e) {} return { l: [], t: 0 }; }
+function czKaydet() {
+  const v = JSON.stringify({ t: CZ.t = Date.now(), l: CZ.l });
+  try { localStorage.setItem(czAnah(), v); } catch (e) {}
+  try { if (tg && tg.CloudStorage && tg.isVersionAtLeast("6.9") && v.length < 3900) tg.CloudStorage.setItem(czAnah(), v); } catch (e) {}
+}
+
+// ---- koordinatlar ----
+const czY = p => CK.h - (p - g.lo) / (g.hi - g.lo) * CK.h;
+const v2px = v => [((v[0] - CK.m[0][4]) / CK.step - CK.sol + .5) * CK.dl, czY(v[1])];
+const px2v = (x, y) => [Math.round(CK.m[0][4] + (CK.sol + x / CK.dl - .5) * CK.step), g.hi - y / CK.h * (g.hi - g.lo)];
+const fiy = p => fy(cev(p));
+function uzat(a, b, iki) {
+  let dx = b[0] - a[0], dy = b[1] - a[1]; const n = Math.hypot(dx, dy) || 1; dx = dx / n * EXT; dy = dy / n * EXT;
+  return [iki ? a[0] - dx : a[0], iki ? a[1] - dy : a[1], b[0] + dx, b[1] + dy];
+}
+// P: piksel noktaları → çizilecek parçalar (S), dikdörtgen (R), çokgen, yazılar
+function czGeo(k, P) {
+  const { u, h } = CK, S = [], [a, b, c] = P; let R = null, poly = null, T = "", tint = null;
+  const fx = n => n.toFixed(1), pr = yy => g.hi - yy / h * (g.hi - g.lo);
+  if (!a) return null;
+  switch (k) {
+    case "tr": if (b) S.push([a[0], a[1], b[0], b[1]]); break;
+    case "ray": if (b) S.push(uzat(a, b, 0)); break;
+    case "ext": if (b) S.push(uzat(a, b, 1)); break;
+    case "hor": S.push([0, a[1], u, a[1]]); break;
+    case "hray": S.push([a[0], a[1], u, a[1]]); break;
+    case "ver": S.push([a[0], 0, a[0], h]); break;
+    case "cross": S.push([0, a[1], u, a[1]], [a[0], 0, a[0], h]); break;
+    case "rect": if (b) R = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])]; break;
+    case "chan": if (b) {
+      S.push([a[0], a[1], b[0], b[1]]);
+      if (c) { const dx = b[0] - a[0], sl = Math.abs(dx) > 1e-6 ? (b[1] - a[1]) / dx : 0, dy = c[1] - (a[1] + sl * (c[0] - a[0]));
+        S.push([a[0], a[1] + dy, b[0], b[1] + dy]); poly = [[a[0], a[1]], [b[0], b[1]], [b[0], b[1] + dy], [a[0], a[1] + dy]]; }
+    } break;
+    case "fib": if (b) {
+      const x1 = Math.min(a[0], b[0]), x2 = Math.max(Math.max(a[0], b[0]), x1 + 120);
+      for (const l of FIB) { const yy = b[1] + (a[1] - b[1]) * l; S.push([x1, yy, x2, yy]);
+        T += `<text x="${fx(x1 + 4)}" y="${fx(yy - 4)}" class="czt">${l} (${E(fiy(pr(yy)))})</text>`; }
+      S.push([a[0], a[1], b[0], b[1], "d"]);
+    } break;
+    case "olc": if (b) {
+      const pa = pr(a[1]), pb = pr(b[1]), df = pb - pa, yz = pa ? df / pa * 100 : 0, n = Math.round((b[0] - a[0]) / CK.dl), ar = df >= 0, ren = ar ? "#26a69a" : "#ef5350";
+      R = [Math.min(a[0], b[0]), Math.min(a[1], b[1]), Math.abs(a[0] - b[0]), Math.abs(a[1] - b[1])]; tint = ren; S.push([a[0], a[1], b[0], b[1], "d"]);
+      const cx = R[0] + R[2] / 2, ty = ar ? R[1] - 34 : R[1] + R[3] + 6, y1 = ty + 14, y2 = ty + 27;
+      T = `<rect x="${fx(cx - 62)}" y="${fx(ty)}" width="124" height="34" rx="5" fill="${ren}"/><text x="${fx(cx)}" y="${fx(y1)}" text-anchor="middle" class="czm">${ar ? "+" : "−"}${E(say(Math.abs(yz), { maximumFractionDigits: 2 }))}% (${E(fiy(Math.abs(df)).replace(/^[-−]/, ""))})</text><text x="${fx(cx)}" y="${fx(y2)}" text-anchor="middle" class="czm">${Math.abs(n)} ${CZT.mum}</text>`;
+    } break;
+    case "pitch": if (b) {
+      if (c) { const mx = (b[0] + c[0]) / 2, my = (b[1] + c[1]) / 2; let dx = mx - a[0], dy = my - a[1]; const n = Math.hypot(dx, dy) || 1; dx = dx / n * EXT; dy = dy / n * EXT;
+        S.push([a[0], a[1], a[0] + dx, a[1] + dy], [b[0], b[1], b[0] + dx, b[1] + dy], [c[0], c[1], c[0] + dx, c[1] + dy], [b[0], b[1], c[0], c[1], "d"]); }
+      else S.push([a[0], a[1], b[0], b[1], "d"]);
+    } break;
+  }
+  return { S, R, poly, T, tint };
+}
+function czSvg(k, col, P, sel) {
+  const G = czGeo(k, P); if (!G) return ""; let s = "";
+  const f = n => n.toFixed(1), w = sel ? 2.6 : 1.8;
+  if (G.poly) s += `<path d="M${G.poly.map(p => f(p[0]) + " " + f(p[1])).join("L")}z" fill="${col}" opacity=".1"/>`;
+  if (G.R) s += `<rect x="${f(G.R[0])}" y="${f(G.R[1])}" width="${f(G.R[2])}" height="${f(G.R[3])}" fill="${G.tint || col}" fill-opacity=".15" ${k === "rect" ? `stroke="${col}" stroke-width="${w}"` : ""}/>`;
+  for (const q of G.S) s += `<path d="M${f(q[0])} ${f(q[1])}L${f(q[2])} ${f(q[3])}" stroke="${G.tint || col}" stroke-width="${w}" fill="none"${q[4] === "d" ? ' stroke-dasharray="4 4" opacity=".75"' : ""}/>`;
+  s += G.T;
+  if (sel) s += P.map(p => `<circle cx="${f(p[0])}" cy="${f(p[1])}" r="7" fill="#12143a" stroke="${col}" stroke-width="2.4"/>`).join("");
+  return s;
+}
+function czYenile(s) {
+  s = s || $("#svg"); if (!s || !CK || !CZ) return; const o = s.querySelector("#czg"); if (o) o.remove();
+  let x = ""; for (const d of CZ.l) x += czSvg(d.k, d.c, d.p.map(v2px), d.i === CZ.sel);
+  const c = CZ.cur; if (c) { const n = CZA.find(a => a[0] === c.k)[1], pv = c.pts.concat(c.f && c.pts.length < n ? [c.f] : []); x += czSvg(c.k, CZ.renk, pv.map(v2px), true); }
+  s.insertAdjacentHTML("beforeend", `<g id="czg" clip-path="url(#kp)" font-size="11" font-weight="700">${x}</g>`);
+}
+function cizCiz(s, w, h, u, y, dl, sol, m) {      // cizgi() her çizişte çağırır
+  CK = null; if (!CZ || !PRO || m.length < 2 || !isFinite(m[0][4])) return;
+  const st = (m[m.length - 1][4] - m[0][4]) / (m.length - 1); if (!(st > 0) || !isFinite(st)) return;
+  CK = { w, h, u, dl, sol, m, step: st }; czYenile(s);
+}
+
+// ---- dokunma ----
+const dSeg = (px, py, a, b, c, d) => { const dx = c - a, dy = d - b, l = dx * dx + dy * dy, t = l ? Math.max(0, Math.min(1, ((px - a) * dx + (py - b) * dy) / l)) : 0; return Math.hypot(px - a - t * dx, py - b - t * dy); };
+function czVur(d, pt) {
+  const G = czGeo(d.k, d.p.map(v2px)); if (!G) return false;
+  if (G.R && pt[0] >= G.R[0] && pt[0] <= G.R[0] + G.R[2] && pt[1] >= G.R[1] && pt[1] <= G.R[1] + G.R[3]) return true;
+  return G.S.some(q => dSeg(pt[0], pt[1], q[0], q[1], q[2], q[3]) < 16);
+}
+const czNokta = e => { const r = $("#grafik").getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+function czBitir() {
+  const c = CZ.cur, n = CZA.find(a => a[0] === c.k)[1];
+  const d = { i: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), k: c.k, p: c.pts.slice(0, n).map(v => [v[0], +v[1].toPrecision(9)]), c: CZ.renk };
+  CZ.l.push(d); if (CZ.l.length > 60) CZ.l.shift(); CZ.sel = d.i; CZ.arac = null; CZ.cur = null; czKaydet(); titre("ok"); czBar(); czYenile();
+}
+function czDown(e) {
+  if (!CZ || !PRO || !CK || !g.hi || e.target.closest("#sifir") || e.target.closest("#tut i")) return;
+  const pt = czNokta(e); if (pt[0] > CK.u) return;
+  if (CZ.arac) {
+    e.stopImmediatePropagation(); if (!e.isPrimary) return;
+    $("#grafik").setPointerCapture(e.pointerId); g.im = null; const v = px2v(pt[0], pt[1]);
+    if (!CZ.cur) CZ.cur = { k: CZ.arac, pts: [], f: v };
+    const ilk = CZ.cur.pts.length === 0; if (ilk) CZ.cur.pts.push(v); CZ.cur.f = v;
+    CZ.dw = { id: e.pointerId, x: pt[0], y: pt[1], ilk, gez: false };
+    if (CZA.find(a => a[0] === CZ.cur.k)[1] === 1) czBitir(); else czYenile();
+    return;
+  }
+  const sec = CZ.sel && CZ.l.find(x => x.i === CZ.sel);
+  const basla = (d, hi) => { e.stopImmediatePropagation(); $("#grafik").setPointerCapture(e.pointerId); CZ.sel = d.i; CZ.dw = { id: e.pointerId, x: pt[0], y: pt[1], d, hi, o: d.p.map(v2px), gez: false }; if (!CZ.ac) CZ.ac = true; czBar(); czYenile(); };
+  if (sec) { const hi = sec.p.map(v2px).findIndex(q => Math.hypot(q[0] - pt[0], q[1] - pt[1]) < 24); if (hi >= 0) return basla(sec, hi); }
+  for (let i = CZ.l.length - 1; i >= 0; i--) if (czVur(CZ.l[i], pt)) return basla(CZ.l[i], -1);
+  if (CZ.sel) { CZ.sel = null; czBar(); czYenile(); }
+}
+function czMove(e) {
+  if (!CZ || !CK) return; const w = CZ.dw, pt = czNokta(e);
+  if (w && e.pointerId === w.id) {
+    if (Math.hypot(pt[0] - w.x, pt[1] - w.y) > 8) w.gez = true;
+    if (CZ.cur) { CZ.cur.f = px2v(pt[0], pt[1]); if (w.ilk) { /* ilk nokta sabit */ } czYenile(); }
+    else if (w.d && w.gez) {
+      const dx = pt[0] - w.x, dy = pt[1] - w.y;
+      if (w.hi >= 0) w.d.p[w.hi] = px2v(w.o[w.hi][0] + dx, w.o[w.hi][1] + dy);
+      else w.d.p = w.o.map(q => px2v(q[0] + dx, q[1] + dy));
+      czYenile();
+    }
+  } else if (!w && CZ.cur && CZ.cur.pts.length && e.pointerType === "mouse") { CZ.cur.f = px2v(pt[0], pt[1]); czYenile(); }
+}
+function czUp(e) {
+  const w = CZ && CZ.dw; if (!w || e.pointerId !== w.id) return; CZ.dw = null;
+  if (CZ.cur) {
+    const v = px2v(...czNokta(e)), n = CZA.find(a => a[0] === CZ.cur.k)[1];
+    if (!w.ilk || w.gez) CZ.cur.pts.push(v); CZ.cur.f = v;
+    if (CZ.cur.pts.length >= n) czBitir(); else { czBar(); czYenile(); }
+  } else if (w.d) { if (w.gez) { w.d.p = w.d.p.map(v => [Math.round(v[0]), +v[1].toPrecision(9)]); czKaydet(); } czYenile(); }
+}
+function czIptal() { if (CZ) { CZ.cur = null; CZ.dw = null; CZ.arac = null; } }
+
+// ---- araç çubuğu ----
+const CKIL = `<svg class="kil" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 11h12v9H6zM8.5 11V8a3.5 3.5 0 0 1 7 0v3"/></svg>`;
+function czBar() {
+  const b = $("#czbar"); if (!b || !CZ) return;
+  const sel = CZ.l.find(x => x.i === CZ.sel), a = CZA.find(x => x[0] === CZ.arac);
+  const ip = a ? CZT.nokta((CZ.cur ? Math.min(CZ.cur.pts.length + 1, a[1]) : 1), a[1]) : sel ? CZT.sec : CZ.ac ? CZT.ipucu : "";
+  b.innerHTML = `<div class="czust"><button class="czac" data-cza="ac" aria-pressed="${CZ.ac}">${cs("M4 20l1-4L17 4a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3")}${CZT.btn}${PRO ? "" : CKIL}</button><span class="czip">${E(ip)}</span></div>` +
+    (CZ.ac ? `<div class="cztep" role="toolbar">${CZA.map(x => `<button data-czt="${x[0]}" aria-pressed="${CZ.arac === x[0]}">${x[3]}<span>${E(x[2])}</span></button>`).join("")}</div>` : "") +
+    (CZ.ac && PRO && (sel || CZ.arac) ? `<div class="czalt">${CZR.map(c => `<button class="czr" data-czr="${c}" style="--c:${c}" aria-label="${CZT.renk}" aria-pressed="${(sel ? sel.c : CZ.renk) === c}"></button>`).join("")}${sel ? `<button class="czsil" data-cza="sil">${CZT.sil}</button>` : ""}</div>` : "") +
+    (CZ.ac && PRO && CZ.l.length && !CZ.arac ? `<div class="czalt"><button class="czsil" data-cza="hepsi">${CZ.sil ? CZT.emin : CZT.hepsi}</button></div>` : "") +
+    (CZ.kilit && !PRO ? `<div class="czkilit"><b>${CKIL}${CZT.kilit}</b><p>${CZT.kd}</p><button class="ana" data-menu="premium">${Y.gec}</button></div>` : "");
+}
+function cizAc() {                            // coin ekranı açılınca
+  const c0 = acik, o = czYukle(); CZ = { l: o.l, t: o.t, ac: cizHemen, arac: null, cur: null, dw: null, sel: null, renk: CZR[0], kilit: false, sil: 0 }; cizHemen = false; CK = null;
+  czBar(); const kap = $("#grafik");
+  kap.addEventListener("pointerdown", czDown, true); kap.addEventListener("pointermove", czMove, true);
+  kap.addEventListener("pointerup", czUp, true); kap.addEventListener("pointercancel", e => { if (CZ && CZ.dw && CZ.dw.id === e.pointerId) { CZ.dw = null; if (CZ.cur && CZ.cur.pts.length < 2) CZ.cur = null; czYenile(); } }, true);
+  try {
+    if (PRO && tg && tg.CloudStorage && tg.isVersionAtLeast("6.9")) tg.CloudStorage.getItem(czAnah(), (er, v) => {
+      if (er || !v || acik !== c0 || !CZ) return;
+      try { const j = JSON.parse(v); if (j.t > CZ.t && Array.isArray(j.l)) { CZ.l = j.l; CZ.t = j.t; try { localStorage.setItem(czAnah(), v); } catch (x) {} czBar(); czYenile(); } } catch (x) {}
+    });
+  } catch (e) {}
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return; const d = b.dataset;
+  if (d.czsec) { const k = d.czsec.slice(1); cizHemen = true; titre(); ac(d.czsec[0] === "i" ? COIN.find(c => c.id === +k) : COIN.find(c => c.src === "b" && c.s === k) || { s: k, src: "b" }); return; }
+  if (!CZ || !acik) return;
+  if (d.cza === "ac") { titre(); CZ.ac = !CZ.ac; if (!CZ.ac) { czIptal(); CZ.sel = null; CZ.kilit = false; } czBar(); czYenile(); }
+  else if (d.czt) {
+    titre(); if (!PRO) { CZ.kilit = true; czBar(); return; }
+    CZ.sel = null; CZ.cur = null; CZ.dw = null; CZ.arac = CZ.arac === d.czt ? null : d.czt; if (CZ.arac) g.im = null; czBar(); czYenile();
+  } else if (d.czr) {
+    titre(); const s = CZ.l.find(x => x.i === CZ.sel); CZ.renk = d.czr; if (s) { s.c = d.czr; czKaydet(); } czBar(); czYenile();
+  } else if (d.cza === "sil") { titre(); CZ.l = CZ.l.filter(x => x.i !== CZ.sel); CZ.sel = null; czKaydet(); czBar(); czYenile(); }
+  else if (d.cza === "hepsi") {
+    titre(); if (!CZ.sil) { CZ.sil = 1; setTimeout(() => { if (CZ && CZ.sil) { CZ.sil = 0; czBar(); } }, 3000); }
+    else { CZ.l = []; CZ.sel = null; CZ.sil = 0; czKaydet(); }
+    czBar(); czYenile();
+  }
+});
+
+// ---- ana ekran: "Çizim" aracı, coin seç ve grafiğini çizim moduyla aç ----
+function czListe(q) {
+  const a = q.toUpperCase().replace(/[İI]/g, "I").replace(/[^A-Z0-9 ]/g, "").trim(), uy = k => !a || adUyar(cvAd(k).toUpperCase(), a) || cvAd(k) === a;
+  const satir = k => { const p = (cvFiyat(k) || {}).p; return `<button class="cvr" data-czsec="${E(k)}">${cvLogo(k)}<b>${E(cvIsim(k))}</b><small>${p ? fy(p, "USD") : ""}</small></button>`; };
+  const bol = (ad, l) => l.length ? `<p class="czbaslik">${ad}</p>${l.map(satir).join("")}` : "";
+  const hepsi = (liste ? [...liste].sort((x, y) => F[y].v - F[x].v) : POP).filter(s => !takipte(s)).map(s => "s" + s).filter(uy);
+  if (a) hepsi.sort((x, y) => { const s = z => { const c = z.slice(1); return c === a ? 0 : (ADI[c] || "").startsWith(a) ? 1 : c.startsWith(a) ? 2 : 3; }; return s(x) - s(y); });
+  return bol(CZT.coin, COIN.map(c => "i" + c.id).filter(uy)) + bol(CZT.tum, hepsi.slice(0, 60)) || `<div class="bos">${CZT.yok}</div>`;
+}
+EKRAN.ciz = () => PRO
+  ? kart("", `<p class="czgiris">${CZT.giris}</p><div class="cvara czq">${BUY}<input id="czq" type="search" autocomplete="off" autocapitalize="characters" enterkeyhint="done" placeholder="${CZT.ara}" aria-label="${CZT.ara}"></div><div id="czl">${czListe("")}</div>`)
+  : kart("", `<div class="czkilit"><b>${CKIL}${CZT.kilit}</b><p>${CZT.kd}</p><div class="cztep tam">${CZA.map(x => `<span class="czsoluk">${x[3]}<span>${E(x[2])}</span></span>`).join("")}</div><button class="ana" data-menu="premium">${Y.gec}</button></div>`);
+document.addEventListener("input", e => { if (e.target.id === "czq") $("#czl").innerHTML = czListe(e.target.value); });
+</script>
+<script>
+"use strict";
 // Telefon görünümü: ana ekran (widget'lar, coin şeridi, uygulama simgeleri), alt dock ve hızlı alarm çekmecesi.
 const T = TR ? { ev: "Ana ekran", coin: "Coin'lerim", yeni: "Alarm kur", piyasa: "Piyasa", alarm: "Alarmlarım", yakin: "En yakın alarm", ilk: "İlk alarmını kur", ilka: "Coin seç, çizgiyi sürükle.",
   kaldi: n => `%${n} kaldı`, suan: "şu an", hangi: "Hangi coin için?", senin: "Coin'lerin", populer: "Popüler", ara: "Başka coin ara", ekle: "Ekle", pf: "Portföyüm", listen: "Listen boş", geri: "Geri", kapat: "Kapat", bul: "Coin ara" }
@@ -2231,14 +2496,14 @@ const IK = {
   premium: "M5 19h14M5 15.5L3.5 7.5 8.5 11 12 5l3.5 6 5-3.5-1.5 8z", invite: "M5 11.5h14V20H5zM4 7.5h16v4H4zM12 7.5V20M12 7.5c-5 0-4.5-4.5-2.5-4.5S12 7.5 12 7.5s.5-4.5 2.5-4.5S17 7.5 12 7.5",
   help: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.8.4-1.1 1-1.1 1.8M12 16.8v.1", support: "M4 5h16v11h-9l-5 4v-4H4zM8.5 10.5v.1M12 10.5v.1M15.5 10.5v.1",
   suggest: "M9.5 18h5M10.5 21h3M8.5 14a5.8 5.8 0 1 1 7 0c-.7.6-1 1.2-1 2h-5c0-.8-.3-1.4-1-2z", lang: "M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c3.2 3 3.2 15 0 18M12 3c-3.2 3-3.2 15 0 18",
-  cevir: "M7 4v14M3.5 14.5L7 18l3.5-3.5M17 20V6M13.5 9.5L17 6l3.5 3.5",
+  cevir: "M7 4v14M3.5 14.5L7 18l3.5-3.5M17 20V6M13.5 9.5L17 6l3.5 3.5", ciz: "M4 20l1-4L17 4a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3",
   site: "M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1", kanal: "M4 10v4h3l8 4V6l-8 4zM18.5 9c1.5 1.7 1.5 4.3 0 6",
   adm: "M4 7h8M18 7h2M4 17h2M12 17h8M15 5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM9 15a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"
 };
-const RENK = { portfolio: ["#ffb52e", "#ff6a00"], cevir: ["#12e6d0", "#007f9c"], listing: ["#1dff9b", "#00a86b"], summary: ["#ffe11f", "#ff9d00"], premium: ["#ff3df2", "#8b1dff"], invite: ["#ff5f8f", "#e0123f"], help: ["#00eaff", "#0077ff"],
+const RENK = { portfolio: ["#ffb52e", "#ff6a00"], cevir: ["#12e6d0", "#007f9c"], ciz: ["#39d0ff", "#7a3bff"], listing: ["#1dff9b", "#00a86b"], summary: ["#ffe11f", "#ff9d00"], premium: ["#ff3df2", "#8b1dff"], invite: ["#ff5f8f", "#e0123f"], help: ["#00eaff", "#0077ff"],
   support: ["#3ddc6a", "#0b8f3f"], suggest: ["#ffd84d", "#e07b00"], lang: ["#4d9bff", "#2b2bff"], site: ["#9aa5ff", "#5a4bff"], kanal: ["#2ec9ff", "#0a6fd6"], adm: ["#8a90b8", "#3c4170"] };
-const KISA = TR ? { portfolio: "Portföy", cevir: "Çevirici", listing: "Listeleme", summary: "Raporlar", premium: "Premium", invite: "Davet et", help: "Yardım", support: "Destek", suggest: "Öneri", lang: "Dil", site: "Web sitesi", kanal: "Kanal", adm: "Yönetici" }
-  : { portfolio: "Portfolio", cevir: "Converter", listing: "Listings", summary: "Reports", premium: "Premium", invite: "Invite", help: "Help", support: "Support", suggest: "Ideas", lang: "Language", site: "Website", adm: "Admin" };
+const KISA = TR ? { portfolio: "Portföy", cevir: "Çevirici", ciz: "Çizim", listing: "Listeleme", summary: "Raporlar", premium: "Premium", invite: "Davet et", help: "Yardım", support: "Destek", suggest: "Öneri", lang: "Dil", site: "Web sitesi", kanal: "Kanal", adm: "Yönetici" }
+  : { portfolio: "Portfolio", cevir: "Converter", ciz: "Drawing", listing: "Listings", summary: "Reports", premium: "Premium", invite: "Invite", help: "Help", support: "Support", suggest: "Ideas", lang: "Language", site: "Website", adm: "Admin" };
 if (CEV) kat(KISA, CEV.KISA);
 const arabtn = () => `<button class="arabtn" data-ara2>${svg("buyutec")}<span>${Y.ara}</span></button>`;
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
