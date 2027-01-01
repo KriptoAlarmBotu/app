@@ -163,7 +163,7 @@ function ekCiz() {
   if (!c.id) { e.innerHTML = `<div class="kur"><button class="ikinci" data-is="ekle">${Z.ekle}</button></div><div class="son"></div>`; return; }
   const h = (B.f || {})[c.id], p = simdi();
   e.innerHTML = kuruluKart() + (K ? kart(Z.pfb, (h && p ? pfSatir(h, p) : "") + kutu("pfm", Z.miktar, h ? sayTam(h[0]) : "", E(c.s)) + kutu("pfa", Z.alis, h && h[1] ? tam(cev(h[1])) : "", para === "TRY" ? "₺" : "$") +
-    `<button class="ikinci" data-is="pf">${Z.kaydet}</button>${h ? `<button class="ikinci tehlike" data-is="pfsil">${Z.pfsil}</button>` : ""}`) : "") +
+    `<button class="ikinci yesil" data-is="pf">${Z.kaydet}</button>${h ? `<button class="ikinci tehlike" data-is="pfsil">${Z.pfsil}</button>` : ""}`) : "") +
     `<div class="kur"><button class="ikinci" data-is="analiz">${Z.analiz}${PRO ? "" : " ⭐"}</button><button class="ikinci tehlike" data-is="cikar">${Z.cikar}</button></div><div class="son"></div>`;
 }
 const sayTam = n => say(n, { maximumFractionDigits: 12 });
