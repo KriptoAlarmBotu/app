@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* eski kopya kalmasın: sürüm numarası değiştiyse sayfayı önbelleği atlayarak yeniden aç */
-(function(){try{var B="1798839001",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
+(function(){try{var B="1798839307",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
 fetch("v.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();
 if(/^\d+$/.test(t)&&t!==B&&u.searchParams.get("v")!==t){u.searchParams.set("v",t);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -31,10 +31,11 @@ button{cursor:pointer}
 .ust h1{font-size:27px;font-weight:800;letter-spacing:-.01em;flex:1;color:var(--fiyat);text-shadow:0 0 18px #00eaff99}
 .para{display:flex;border:1px solid var(--cizgi);border-radius:99px;overflow:hidden}
 .para button{min-width:44px;height:36px;font-weight:600;color:var(--soluk)}
-.para [aria-pressed=true]{background:var(--pembe);color:#1c0019;box-shadow:0 0 16px #ff3df2aa}
+.para [aria-pressed=true]{background:none;box-shadow:none}
 .para button{display:grid;place-items:center;padding:0 6px}
-.para .logo{width:26px;height:26px;font-size:15px;line-height:26px;opacity:.55;box-shadow:none}
-.para [aria-pressed=true] .logo{opacity:1;box-shadow:0 0 0 2px #fff}
+.para button{min-width:52px;height:46px}
+.para .logo{width:24px;height:24px;font-size:14px;line-height:24px;opacity:.5;box-shadow:none;transition:width .15s,height .15s}
+.para [aria-pressed=true] .logo{width:34px;height:34px;font-size:19px;line-height:34px;opacity:1;box-shadow:0 0 0 2px #fff,0 0 14px #ffffff55}
 .ara{display:block;width:calc(100% - 36px);margin:2px 18px 8px;height:46px;padding:0 14px;background:var(--panel);border:1px solid #00eaff66;border-radius:10px;outline-offset:0}
 .ara:focus{outline:0;border-color:var(--fiyat);box-shadow:0 0 16px #00eaff66}
 .ara::placeholder{color:var(--soluk)}
