@@ -12,3 +12,4 @@ const UYG2 = {"ar":{"b":["عن {x}","الترتيب","القيمة السوقي�
   L2.t.forEach((a, i) => { if (CZA[i]) CZA[i][2] = a; });
   Y.m.ciz = L2.c[1];
 })();
+if (!TR) { const G = { ar: "تراجع", cs: "Zpět", de: "Rückgängig", el: "Αναίρεση", es: "Deshacer", fa: "بازگردانی", fr: "Annuler", hu: "Visszavonás", id: "Urungkan", it: "Annulla", nl: "Ongedaan maken", pl: "Cofnij", pt: "Desfazer", ro: "Anulează", ru: "Отменить", sv: "Ångra", uk: "Скасувати", vi: "Hoàn tác" }; if (G[DK]) CZT.geri = G[DK]; }

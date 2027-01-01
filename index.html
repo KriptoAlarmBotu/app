@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <script>/* eski kopya kalmasın: sürüm numarası değiştiyse sayfayı önbelleği atlayarak yeniden aç */
-(function(){try{var B="1798843645",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
+(function(){try{var B="1798843993",u=new URL(location.href);if(u.searchParams.get("v")===B)return;
 fetch("v.txt?t="+Date.now(),{cache:"no-store"}).then(function(r){return r.ok?r.text():""}).then(function(t){t=(t||"").trim();
 if(/^\d+$/.test(t)&&t!==B&&u.searchParams.get("v")!==t){u.searchParams.set("v",t);location.replace(u.toString())}}).catch(function(){})}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
@@ -420,6 +420,9 @@ html{touch-action:pan-x pan-y}
 #svg .czn{fill:#0b0c24;font-size:11.5px;font-weight:800}
 @media (pointer:fine){.cztep,.sab div{scrollbar-width:thin;scrollbar-color:#3b3f8c transparent;padding-bottom:8px;cursor:grab}.cztep::-webkit-scrollbar,.sab div::-webkit-scrollbar{display:block;height:6px}.cztep::-webkit-scrollbar-thumb,.sab div::-webkit-scrollbar-thumb{background:#3b3f8c;border-radius:3px}}
 .surukleniyor{cursor:grabbing!important;user-select:none}
+.czgeri{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:17px;border:1px solid #39d0ff88;background:#39d0ff14;color:#7fe3ff;font-weight:800;font-size:14px}
+.czgeri svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.czgeri:disabled{opacity:.35}
 </style>
 </head>
 <body>
@@ -2285,14 +2288,14 @@ const CZT = TR ? {
   ara: "Coin ara", nokta: (n, t) => t === 1 ? "Grafiğe dokun" : `Dokun ya da sürükle: ${n}/${t}. nokta`, sec: "Taşımak için sürükle, köşelerden uzat",
   ipucu: "Bir araç seç, sonra grafiğe dokun", sil: "Sil", hepsi: "Hepsini sil", emin: "Emin misin?", renk: "Renk", mum: "mum",
   sabB: "Hazır alarmlar", sabD: "{s} %{n} düşerse", sabU: "{s} %{n} yükselirse", alB: "Bu seviyeye alarm kur", ust: "Üst kenar", alt: "Alt kenar", simdi: "Şimdi", alTost: "Alarm fiyatı ayarlandı. Aşağıdaki düğmeyle kur.",
-  gos: "Göstergeler", not: "Not", notYaz: "Notunu yaz", tamam: "Tamam",
+  gos: "Göstergeler", not: "Not", notYaz: "Notunu yaz", tamam: "Tamam", geri: "Geri al",
   kilit: "Çizim araçları Premium'a özel", kd: "Trend çizgisi, Fibonacci, kanal ve daha fazlası. Hepsini aynı anda, istediğin coin'de kullan.", coin: "Coin'lerim", tum: "Bütün coin'ler", yok: "Sonuç yok"
 } : {
   btn: "Draw", baslik: "Chart drawing", giris: "Pick a coin and open the drawing tools on its chart. Drawings are saved per coin on this device.",
   ara: "Search coins", nokta: (n, t) => t === 1 ? "Tap the chart" : `Tap or drag: point ${n} of ${t}`, sec: "Drag to move, pull the corners to resize",
   ipucu: "Pick a tool, then tap the chart", sil: "Delete", hepsi: "Clear all", emin: "Sure?", renk: "Color", mum: "bars",
   sabB: "Ready-made alarms", sabD: "{s} drops {n}%", sabU: "{s} rises {n}%", alB: "Set an alarm at this level", ust: "Top edge", alt: "Bottom edge", simdi: "Now", alTost: "Alarm price set. Confirm with the button below.",
-  gos: "Indicators", not: "Note", notYaz: "Write your note", tamam: "Done",
+  gos: "Indicators", not: "Note", notYaz: "Write your note", tamam: "Done", geri: "Undo",
   kilit: "Drawing tools are Premium", kd: "Trend lines, Fibonacci, channels and more. Use them all together on any coin.", coin: "My coins", tum: "All coins", yok: "No results"
 };
 const cs = (d, n = []) => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/>${n.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2"/>`).join("")}</svg>`;
@@ -2457,11 +2460,12 @@ function czVur(d, pt) {
   return G.S.some(q => dSeg(pt[0], pt[1], q[0], q[1], q[2], q[3]) < 16);
 }
 const czNokta = e => { const r = $("#grafik").getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+const czU = () => { CZ.u.push(JSON.stringify(CZ.l)); if (CZ.u.length > 30) CZ.u.shift(); };
 function czBitir() {
   const c = CZ.cur, n = CZA.find(a => a[0] === c.k)[1];
   const d = { i: Date.now().toString(36) + Math.random().toString(36).slice(2, 5), k: c.k, p: c.pts.slice(0, n).map(v => [v[0], +v[1].toPrecision(9)]), c: CZ.renk };
   if (c.k === "not") d.x = "";
-  CZ.l.push(d); if (CZ.l.length > 60) CZ.l.shift(); CZ.sel = d.i; CZ.arac = null; CZ.cur = null; czKaydet(); titre("ok"); czBar(); czYenile(); if (d.k === "not") { const i = $("#cznot"); if (i) i.focus(); }
+  czU(); CZ.l.push(d); if (CZ.l.length > 60) CZ.l.shift(); CZ.sel = d.i; CZ.arac = null; CZ.cur = null; czKaydet(); titre("ok"); czBar(); czYenile(); if (d.k === "not") { const i = $("#cznot"); if (i) i.focus(); }
 }
 function czDown(e) {
   if (!CZ || !PRO || !CK || !g.hi || e.target.closest("#sifir") || e.target.closest("#tut i")) return;
@@ -2476,7 +2480,7 @@ function czDown(e) {
     return;
   }
   const sec = CZ.sel && CZ.l.find(x => x.i === CZ.sel);
-  const basla = (d, hi) => { e.stopImmediatePropagation(); $("#grafik").setPointerCapture(e.pointerId); CZ.sel = d.i; CZ.dw = { id: e.pointerId, x: pt[0], y: pt[1], d, hi, o: d.p.map(v2px), gez: false }; if (!CZ.ac) CZ.ac = true; czBar(); czYenile(); };
+  const basla = (d, hi) => { e.stopImmediatePropagation(); $("#grafik").setPointerCapture(e.pointerId); CZ.sel = d.i; CZ.dw = { id: e.pointerId, x: pt[0], y: pt[1], d, hi, o: d.p.map(v2px), gez: false, snap: JSON.stringify(CZ.l) }; if (!CZ.ac) CZ.ac = true; czBar(); czYenile(); };
   if (sec) { const hi = sec.p.map(v2px).findIndex(q => Math.hypot(q[0] - pt[0], q[1] - pt[1]) < 24); if (hi >= 0) return basla(sec, hi); }
   for (let i = CZ.l.length - 1; i >= 0; i--) if (czVur(CZ.l[i], pt)) return basla(CZ.l[i], -1);
   if (CZ.sel) { CZ.sel = null; czBar(); czYenile(); }
@@ -2500,7 +2504,7 @@ function czUp(e) {
     const v = px2v(...czNokta(e)), n = CZA.find(a => a[0] === CZ.cur.k)[1];
     if (!w.ilk || w.gez) CZ.cur.pts.push(v); CZ.cur.f = v;
     if (CZ.cur.pts.length >= n) czBitir(); else { czBar(); czYenile(); }
-  } else if (w.d) { if (w.gez) { w.d.p = w.d.p.map(v => [Math.round(v[0]), +v[1].toPrecision(9)]); czKaydet(); } czYenile(); }
+  } else if (w.d) { if (w.gez) { CZ.u.push(w.snap); if (CZ.u.length > 30) CZ.u.shift(); w.d.p = w.d.p.map(v => [Math.round(v[0]), +v[1].toPrecision(9)]); czKaydet(); } czYenile(); }
 }
 function czIptal() { if (CZ) { CZ.cur = null; CZ.dw = null; CZ.arac = null; } }
 
@@ -2525,7 +2529,7 @@ function czBar() {
   b.innerHTML = `<div class="czust"><button class="czac" data-cza="ac" aria-pressed="${CZ.ac}">${cs("M4 20l1-4L17 4a2.1 2.1 0 0 1 3 3L8 19zM14.5 6.5l3 3")}${CZT.btn}${PRO ? "" : CKIL}</button><span class="czip">${E(ip)}</span></div>` +
     (CZ.ac ? `<div class="cztep" role="toolbar">${CZA.map(x => `<button data-czt="${x[0]}" aria-pressed="${CZ.arac === x[0]}">${x[3]}<span>${E(x[2])}</span></button>`).join("")}</div>` : "") +
     (CZ.ac && PRO && (sel || CZ.arac) ? `<div class="czalt">${CZR.map(c => `<button class="czr" data-czr="${c}" style="--c:${c}" aria-label="${CZT.renk}" aria-pressed="${(sel ? sel.c : CZ.renk) === c}"></button>`).join("")}${sel ? `<button class="czsil" data-cza="sil">${CZT.sil}</button>` : ""}</div>` : "") +
-    (CZ.ac && PRO && CZ.l.length && !CZ.arac ? `<div class="czalt"><button class="czsil" data-cza="hepsi">${CZ.sil ? CZT.emin : CZT.hepsi}</button></div>` : "") +
+    (CZ.ac && PRO && (CZ.l.length || CZ.u.length || CZ.cur) ? `<div class="czalt">${CZ.l.length && !CZ.arac ? `<button class="czsil" data-cza="hepsi">${CZ.sil ? CZT.emin : CZT.hepsi}</button>` : ""}<button class="czgeri" data-cza="geri" ${CZ.u.length || CZ.cur ? "" : "disabled"}>${cs("M9 7L4 12l5 5M4 12h10a6 6 0 0 1 0 12")}${CZT.geri}</button></div>` : "") +
     (CZ.ac && PRO && sel && sel.k === "not" ? `<div class="cznot"><input id="cznot" maxlength="40" autocomplete="off" placeholder="${E(CZT.notYaz)}" value="${E(sel.x || "")}"><button class="ana" data-cza="tamam">${CZT.tamam}</button></div>` : "") +
     (CZ.ac && PRO && sel && czSev(sel).length ? `<div class="czal"><span>${CZT.alB}</span>${czSev(sel).map(([a, p]) => `<button data-czal="${p}">${a ? E(a) + " · " : ""}${E(fiy(p))}</button>`).join("")}</div>` : "") +
     (CZ.ac ? `<div class="czgos"><span>${CZT.gos}</span>${[["ma", "MA 20"], ["ema", "EMA 20"], ["bb", "Bollinger"], ["rsi", "RSI 14"]].map(([k, a]) => `<button data-czg="${k}" style="--c:${GOSR[k]}" aria-pressed="${!!(PRO && GOS[k])}">${a}</button>`).join("")}</div>` : "") +
@@ -2533,7 +2537,7 @@ function czBar() {
 }
 function cizAc() {                            // coin ekranı açılınca
   { const k = $("#grafik"); if (k && !$("#rsip")) k.insertAdjacentHTML("afterend", '<svg id="rsip" class="rsip" hidden preserveAspectRatio="none" aria-hidden="true"></svg>'); }
-  const c0 = acik, o = czYukle(); CZ = { l: o.l, t: o.t, ac: cizHemen, arac: null, cur: null, dw: null, sel: null, renk: CZR[0], kilit: false, sil: 0 }; cizHemen = false; CK = null;
+  const c0 = acik, o = czYukle(); CZ = { u: [], l: o.l, t: o.t, ac: cizHemen, arac: null, cur: null, dw: null, sel: null, renk: CZR[0], kilit: false, sil: 0 }; cizHemen = false; CK = null;
   czBar(); const kap = $("#grafik");
   kap.addEventListener("pointerdown", czDown, true); kap.addEventListener("pointermove", czMove, true);
   kap.addEventListener("pointerup", czUp, true); kap.addEventListener("pointercancel", e => { if (CZ && CZ.dw && CZ.dw.id === e.pointerId) { CZ.dw = null; if (CZ.cur && CZ.cur.pts.length < 2) CZ.cur = null; czYenile(); } }, true);
@@ -2552,17 +2556,23 @@ document.addEventListener("click", e => {
   if (!CZ || !acik) return;
   if (d.czal) { titre(); g.tur = "t"; g.hedef = +d.czal; g.yz = false; document.querySelectorAll("[data-tur]").forEach(x => x.setAttribute("aria-pressed", x.dataset.tur === "t")); olcek(); cizgi(); kurCiz(); const kk = $("#kur"); if (kk) kk.scrollIntoView({ behavior: "smooth", block: "center" }); bildir(CZT.alTost); return; }
   if (d.czg) { titre(); if (!PRO) { CZ.kilit = true; czBar(); return; } GOS[d.czg] = GOS[d.czg] ? 0 : 1; try { localStorage.setItem("gos", JSON.stringify(GOS)); } catch (x) {} czBar(); cizgi(); return; }
+  if (d.cza === "geri") {
+    titre();
+    if (CZ.cur && CZ.cur.pts.length) { CZ.cur.pts.pop(); if (!CZ.cur.pts.length) CZ.cur = null; else CZ.cur.f = CZ.cur.pts[CZ.cur.pts.length - 1]; }
+    else if (CZ.u.length) { CZ.l = JSON.parse(CZ.u.pop()); if (!CZ.l.some(x => x.i === CZ.sel)) CZ.sel = null; CZ.nu = null; CZ.sil = 0; czKaydet(); }
+    czBar(); czYenile(); return;
+  }
   if (d.cza === "tamam") { const i = $("#cznot"); if (i) i.blur(); CZ.sel = null; czBar(); czYenile(); return; }
   if (d.cza === "ac") { titre(); CZ.ac = !CZ.ac; if (!CZ.ac) { czIptal(); CZ.sel = null; CZ.kilit = false; } czBar(); czYenile(); }
   else if (d.czt) {
     titre(); if (!PRO) { CZ.kilit = true; czBar(); return; }
     CZ.sel = null; CZ.cur = null; CZ.dw = null; CZ.arac = CZ.arac === d.czt ? null : d.czt; if (CZ.arac) g.im = null; czBar(); czYenile();
   } else if (d.czr) {
-    titre(); const s = CZ.l.find(x => x.i === CZ.sel); CZ.renk = d.czr; if (s) { s.c = d.czr; czKaydet(); } czBar(); czYenile();
-  } else if (d.cza === "sil") { titre(); CZ.l = CZ.l.filter(x => x.i !== CZ.sel); CZ.sel = null; czKaydet(); czBar(); czYenile(); }
+    titre(); const s = CZ.l.find(x => x.i === CZ.sel); CZ.renk = d.czr; if (s && s.c !== d.czr) { czU(); s.c = d.czr; czKaydet(); } czBar(); czYenile();
+  } else if (d.cza === "sil") { titre(); czU(); CZ.l = CZ.l.filter(x => x.i !== CZ.sel); CZ.sel = null; czKaydet(); czBar(); czYenile(); }
   else if (d.cza === "hepsi") {
     titre(); if (!CZ.sil) { CZ.sil = 1; setTimeout(() => { if (CZ && CZ.sil) { CZ.sil = 0; czBar(); } }, 3000); }
-    else { CZ.l = []; CZ.sel = null; CZ.sil = 0; czKaydet(); }
+    else { czU(); CZ.l = []; CZ.sel = null; CZ.sil = 0; czKaydet(); }
     czBar(); czYenile();
   }
 });
@@ -2580,7 +2590,7 @@ EKRAN.ciz = () => PRO
   ? kart("", `<p class="czgiris">${CZT.giris}</p><div class="cvara czq">${BUY}<input id="czq" type="search" autocomplete="off" autocapitalize="characters" enterkeyhint="done" placeholder="${CZT.ara}" aria-label="${CZT.ara}"></div><div id="czl">${czListe("")}</div>`)
   : kart("", `<div class="czkilit"><b>${CKIL}${CZT.kilit}</b><p>${CZT.kd}</p><div class="cztep tam">${CZA.map(x => `<span class="czsoluk">${x[3]}<span>${E(x[2])}</span></span>`).join("")}</div><button class="ana" data-menu="premium">${Y.gec}</button></div>`);
 document.addEventListener("input", e => {
-  if (e.target.id === "cznot" && CZ) { const s = CZ.l.find(x => x.i === CZ.sel); if (s) { s.x = e.target.value.slice(0, 40); czYenile(); czKaydet(); } return; }
+  if (e.target.id === "cznot" && CZ) { const s = CZ.l.find(x => x.i === CZ.sel); if (s) { if (CZ.nu !== s.i) { czU(); CZ.nu = s.i; } s.x = e.target.value.slice(0, 40); czYenile(); czKaydet(); } return; }
   if (e.target.id === "czq") $("#czl").innerHTML = czListe(e.target.value); });
 // ---- ana ekranda yeni kullanıcı için hazır alarmlar (tek dokunuş: coin açılır, yüzde ve yön hazır gelir) ----
 const SAB = [["BTC", 5, "d"], ["BTC", 5, "u"], ["ETH", 5, "d"], ["SOL", 10, "u"], ["BTC", 10, "d"]];
@@ -2622,6 +2632,7 @@ const UYG2 = {"ar":{"b":["عن {x}","الترتيب","القيمة السوقي�
   L2.t.forEach((a, i) => { if (CZA[i]) CZA[i][2] = a; });
   Y.m.ciz = L2.c[1];
 })();
+if (!TR) { const G = { ar: "تراجع", cs: "Zpět", de: "Rückgängig", el: "Αναίρεση", es: "Deshacer", fa: "بازگردانی", fr: "Annuler", hu: "Visszavonás", id: "Urungkan", it: "Annulla", nl: "Ongedaan maken", pl: "Cofnij", pt: "Desfazer", ro: "Anulează", ru: "Отменить", sv: "Ångra", uk: "Скасувати", vi: "Hoàn tác" }; if (G[DK]) CZT.geri = G[DK]; }
 </script>
 <script>
 "use strict";
