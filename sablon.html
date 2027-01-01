@@ -67,8 +67,9 @@ button{cursor:pointer}
 .tut i{position:absolute;right:14px;top:4px;width:44px;height:44px;border-radius:50%;background:var(--alarm);box-shadow:0 0 22px #ffe11faa;display:grid;place-items:center}
 .tut em{position:absolute;left:18px;top:12px;padding:3px 9px;border-radius:6px;background:var(--alarm);color:#1b1500;font-style:normal;font-weight:800;font-size:16px}
 .not{position:absolute;inset:auto 18px 10px;color:var(--soluk);font-size:14px}
-.aralik{display:flex;padding:0 18px;border-bottom:1px solid var(--cizgi)}
-.aralik button{flex:1;height:44px;color:var(--soluk);font-weight:600}
+.aralik{display:flex;padding:0 6px;border-bottom:1px solid var(--cizgi);overflow-x:auto;scrollbar-width:none}
+.aralik::-webkit-scrollbar{display:none}
+.aralik button{flex:1 0 auto;min-width:34px;height:44px;padding:0 3px;font-size:12.5px;color:var(--soluk);font-weight:600;white-space:nowrap}
 .aralik [aria-pressed=true]{color:var(--fiyat);text-shadow:0 0 12px #00eaff99}
 .tur{display:flex;gap:3px;margin:16px 18px 6px;padding:3px;background:var(--panel);border:1px solid var(--cizgi);border-radius:12px}
 .tur button{flex:1 1 auto;min-width:0;min-height:42px;padding:5px 4px;font-size:16px;font-weight:600;line-height:1.15;color:var(--soluk);border-radius:9px}

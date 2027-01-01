@@ -67,8 +67,9 @@ button{cursor:pointer}
 .tut i{position:absolute;right:14px;top:4px;width:44px;height:44px;border-radius:50%;background:var(--alarm);box-shadow:0 0 22px #ffe11faa;display:grid;place-items:center}
 .tut em{position:absolute;left:18px;top:12px;padding:3px 9px;border-radius:6px;background:var(--alarm);color:#1b1500;font-style:normal;font-weight:800;font-size:16px}
 .not{position:absolute;inset:auto 18px 10px;color:var(--soluk);font-size:14px}
-.aralik{display:flex;padding:0 18px;border-bottom:1px solid var(--cizgi)}
-.aralik button{flex:1;height:44px;color:var(--soluk);font-weight:600}
+.aralik{display:flex;padding:0 6px;border-bottom:1px solid var(--cizgi);overflow-x:auto;scrollbar-width:none}
+.aralik::-webkit-scrollbar{display:none}
+.aralik button{flex:1 0 auto;min-width:34px;height:44px;padding:0 3px;font-size:12.5px;color:var(--soluk);font-weight:600;white-space:nowrap}
 .aralik [aria-pressed=true]{color:var(--fiyat);text-shadow:0 0 12px #00eaff99}
 .tur{display:flex;gap:3px;margin:16px 18px 6px;padding:3px;background:var(--panel);border:1px solid var(--cizgi);border-radius:12px}
 .tur button{flex:1 1 auto;min-width:0;min-height:42px;padding:5px 4px;font-size:16px;font-weight:600;line-height:1.15;color:var(--soluk);border-radius:9px}
@@ -1372,35 +1373,43 @@ function ciz() {
 
 // ---- coin ekranı: alarm çizgisi ----
 let g = null;                    // {mum, ara, hedef, tur, yuzde, yon, lo, hi}
-const ARA = [["15m", 96, "minute", 15], ["1h", 168, "hour", 1], ["4h", 180, "hour", 4]], AG = { ethereum: "eth", polygon: "polygon_pos", avalanche: "avax" };
+const ARA = [["1m", 72, "minute", 1, 1], ["5m", 72, "minute", 5, 1], ["30m", 72, "minute", 15, 2], ["1h", 72, "hour", 1, 1], ["4h", 72, "hour", 4, 1], ["12h", 60, "hour", 12, 1], ["1d", 60, "day", 1, 1], ["1w", 52, "day", 1, 7], ["1M", 24, "day", 1, 30]],
+  ETK = TR ? ["1 dk", "5 dk", "30 dk", "1 sa", "4 sa", "12 sa", "24 sa", "1 hf", "1 ay"] : ["1m", "5m", "30m", "1h", "4h", "12h", "24h", "1w", "1M"], AG = { ethereum: "eth", polygon: "polygon_pos", avalanche: "avax" };
 function gordu(y) { try { if (y) localStorage.surukledi = 1; return !!localStorage.surukledi; } catch (e) { return true; } }      // çizgi hareketi ipucu bir kez
 async function ac(c) {
-  acik = c; g = { mum: null, ara: 0, tur: "t", yuzde: 5, yon: "", hedef: null };
+  acik = c; g = { mum: null, ara: 3, tur: "t", yuzde: 5, yon: "", hedef: null };
   $("#alt").hidden = true; scrollTo(0, 0);
   if (tg) tg.BackButton.show();
   app.innerHTML = `<div class="detay${gordu() ? "" : " ogret"}"><div class="bas"><h2><button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>${logo(c.s, c.adr ? c : "")}${E(c.s)}</h2><p id="buyuk"></p><span id="degis"></span></div>
   <div class="grafik" id="grafik"><svg id="svg" preserveAspectRatio="none" aria-hidden="true"></svg><div class="tut" id="tut" role="slider" tabindex="0" aria-label="${Y.fiyat}"><em id="etiket"></em><i><svg viewBox="0 0 24 24" style="width:24px;height:24px" fill="#1b1500"><path d="M12 2a2 2 0 0 0-2 2v.3A7 7 0 0 0 5 11v5l-2 2v1h18v-1l-2-2v-5a7 7 0 0 0-5-6.7V4a2 2 0 0 0-2-2zm-2.5 18a2.5 2.5 0 0 0 5 0z"/></svg></i></div><p class="not" id="not" hidden>${Y.graf}</p></div>
-  <div class="aralik" id="aralik">${Y.r.map((a, i) => `<button data-ara="${i}" ${basili(!i)}>${a}</button>`).join("")}</div>
+  <div class="aralik" id="aralik">${ETK.map((a, i) => `<button data-ara="${i}" ${basili(i === g.ara)}>${a}</button>`).join("")}</div>
   <div id="gun"></div><div class="tur"><button data-tur="t" aria-pressed="true">${Y.fiyat}</button><button data-tur="p" aria-pressed="false">${Y.yuzde}</button><button data-tur="o" aria-pressed="false">${Z.gelismis}</button></div><div class="kur" id="kur"></div><div id="ek"></div></div>`;
   ekCiz(); acilis();
   surukle(); guncelle(); kurCiz(); await mumlar();
 }
 async function mumlar() {
-  const c = acik, [ar, n, bir, kac] = ARA[g.ara], no = g.ara;
+  const c = acik, [ar, n, bir, kac, kat] = ARA[g.ara], no = g.ara;
   let m = [];
   try {
-    if (c.src === "b") m = (await al(`/api/v3/klines?symbol=${c.s}USDT&interval=${ar}&limit=${n}`)).map(k => +k[4]);
-    else if (c.havuz) m = (await (await fetch(`https://api.geckoterminal.com/api/v2/networks/${AG[c.src] || c.src}/pools/${c.havuz}/ohlcv/${bir}?aggregate=${kac}&limit=${n}`)).json()).data.attributes.ohlcv_list.map(k => k[4]).reverse();
+    if (c.src === "b") m = (await al(`/api/v3/klines?symbol=${c.s}USDT&interval=${ar}&limit=${n}`)).map(k => [+k[1], +k[2], +k[3], +k[4]]);
+    else if (c.havuz) m = grupla((await (await fetch(`https://api.geckoterminal.com/api/v2/networks/${AG[c.src] || c.src}/pools/${c.havuz}/ohlcv/${bir}?aggregate=${kac}&limit=${n * kat}`)).json()).data.attributes.ohlcv_list.map(k => [+k[1], +k[2], +k[3], +k[4]]).reverse(), kat);
   } catch (e) {}
+  m = m.filter(k => k.every(Number.isFinite) && k[3] > 0);
   if (acik !== c || g.ara !== no) return;
   g.mum = m; $("#not").hidden = m.length > 1; olcek(); cizgi();
+}
+function grupla(l, k) {              // ince mumları k'lık gruplara birleştirir (en yeni mum sonda kalır)
+  if (k < 2) return l;
+  const r = [];
+  for (let e = l.length; e > 0; e -= k) { const a = l.slice(Math.max(0, e - k), e); r.unshift([a[0][0], Math.max(...a.map(x => x[1])), Math.min(...a.map(x => x[2])), a[a.length - 1][3]]); }
+  return r;
 }
 const simdi = () => (fiyat(acik) || {}).p;
 function guncelle() {
   const f = fiyat(acik); if (!f || !$("#buyuk")) return;
   $("#buyuk").textContent = fy(cev(f.p)); $("#degis").innerHTML = yzH(yz(f)); gunAralik();
   if (g.hedef == null && f.p) { g.hedef = yuvarla(f.p * 1.05); olcek(); kurCiz(); }
-  if (g.mum && g.mum.length) g.mum[g.mum.length - 1] = f.p;
+  if (g.mum && g.mum.length) { const k = g.mum[g.mum.length - 1]; k[3] = f.p; k[1] = Math.max(k[1], f.p); k[2] = Math.min(k[2], f.p); }
   cizgi(); yaz();
 }
 function yuvarla(p) {                // görünen para biriminde okunaklı bir sayıya yuvarlar, dolar olarak saklar
@@ -1410,17 +1419,23 @@ function yuvarla(p) {                // görünen para biriminde okunaklı bir s
 }
 function olcek() {
   const p = simdi(); if (!p) return;
-  const m = g.mum && g.mum.length ? g.mum : [p], a = Math.min(...m, p), b = Math.max(...m, p), k = Math.max((b - a) * .45, p * .06);
+  const m = g.mum && g.mum.length ? g.mum : [[p, p, p, p]], a = Math.min(...m.map(k => k[2]), p), b = Math.max(...m.map(k => k[1]), p), k = Math.max((b - a) * .45, p * .06);
   g.lo = Math.max(0, Math.min(a - k, g.tur === "t" ? g.hedef * .985 : a - k)); g.hi = Math.max(b + k, g.tur === "t" ? g.hedef * 1.015 : 0);
   for (const x of kurulu()) { const v = x.k === "a" || x.k === "b" ? alDolar(x) : 0; if (v > p * .8 && v < p * 1.2) { g.lo = Math.min(g.lo, v * .985); g.hi = Math.max(g.hi, v * 1.015); } }      // yakındaki kurulu alarmlar da görünsün
 }
 function cizgi() {
   const kap = $("#grafik"); if (!kap || !g.hi) return;
-  const w = kap.clientWidth, h = kap.clientHeight, y = p => h - (p - g.lo) / (g.hi - g.lo) * h, p = simdi(), m = g.mum && g.mum.length > 1 ? g.mum : [p, p], u = w - 74;
-  const d = m.map((v, i) => (i ? "L" : "M") + (i / (m.length - 1) * u).toFixed(1) + " " + y(v).toFixed(1)).join("");
-  const yt = y(g.hedef), yp = y(p), s = $("#svg"); s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+  const w = kap.clientWidth, h = kap.clientHeight, y = p => h - (p - g.lo) / (g.hi - g.lo) * h, p = simdi(), u = w - 74;
+  const m = g.mum && g.mum.length > 1 ? g.mum : [], dl = u / Math.max(m.length, 1), gn = Math.max(1.6, Math.min(14, dl * .68));
+  let fitil = ["", ""], govde = ["", ""];          // [yükselen, düşen]
+  m.forEach((k, i) => {
+    const t = +(k[3] < k[0]), x = (i + .5) * dl, yu = y(Math.max(k[0], k[3])), ya = y(Math.min(k[0], k[3]));
+    fitil[t] += `M${x.toFixed(1)} ${y(k[1]).toFixed(1)}V${y(k[2]).toFixed(1)}`;
+    govde[t] += `M${(x - gn / 2).toFixed(1)} ${yu.toFixed(1)}h${gn.toFixed(1)}v${Math.max(1.2, ya - yu).toFixed(1)}h${(-gn).toFixed(1)}z`;
+  });
+  const yt = y(g.hedef), yp = y(p), s = $("#svg"), xs = m.length ? u - dl / 2 : u; s.setAttribute("viewBox", `0 0 ${w} ${h}`);
   s.innerHTML = (g.tur === "t" ? `<rect x="0" y="${Math.min(yt, yp)}" width="${w}" height="${Math.abs(yt - yp)}" fill="#ffe11f" opacity=".1"/>` : "") +
-    `<defs><linearGradient id="alan" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#00eaff" stop-opacity=".3"/><stop offset="1" stop-color="#ff3df2" stop-opacity="0"/></linearGradient></defs><path d="${d}V${h}H0Z" fill="url(#alan)"/><path d="M0 ${yp}H${w}" stroke="#00eaff" stroke-dasharray="2 6" opacity=".6"/>${alarmCizgi(w, y, yt)}<g class="isik"><path d="${d}" fill="none" stroke="#00eaff" stroke-width="2.5" stroke-linejoin="round"/><circle cx="${u}" cy="${yp}" r="5" fill="#fff"/></g>`;
+    `<path d="M0 ${yp}H${w}" stroke="#00eaff" stroke-dasharray="2 6" opacity=".6"/><g shape-rendering="crispEdges"><path d="${fitil[0]}" stroke="#1dff9b" stroke-width="1.3" fill="none"/><path d="${fitil[1]}" stroke="#ff4570" stroke-width="1.3" fill="none"/><path d="${govde[0]}" fill="#1dff9b"/><path d="${govde[1]}" fill="#ff4570"/></g>${alarmCizgi(w, y, yt)}<g class="isik"><circle cx="${xs.toFixed(1)}" cy="${yp}" r="5" fill="#fff"/></g>`;
   const t = $("#tut"); t.hidden = g.tur !== "t" || g.hedef == null; t.style.top = yt + "px";
   $("#etiket").textContent = fy(cev(g.hedef)); t.setAttribute("aria-valuetext", fy(cev(g.hedef)));
 }
