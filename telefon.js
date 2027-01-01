@@ -100,7 +100,7 @@ function kabuk() {
   const n = $("#alt"), su = /^al:/.test(alt) ? 3 : sekme; n.hidden = sekme === 4; n.className = "alt dock";
   const d = (k, i) => `<button data-sekme="${i}"${su === i ? ' aria-current="page"' : ""}>${svg(k)}${T[k]}</button>`;
   n.firstElementChild.innerHTML = d("ev", 0) + d("coin", 1) + `<button class="arti" data-hizli>${svg("buyutec")}${T.bul}</button>` + d("piyasa", 2) + d("alarm", 3);
-  app.innerHTML = `<header class="ust">${sekme === 4 ? `<button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>` : ""}<h1>${sekme === 4 ? altBaslik() : sekme ? T[["", "coin", "piyasa", "alarm"][sekme]] : gun()}</h1><div class="para"${sekme === 4 && alt !== "portfolio" ? " hidden" : ""}><button data-para="USD" ${basili(para === "USD")}>$</button><button data-para="TRY" ${basili(para === "TRY")}>₺</button></div></header>` +
+  app.innerHTML = `<header class="ust">${sekme === 4 ? `<button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>` : ""}<h1>${sekme === 4 ? altBaslik() : sekme ? T[["", "coin", "piyasa", "alarm"][sekme]] : gun()}</h1><div class="para"${sekme === 4 && alt !== "portfolio" ? " hidden" : ""}><button data-para="USD" aria-label="USD" ${basili(para === "USD")}><i class="logo prb prb-USD" aria-hidden="true">$</i></button><button data-para="TRY" aria-label="TRY" ${basili(para === "TRY")}><i class="logo prb prb-TRY" aria-hidden="true">₺</i></button></div></header>` +
     (sekme === 2 ? `<input class="ara" id="ara" type="search" autocomplete="off" autocapitalize="characters" placeholder="${Y.ara}" aria-label="${Y.ara}" value="${E(aranan)}"><div class="sira" id="sira"></div>` : "") +
     (sekme === 0 ? arabtn() : "") + `<main id="liste"></main>`;
   ciz();

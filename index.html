@@ -28,6 +28,9 @@ button{cursor:pointer}
 .para{display:flex;border:1px solid var(--cizgi);border-radius:99px;overflow:hidden}
 .para button{min-width:44px;height:36px;font-weight:600;color:var(--soluk)}
 .para [aria-pressed=true]{background:var(--pembe);color:#1c0019;box-shadow:0 0 16px #ff3df2aa}
+.para button{display:grid;place-items:center;padding:0 6px}
+.para .logo{width:26px;height:26px;font-size:15px;line-height:26px;opacity:.55;box-shadow:none}
+.para [aria-pressed=true] .logo{opacity:1;box-shadow:0 0 0 2px #fff}
 .ara{display:block;width:calc(100% - 36px);margin:2px 18px 8px;height:46px;padding:0 14px;background:var(--panel);border:1px solid #00eaff66;border-radius:10px;outline-offset:0}
 .ara:focus{outline:0;border-color:var(--fiyat);box-shadow:0 0 16px #00eaff66}
 .ara::placeholder{color:var(--soluk)}
@@ -2173,7 +2176,7 @@ function kabuk() {
   const n = $("#alt"), su = /^al:/.test(alt) ? 3 : sekme; n.hidden = sekme === 4; n.className = "alt dock";
   const d = (k, i) => `<button data-sekme="${i}"${su === i ? ' aria-current="page"' : ""}>${svg(k)}${T[k]}</button>`;
   n.firstElementChild.innerHTML = d("ev", 0) + d("coin", 1) + `<button class="arti" data-hizli>${svg("buyutec")}${T.bul}</button>` + d("piyasa", 2) + d("alarm", 3);
-  app.innerHTML = `<header class="ust">${sekme === 4 ? `<button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>` : ""}<h1>${sekme === 4 ? altBaslik() : sekme ? T[["", "coin", "piyasa", "alarm"][sekme]] : gun()}</h1><div class="para"${sekme === 4 && alt !== "portfolio" ? " hidden" : ""}><button data-para="USD" ${basili(para === "USD")}>$</button><button data-para="TRY" ${basili(para === "TRY")}>₺</button></div></header>` +
+  app.innerHTML = `<header class="ust">${sekme === 4 ? `<button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>` : ""}<h1>${sekme === 4 ? altBaslik() : sekme ? T[["", "coin", "piyasa", "alarm"][sekme]] : gun()}</h1><div class="para"${sekme === 4 && alt !== "portfolio" ? " hidden" : ""}><button data-para="USD" aria-label="USD" ${basili(para === "USD")}><i class="logo prb prb-USD" aria-hidden="true">$</i></button><button data-para="TRY" aria-label="TRY" ${basili(para === "TRY")}><i class="logo prb prb-TRY" aria-hidden="true">₺</i></button></div></header>` +
     (sekme === 2 ? `<input class="ara" id="ara" type="search" autocomplete="off" autocapitalize="characters" placeholder="${Y.ara}" aria-label="${Y.ara}" value="${E(aranan)}"><div class="sira" id="sira"></div>` : "") +
     (sekme === 0 ? arabtn() : "") + `<main id="liste"></main>`;
   ciz();

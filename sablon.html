@@ -28,6 +28,9 @@ button{cursor:pointer}
 .para{display:flex;border:1px solid var(--cizgi);border-radius:99px;overflow:hidden}
 .para button{min-width:44px;height:36px;font-weight:600;color:var(--soluk)}
 .para [aria-pressed=true]{background:var(--pembe);color:#1c0019;box-shadow:0 0 16px #ff3df2aa}
+.para button{display:grid;place-items:center;padding:0 6px}
+.para .logo{width:26px;height:26px;font-size:15px;line-height:26px;opacity:.55;box-shadow:none}
+.para [aria-pressed=true] .logo{opacity:1;box-shadow:0 0 0 2px #fff}
 .ara{display:block;width:calc(100% - 36px);margin:2px 18px 8px;height:46px;padding:0 14px;background:var(--panel);border:1px solid #00eaff66;border-radius:10px;outline-offset:0}
 .ara:focus{outline:0;border-color:var(--fiyat);box-shadow:0 0 16px #00eaff66}
 .ara::placeholder{color:var(--soluk)}
