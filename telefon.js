@@ -22,6 +22,7 @@ const RENK = { portfolio: ["#ffb52e", "#ff6a00"], cevir: ["#12e6d0", "#007f9c"],
 const KISA = TR ? { portfolio: "Portföy", cevir: "Çevirici", ciz: "Çizim", listing: "Listeleme", summary: "Raporlar", premium: "Premium", invite: "Davet et", help: "Yardım", support: "Destek", suggest: "Öneri", lang: "Dil", site: "Web sitesi", kanal: "Kanal", adm: "Yönetici" }
   : { portfolio: "Portfolio", cevir: "Converter", ciz: "Drawing", listing: "Listings", summary: "Reports", premium: "Premium", invite: "Invite", help: "Help", support: "Support", suggest: "Ideas", lang: "Language", site: "Website", adm: "Admin" };
 if (CEV) kat(KISA, CEV.KISA);
+if (!TR && typeof UYG2 !== "undefined" && UYG2[DK]) KISA.ciz = UYG2[DK].c[0];
 const arabtn = () => `<button class="arabtn" data-ara2>${svg("buyutec")}<span>${Y.ara}</span></button>`;
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const yuzdeYaz = (n, k = 1) => say(n, { maximumFractionDigits: k });
