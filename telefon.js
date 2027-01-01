@@ -1,12 +1,12 @@
 "use strict";
 // Telefon görünümü: ana ekran (widget'lar, coin şeridi, uygulama simgeleri), alt dock ve hızlı alarm çekmecesi.
 const T = TR ? { ev: "Ana ekran", coin: "Coin'lerim", yeni: "Alarm kur", piyasa: "Piyasa", alarm: "Alarmlarım", yakin: "En yakın alarm", ilk: "İlk alarmını kur", ilka: "Coin seç, çizgiyi sürükle.",
-  kaldi: n => `%${n} kaldı`, suan: "şu an", hangi: "Hangi coin için?", senin: "Coin'lerin", populer: "Popüler", ara: "Başka coin ara", ekle: "Ekle", pf: "Portföyüm", listen: "Listen boş", geri: "Geri", kapat: "Kapat" }
+  kaldi: n => `%${n} kaldı`, suan: "şu an", hangi: "Hangi coin için?", senin: "Coin'lerin", populer: "Popüler", ara: "Başka coin ara", ekle: "Ekle", pf: "Portföyüm", listen: "Listen boş", geri: "Geri", kapat: "Kapat", bul: "Coin ara" }
   : { ev: "Home", coin: "My coins", yeni: "New alert", piyasa: "Market", alarm: "Alerts", yakin: "Closest alert", ilk: "Set your first alert", ilka: "Pick a coin, drag the line.",
-  kaldi: n => `${n}% to go`, suan: "now", hangi: "Which coin?", senin: "Your coins", populer: "Popular", ara: "Search another coin", ekle: "Add", pf: "My portfolio", listen: "Your list is empty", geri: "Back", kapat: "Close" };
+  kaldi: n => `${n}% to go`, suan: "now", hangi: "Which coin?", senin: "Your coins", populer: "Popular", ara: "Search another coin", ekle: "Add", pf: "My portfolio", listen: "Your list is empty", geri: "Back", kapat: "Close", bul: "Search" };
 if (CEV) kat(T, CEV.T);
 const IK = {
-  ev: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", coin: "M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6L3.4 9.8l6-.8z", arti: "M12 5v14M5 12h14", piyasa: "M4 20h16M7 16v-5M12 16V5M17 16V9",
+  ev: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", coin: "M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6L3.4 9.8l6-.8z", arti: "M12 5v14M5 12h14", buyutec: "M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.8 15.8L20.5 20.5", piyasa: "M4 20h16M7 16v-5M12 16V5M17 16V9",
   alarm: "M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21.5h4", geri: "M15 5l-7 7 7 7",
   portfolio: "M4 8h16v11H4zM9 8V5h6v3M4 13h16", listing: "M11 3l2.2 5.8L19 11l-5.8 2.2L11 19l-2.2-5.8L3 11l5.8-2.2zM19 16v5M16.5 18.5h5",
   summary: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4",
@@ -22,6 +22,7 @@ const RENK = { portfolio: ["#ffb52e", "#ff6a00"], cevir: ["#12e6d0", "#007f9c"],
 const KISA = TR ? { portfolio: "Portföy", cevir: "Çevirici", listing: "Listeleme", summary: "Raporlar", premium: "Premium", invite: "Davet et", help: "Yardım", support: "Destek", suggest: "Öneri", lang: "Dil", site: "Web sitesi", kanal: "Kanal", adm: "Yönetici" }
   : { portfolio: "Portfolio", cevir: "Converter", listing: "Listings", summary: "Reports", premium: "Premium", invite: "Invite", help: "Help", support: "Support", suggest: "Ideas", lang: "Language", site: "Website", adm: "Admin" };
 if (CEV) kat(KISA, CEV.KISA);
+const arabtn = () => `<button class="arabtn" data-ara2>${svg("buyutec")}<span>${Y.ara}</span></button>`;
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const yuzdeYaz = (n, k = 1) => say(n, { maximumFractionDigits: k });
 
@@ -78,7 +79,7 @@ function evGovde() {
     (yk ? `<button class="vit" data-al="${yk[0].id}"><em>${logo(c.s, "i" + c.id)}${T.yakin}</em><b>${E(c.s)}</b><u>${E(alarmNe(yk[0]))}</u><span class="cub"><i style="width:${Math.max(4, yk[1].o * 100).toFixed(0)}%"></i></span><span class="kal">${yk[1].y}</span></button>`
       : `<button class="vit" data-hizli><em>${T.alarm}</em><b>${ALARM.length ? Y.adet(ALARM.length + (V.x || 0)) : T.ilk}</b><u>${ALARM.length ? "" : T.ilka}</u><span class="kal" style="margin-top:auto">${T.yeni}</span></button>`) +
     (pf.length ? `<button class="vit genis" data-menu="portfolio"><em>${T.pf}</em><b>${fy(cev(t))}</b>${m ? kz(md - m, m) : ""}</button>` : "") + `</div>` +
-    `<div class="serit">${serit()}<button data-hizli><i class="ekle" aria-hidden="true">+</i><span>${T.ekle}</span></button></div><div class="vitrin alti">${nabiz()}</div>` +
+    `<p class="seritb">${COIN.length ? T.senin : T.populer}</p><div class="serit">${serit()}<button data-hizli><i class="ekle" aria-hidden="true">+</i><span>${T.ekle}</span></button></div><div class="vitrin alti">${nabiz()}</div>` +
     `<div class="simge">${Object.keys(KISA).filter(k => k !== "adm" || B.a).map(k => `<button class="im" data-menu="${k}"><i style="--r1:${RENK[k][0]};--r2:${RENK[k][1]}">${svg(k)}${k === "listing" && (B.l || []).length ? `<s>${B.l.length}</s>` : k === "invite" && (B.r || [0])[0] ? `<s>${B.r[0]}</s>` : ""}</i>${KISA[k]}</button>`).join("")}</div>` + hesapKart();
 }
 function hesapKart() {
@@ -98,9 +99,10 @@ const gun = () => { const s = new Date().toLocaleDateString(YER, { weekday: TR ?
 function kabuk() {
   const n = $("#alt"), su = /^al:/.test(alt) ? 3 : sekme; n.hidden = sekme === 4; n.className = "alt dock";
   const d = (k, i) => `<button data-sekme="${i}"${su === i ? ' aria-current="page"' : ""}>${svg(k)}${T[k]}</button>`;
-  n.firstElementChild.innerHTML = d("ev", 0) + d("coin", 1) + `<button class="arti" data-hizli aria-label="${T.yeni}">${svg("arti")}</button>` + d("piyasa", 2) + d("alarm", 3);
+  n.firstElementChild.innerHTML = d("ev", 0) + d("coin", 1) + `<button class="arti" data-hizli>${svg("buyutec")}${T.bul}</button>` + d("piyasa", 2) + d("alarm", 3);
   app.innerHTML = `<header class="ust">${sekme === 4 ? `<button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>` : ""}<h1>${sekme === 4 ? altBaslik() : sekme ? T[["", "coin", "piyasa", "alarm"][sekme]] : gun()}</h1><div class="para"${sekme === 4 && alt !== "portfolio" ? " hidden" : ""}><button data-para="USD" ${basili(para === "USD")}>$</button><button data-para="TRY" ${basili(para === "TRY")}>₺</button></div></header>` +
-    (sekme === 2 ? `<input class="ara" id="ara" type="search" autocomplete="off" autocapitalize="characters" placeholder="${Y.ara}" aria-label="${Y.ara}" value="${E(aranan)}"><div class="sira" id="sira"></div>` : "") + `<main id="liste"></main>`;
+    (sekme === 2 ? `<input class="ara" id="ara" type="search" autocomplete="off" autocapitalize="characters" placeholder="${Y.ara}" aria-label="${Y.ara}" value="${E(aranan)}"><div class="sira" id="sira"></div>` : "") +
+    (sekme === 0 ? arabtn() : "") + `<main id="liste"></main>`;
   ciz();
 }
 function acilis() { app.classList.remove("acil"); void app.offsetWidth; app.classList.add("acil"); setTimeout(() => app.classList.remove("acil"), 260); }
@@ -111,7 +113,7 @@ const POP = ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "PEPE", "SUI"];
 function cekmece() {
   kapat(); titre();
   const s = COIN.slice(0, 12), p = POP.filter(x => !COIN.some(c => c.src === "b" && c.s === x));
-  document.body.insertAdjacentHTML("beforeend", `<div class="perde" data-kapat></div><section class="cekme" role="dialog" aria-label="${T.hangi}"><button class="tutamac" data-kapat aria-label="${T.kapat}"></button><h2>${T.hangi}</h2>${s.length ? `<p>${T.senin}</p><div class="serit">${s.map(c => coinSimge(c.s, "i" + c.id, fiyat(c))).join("")}</div>` : ""}${p.length ? `<p>${T.populer}</p><div class="serit">${p.map(x => coinSimge(x, "s" + x, F[x])).join("")}</div>` : ""}<button class="ikinci" data-ara2>${T.ara}</button></section>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="perde" data-kapat></div><section class="cekme" role="dialog" aria-label="${T.hangi}"><button class="tutamac" data-kapat aria-label="${T.kapat}"></button><h2>${T.hangi}</h2>${arabtn()}${s.length ? `<p>${T.senin}</p><div class="serit">${s.map(c => coinSimge(c.s, "i" + c.id, fiyat(c))).join("")}</div>` : ""}${p.length ? `<p>${T.populer}</p><div class="serit">${p.map(x => coinSimge(x, "s" + x, F[x])).join("")}</div>` : ""}</section>`);
   if (tg) tg.BackButton.show();
   cekKapat($(".cekme"));
 }

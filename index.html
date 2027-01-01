@@ -160,8 +160,14 @@ body:has(.detay) .zemin{opacity:.2}
 .dock::before{content:"";position:absolute;inset:-26px 0 calc(-1*var(--alt));z-index:-1;background:linear-gradient(#07071600,#070716 55%)}
 .dock button{display:grid;justify-items:center;gap:3px;height:58px;margin:0;padding:6px 0 0;border:0;border-radius:20px;font-size:12.5px;line-height:1.2;white-space:nowrap}
 .dock [aria-current=page]{color:var(--fiyat);background:#00eaff1f;box-shadow:none;text-shadow:none}
-.dock .arti{flex:none;width:58px;margin:0 4px;padding:0;place-content:center;border-radius:20px;color:#1b1500;background:var(--alarm);box-shadow:0 0 24px #ffe11f88}
-.dock .arti svg{width:30px;height:30px;stroke-width:2.6}
+.dock .arti{flex:none;width:76px;margin:0 4px;padding:6px 0 0;place-content:center;border-radius:20px;color:#1b1500;background:var(--alarm);box-shadow:0 0 24px #ffe11f88;font-weight:700}
+.dock .arti svg{width:26px;height:26px;stroke-width:2.6}
+/* Ana ekranın ve çekmecenin "coin ara" çubuğu: Piyasa'daki arama kutusuna götürür */
+.arabtn{display:flex;align-items:center;gap:9px;width:calc(100% - 36px);margin:2px 18px 10px;height:46px;padding:0 14px;background:var(--panel);border:1px solid #00eaff66;border-radius:10px;color:var(--soluk);font-size:17px;font-weight:500;text-align:left}
+.arabtn svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--fiyat);stroke-width:2;stroke-linecap:round}
+.arabtn:active{border-color:var(--fiyat);box-shadow:0 0 16px #00eaff55}
+.cekme .arabtn{width:auto;margin:0 0 14px}
+.seritb{margin:14px 18px 6px;color:var(--soluk);font-size:15px;font-weight:600}
 .vitrin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 18px 0}
 .vit{display:flex;flex-direction:column;min-height:148px;padding:14px;text-align:left;border-radius:24px;border:1px solid #30346f;background:#12143af0;overflow:hidden}
 .vit:active,.im:active i{transform:scale(.96)}
@@ -370,7 +376,7 @@ A: { cevir: "المحوّل", para: "العملات", tum: "كل العملات"
   s: { "": "إيقاف", 24: "كل يوم الساعة 09:00", 168: "كل اثنين الساعة 09:00", 12: "كل 12 ساعة", 8: "كل 8 ساعات", 4: "كل 4 ساعات", 1: "كل ساعة" }, sf: "التقريران اليومي والأسبوعي مجانيان. المعلَّمة بـ ⭐ لأعضاء بريميوم.", tab: ["تقرير السوق", "يومي", "كل ساعة"] },
 N: { bugun: "السوق اليوم", yuk: n => `${n} عملة صاعدة`, dus: n => `${n} عملة هابطة`, en: "أكبر الرابحين اليوم", yokal: "لا تنبيه", ekle: "أضف عملة", dip: "الأدنى", tepe: "الأعلى", gun: "آخر 24 ساعة", hac: "حجم التداول", kurulu: "تنبيهاتك", dag: "التوزيع" },
 T: { ev: "الرئيسية", coin: "عملاتي", yeni: "تنبيه جديد", piyasa: "السوق", alarm: "التنبيهات", yakin: "الأقرب", ilk: "اضبط أول تنبيه لك", ilka: "اختر عملة واسحب الخط.",
-  kaldi: n => `بقي ${n}%`, suan: "الآن", hangi: "أي عملة؟", senin: "عملاتك", populer: "الشائعة", ara: "ابحث عن عملة أخرى", ekle: "أضف", pf: "محفظتي", listen: "قائمتك فارغة", geri: "رجوع", kapat: "إغلاق" },
+  kaldi: n => `بقي ${n}%`, suan: "الآن", hangi: "أي عملة؟", senin: "عملاتك", populer: "الشائعة", ara: "ابحث عن عملة أخرى", ekle: "أضف", pf: "محفظتي", listen: "قائمتك فارغة", geri: "رجوع", kapat: "إغلاق", bul: "بحث" },
 KISA: { portfolio: "المحفظة", cevir: "المحوّل", listing: "الإدراج", summary: "التقارير", premium: "بريميوم", invite: "ادعُ", help: "مساعدة", support: "الدعم", suggest: "أفكار", lang: "اللغة", site: "الموقع", adm: "الإدارة" }
 };
 
@@ -419,7 +425,7 @@ A: { cevir: "Převodník", para: "Měny", tum: "Všechny", tutar: "Částka", ka
   s: { "": "Ne", 24: "Každý den v 09:00", 168: "V pondělí v 09:00", 12: "Každých 12 hodin", 8: "Každých 8 hodin", 4: "Každé 4 hodiny", 1: "Každou hodinu" }, sf: "Denní a týdenní přehled jsou zdarma. Ty s ⭐ jsou pro členy Premium.", tab: ["Zpráva o trhu", "denní", "hodinová"] },
 N: { bugun: "Trh dnes", yuk: n => `${n} mincí roste`, dus: n => `${n} mincí klesá`, en: "Největší vzestupy dne", yokal: "Žádné upozornění", ekle: "Přidat minci", dip: "Minimum", tepe: "Maximum", gun: "Posledních 24 hodin", hac: "Objem", kurulu: "Tvoje upozornění", dag: "Rozdělení" },
 T: { ev: "Domů", coin: "Moje mince", yeni: "Nové upozornění", piyasa: "Trh", alarm: "Upozornění", yakin: "Nejbližší", ilk: "Nastav první upozornění", ilka: "Vyber minci, přetáhni čáru.",
-  kaldi: n => `zbývá ${n}%`, suan: "teď", hangi: "Která mince?", senin: "Tvoje mince", populer: "Oblíbené", ara: "Najít jinou minci", ekle: "Přidat", pf: "Moje portfolio", listen: "Tvůj seznam je prázdný", geri: "Zpět", kapat: "Zavřít" },
+  kaldi: n => `zbývá ${n}%`, suan: "teď", hangi: "Která mince?", senin: "Tvoje mince", populer: "Oblíbené", ara: "Najít jinou minci", ekle: "Přidat", pf: "Moje portfolio", listen: "Tvůj seznam je prázdný", geri: "Zpět", kapat: "Zavřít", bul: "Hledat" },
 KISA: { portfolio: "Portfolio", cevir: "Převodník", listing: "Nové mince", summary: "Přehledy", premium: "Premium", invite: "Pozvat", help: "Nápověda", support: "Podpora", suggest: "Nápady", lang: "Jazyk", site: "Web", adm: "Správa" }
 };
 
@@ -468,7 +474,7 @@ A: { cevir: "Umrechner", para: "Währungen", tum: "Alle Coins", tutar: "Betrag",
   s: { "": "Aus", 24: "Täglich um 09:00", 168: "Montags um 09:00", 12: "Alle 12 Stunden", 8: "Alle 8 Stunden", 4: "Alle 4 Stunden", 1: "Jede Stunde" }, sf: "Tages- und Wochenbericht sind gratis. Die mit ⭐ sind für Premium-Mitglieder.", tab: ["Marktbericht", "täglich", "stündlich"] },
 N: { bugun: "Markt heute", yuk: n => `${n} Coins im Plus`, dus: n => `${n} Coins im Minus`, en: "Größte Gewinner heute", yokal: "Kein Alarm", ekle: "Coin hinzufügen", dip: "Tief", tepe: "Hoch", gun: "Letzte 24 Stunden", hac: "Volumen", kurulu: "Deine Alarme", dag: "Verteilung" },
 T: { ev: "Start", coin: "Meine Coins", yeni: "Neuer Alarm", piyasa: "Markt", alarm: "Alarme", yakin: "Nächster Alarm", ilk: "Setz deinen ersten Alarm", ilka: "Coin wählen, Linie ziehen.",
-  kaldi: n => `noch ${n}%`, suan: "jetzt", hangi: "Welcher Coin?", senin: "Deine Coins", populer: "Beliebt", ara: "Anderen Coin suchen", ekle: "Hinzufügen", pf: "Mein Portfolio", listen: "Deine Liste ist leer", geri: "Zurück", kapat: "Schließen" },
+  kaldi: n => `noch ${n}%`, suan: "jetzt", hangi: "Welcher Coin?", senin: "Deine Coins", populer: "Beliebt", ara: "Anderen Coin suchen", ekle: "Hinzufügen", pf: "Mein Portfolio", listen: "Deine Liste ist leer", geri: "Zurück", kapat: "Schließen", bul: "Suchen" },
 KISA: { portfolio: "Portfolio", cevir: "Umrechner", listing: "Listings", summary: "Berichte", premium: "Premium", invite: "Einladen", help: "Hilfe", support: "Support", suggest: "Ideen", lang: "Sprache", site: "Website", adm: "Admin" }
 };
 
@@ -517,7 +523,7 @@ A: { cevir: "Μετατροπέας", para: "Νομίσματα", tum: "Όλα",
   s: { "": "Όχι", 24: "Κάθε μέρα στις 09:00", 168: "Δευτέρες στις 09:00", 12: "Κάθε 12 ώρες", 8: "Κάθε 8 ώρες", 4: "Κάθε 4 ώρες", 1: "Κάθε ώρα" }, sf: "Η ημερήσια και η εβδομαδιαία αναφορά είναι δωρεάν. Όσες έχουν ⭐ είναι για μέλη Premium.", tab: ["Αναφορά αγοράς", "ημερήσια", "ωριαία"] },
 N: { bugun: "Η αγορά σήμερα", yuk: n => `${n} νομίσματα ανεβαίνουν`, dus: n => `${n} νομίσματα πέφτουν`, en: "Τα μεγαλύτερα κέρδη σήμερα", yokal: "Καμία ειδοποίηση", ekle: "Πρόσθεσε νόμισμα", dip: "Χαμηλό", tepe: "Υψηλό", gun: "Τελευταίο 24ωρο", hac: "Όγκος", kurulu: "Οι ειδοποιήσεις σου", dag: "Κατανομή" },
 T: { ev: "Αρχική", coin: "Τα νομίσματά μου", yeni: "Νέα ειδοποίηση", piyasa: "Αγορά", alarm: "Ειδοποιήσεις", yakin: "Η πιο κοντινή", ilk: "Βάλε την πρώτη σου ειδοποίηση", ilka: "Διάλεξε νόμισμα, σύρε τη γραμμή.",
-  kaldi: n => `μένει ${n}%`, suan: "τώρα", hangi: "Ποιο νόμισμα;", senin: "Τα νομίσματά σου", populer: "Δημοφιλή", ara: "Ψάξε άλλο νόμισμα", ekle: "Πρόσθεσε", pf: "Το χαρτοφυλάκιό μου", listen: "Η λίστα σου είναι άδεια", geri: "Πίσω", kapat: "Κλείσιμο" },
+  kaldi: n => `μένει ${n}%`, suan: "τώρα", hangi: "Ποιο νόμισμα;", senin: "Τα νομίσματά σου", populer: "Δημοφιλή", ara: "Ψάξε άλλο νόμισμα", ekle: "Πρόσθεσε", pf: "Το χαρτοφυλάκιό μου", listen: "Η λίστα σου είναι άδεια", geri: "Πίσω", kapat: "Κλείσιμο", bul: "Αναζήτηση" },
 KISA: { portfolio: "Χαρτοφυλάκιο", cevir: "Μετατροπέας", listing: "Εισαγωγές", summary: "Αναφορές", premium: "Premium", invite: "Κάλεσε", help: "Βοήθεια", support: "Υποστήριξη", suggest: "Ιδέες", lang: "Γλώσσα", site: "Ιστότοπος", adm: "Διαχείριση" }
 };
 
@@ -566,7 +572,7 @@ A: { cevir: "Conversor", para: "Monedas", tum: "Todas", tutar: "Importe", kaynak
   s: { "": "No", 24: "Cada día a las 09:00", 168: "Los lunes a las 09:00", 12: "Cada 12 horas", 8: "Cada 8 horas", 4: "Cada 4 horas", 1: "Cada hora" }, sf: "Los informes diario y semanal son gratis. Los marcados con ⭐ son para miembros Premium.", tab: ["Informe de mercado", "diario", "cada hora"] },
 N: { bugun: "El mercado hoy", yuk: n => `${n} monedas suben`, dus: n => `${n} monedas bajan`, en: "Los que más suben hoy", yokal: "Sin alertas", ekle: "Añadir moneda", dip: "Mínimo", tepe: "Máximo", gun: "Últimas 24 horas", hac: "Volumen", kurulu: "Tus alertas", dag: "Reparto" },
 T: { ev: "Inicio", coin: "Mis monedas", yeni: "Nueva alerta", piyasa: "Mercado", alarm: "Alertas", yakin: "La más cercana", ilk: "Pon tu primera alerta", ilka: "Elige una moneda, arrastra la línea.",
-  kaldi: n => `falta ${n}%`, suan: "ahora", hangi: "¿Qué moneda?", senin: "Tus monedas", populer: "Populares", ara: "Buscar otra moneda", ekle: "Añadir", pf: "Mi cartera", listen: "Tu lista está vacía", geri: "Atrás", kapat: "Cerrar" },
+  kaldi: n => `falta ${n}%`, suan: "ahora", hangi: "¿Qué moneda?", senin: "Tus monedas", populer: "Populares", ara: "Buscar otra moneda", ekle: "Añadir", pf: "Mi cartera", listen: "Tu lista está vacía", geri: "Atrás", kapat: "Cerrar", bul: "Buscar" },
 KISA: { portfolio: "Cartera", cevir: "Conversor", listing: "Listados", summary: "Informes", premium: "Premium", invite: "Invitar", help: "Ayuda", support: "Soporte", suggest: "Ideas", lang: "Idioma", site: "Sitio web", adm: "Admin" }
 };
 
@@ -615,7 +621,7 @@ A: { cevir: "مبدل", para: "ارزها", tum: "همه سکه‌ها", tutar: 
   s: { "": "خاموش", 24: "هر روز ساعت ۰۹:۰۰", 168: "دوشنبه‌ها ساعت ۰۹:۰۰", 12: "هر ۱۲ ساعت", 8: "هر ۸ ساعت", 4: "هر ۴ ساعت", 1: "هر ساعت" }, sf: "گزارش روزانه و هفتگی رایگان است. آن‌هایی که ⭐ دارند برای اعضای پریمیوم است.", tab: ["گزارش بازار", "روزانه", "ساعتی"] },
 N: { bugun: "بازار امروز", yuk: n => `${n} سکه صعودی`, dus: n => `${n} سکه نزولی`, en: "بیشترین صعود امروز", yokal: "هشداری نیست", ekle: "افزودن سکه", dip: "کمترین", tepe: "بیشترین", gun: "۲۴ ساعت گذشته", hac: "حجم", kurulu: "هشدارهای تو", dag: "پراکندگی" },
 T: { ev: "خانه", coin: "سکه‌های من", yeni: "هشدار تازه", piyasa: "بازار", alarm: "هشدارها", yakin: "نزدیک‌ترین", ilk: "اولین هشدارت را بگذار", ilka: "سکه‌ای انتخاب کن، خط را بکش.",
-  kaldi: n => `${n}% مانده`, suan: "اکنون", hangi: "کدام سکه؟", senin: "سکه‌های تو", populer: "پرطرفدار", ara: "جستجوی سکه دیگر", ekle: "افزودن", pf: "سبد من", listen: "فهرست تو خالی است", geri: "بازگشت", kapat: "بستن" },
+  kaldi: n => `${n}% مانده`, suan: "اکنون", hangi: "کدام سکه؟", senin: "سکه‌های تو", populer: "پرطرفدار", ara: "جستجوی سکه دیگر", ekle: "افزودن", pf: "سبد من", listen: "فهرست تو خالی است", geri: "بازگشت", kapat: "بستن", bul: "جستجو" },
 KISA: { portfolio: "سبد", cevir: "مبدل", listing: "عرضه", summary: "گزارش‌ها", premium: "پریمیوم", invite: "دعوت", help: "راهنما", support: "پشتیبانی", suggest: "ایده‌ها", lang: "زبان", site: "وب‌سایت", adm: "مدیریت" }
 };
 
@@ -664,7 +670,7 @@ A: { cevir: "Convertisseur", para: "Devises", tum: "Toutes", tutar: "Montant", k
   s: { "": "Non", 24: "Chaque jour à 09h00", 168: "Le lundi à 09h00", 12: "Toutes les 12 heures", 8: "Toutes les 8 heures", 4: "Toutes les 4 heures", 1: "Toutes les heures" }, sf: "Les rapports du jour et de la semaine sont gratuits. Ceux marqués ⭐ sont pour les membres Premium.", tab: ["Rapport de marché", "quotidien", "horaire"] },
 N: { bugun: "Le marché aujourd'hui", yuk: n => `${n} cryptos en hausse`, dus: n => `${n} cryptos en baisse`, en: "Les plus fortes hausses du jour", yokal: "Aucune alerte", ekle: "Ajouter une crypto", dip: "Plus bas", tepe: "Plus haut", gun: "24 dernières heures", hac: "Volume", kurulu: "Tes alertes", dag: "Répartition" },
 T: { ev: "Accueil", coin: "Mes cryptos", yeni: "Nouvelle alerte", piyasa: "Marché", alarm: "Alertes", yakin: "La plus proche", ilk: "Pose ta première alerte", ilka: "Choisis une crypto, fais glisser la ligne.",
-  kaldi: n => `encore ${n}%`, suan: "maintenant", hangi: "Quelle crypto ?", senin: "Tes cryptos", populer: "Populaires", ara: "Chercher une autre crypto", ekle: "Ajouter", pf: "Mon portefeuille", listen: "Ta liste est vide", geri: "Retour", kapat: "Fermer" },
+  kaldi: n => `encore ${n}%`, suan: "maintenant", hangi: "Quelle crypto ?", senin: "Tes cryptos", populer: "Populaires", ara: "Chercher une autre crypto", ekle: "Ajouter", pf: "Mon portefeuille", listen: "Ta liste est vide", geri: "Retour", kapat: "Fermer", bul: "Chercher" },
 KISA: { portfolio: "Portefeuille", cevir: "Convertisseur", listing: "Listings", summary: "Rapports", premium: "Premium", invite: "Inviter", help: "Aide", support: "Assistance", suggest: "Idées", lang: "Langue", site: "Site web", adm: "Admin" }
 };
 
@@ -713,7 +719,7 @@ A: { cevir: "Átváltó", para: "Pénznemek", tum: "Összes", tutar: "Összeg", 
   s: { "": "Ki", 24: "Minden nap 09:00-kor", 168: "Hétfőnként 09:00-kor", 12: "12 óránként", 8: "8 óránként", 4: "4 óránként", 1: "Óránként" }, sf: "A napi és a heti jelentés ingyenes. A ⭐ jelűek Premium tagoknak valók.", tab: ["Piaci jelentés", "napi", "óránkénti"] },
 N: { bugun: "A piac ma", yuk: n => `${n} érme emelkedik`, dus: n => `${n} érme esik`, en: "A nap legnagyobb emelkedői", yokal: "Nincs riasztás", ekle: "Érme hozzáadása", dip: "Minimum", tepe: "Maximum", gun: "Elmúlt 24 óra", hac: "Forgalom", kurulu: "Riasztásaid", dag: "Megoszlás" },
 T: { ev: "Kezdőlap", coin: "Érméim", yeni: "Új riasztás", piyasa: "Piac", alarm: "Riasztások", yakin: "A legközelebbi", ilk: "Állítsd be az első riasztásod", ilka: "Válassz érmét, húzd a vonalat.",
-  kaldi: n => `${n}% van hátra`, suan: "most", hangi: "Melyik érme?", senin: "Érméid", populer: "Népszerű", ara: "Másik érme keresése", ekle: "Hozzáadás", pf: "Portfólióm", listen: "A listád üres", geri: "Vissza", kapat: "Bezárás" },
+  kaldi: n => `${n}% van hátra`, suan: "most", hangi: "Melyik érme?", senin: "Érméid", populer: "Népszerű", ara: "Másik érme keresése", ekle: "Hozzáadás", pf: "Portfólióm", listen: "A listád üres", geri: "Vissza", kapat: "Bezárás", bul: "Keresés" },
 KISA: { portfolio: "Portfólió", cevir: "Átváltó", listing: "Tőzsdére lépés", summary: "Jelentések", premium: "Premium", invite: "Meghívás", help: "Súgó", support: "Segítség", suggest: "Ötletek", lang: "Nyelv", site: "Weboldal", adm: "Admin" }
 };
 
@@ -762,7 +768,7 @@ A: { cevir: "Konverter", para: "Mata uang", tum: "Semua koin", tutar: "Jumlah", 
   s: { "": "Mati", 24: "Tiap hari pukul 09.00", 168: "Tiap Senin pukul 09.00", 12: "Tiap 12 jam", 8: "Tiap 8 jam", 4: "Tiap 4 jam", 1: "Tiap jam" }, sf: "Laporan harian dan mingguan gratis. Yang bertanda ⭐ untuk anggota Premium.", tab: ["Laporan pasar", "harian", "tiap jam"] },
 N: { bugun: "Pasar hari ini", yuk: n => `${n} koin naik`, dus: n => `${n} koin turun`, en: "Yang paling naik hari ini", yokal: "Tidak ada alarm", ekle: "Tambah koin", dip: "Terendah", tepe: "Tertinggi", gun: "24 jam terakhir", hac: "Volume", kurulu: "Alarmmu", dag: "Sebaran" },
 T: { ev: "Beranda", coin: "Koin saya", yeni: "Alarm baru", piyasa: "Pasar", alarm: "Alarm", yakin: "Paling dekat", ilk: "Pasang alarm pertamamu", ilka: "Pilih koin, geser garisnya.",
-  kaldi: n => `kurang ${n}%`, suan: "sekarang", hangi: "Koin yang mana?", senin: "Koinmu", populer: "Populer", ara: "Cari koin lain", ekle: "Tambah", pf: "Portofolio saya", listen: "Daftarmu kosong", geri: "Kembali", kapat: "Tutup" },
+  kaldi: n => `kurang ${n}%`, suan: "sekarang", hangi: "Koin yang mana?", senin: "Koinmu", populer: "Populer", ara: "Cari koin lain", ekle: "Tambah", pf: "Portofolio saya", listen: "Daftarmu kosong", geri: "Kembali", kapat: "Tutup", bul: "Cari" },
 KISA: { portfolio: "Portofolio", cevir: "Konverter", listing: "Listing", summary: "Laporan", premium: "Premium", invite: "Undang", help: "Bantuan", support: "Dukungan", suggest: "Ide", lang: "Bahasa", site: "Situs web", adm: "Admin" }
 };
 
@@ -811,7 +817,7 @@ A: { cevir: "Convertitore", para: "Valute", tum: "Tutte", tutar: "Importo", kayn
   s: { "": "No", 24: "Ogni giorno alle 09:00", 168: "Il lunedì alle 09:00", 12: "Ogni 12 ore", 8: "Ogni 8 ore", 4: "Ogni 4 ore", 1: "Ogni ora" }, sf: "I rapporti del giorno e della settimana sono gratis. Quelli con ⭐ sono per i membri Premium.", tab: ["Rapporto di mercato", "del giorno", "ogni ora"] },
 N: { bugun: "Il mercato oggi", yuk: n => `${n} monete in salita`, dus: n => `${n} monete in discesa`, en: "Le maggiori salite di oggi", yokal: "Nessun avviso", ekle: "Aggiungi moneta", dip: "Minimo", tepe: "Massimo", gun: "Ultime 24 ore", hac: "Volume", kurulu: "I tuoi avvisi", dag: "Ripartizione" },
 T: { ev: "Home", coin: "Le mie monete", yeni: "Nuovo avviso", piyasa: "Mercato", alarm: "Avvisi", yakin: "Il più vicino", ilk: "Metti il tuo primo avviso", ilka: "Scegli una moneta, trascina la linea.",
-  kaldi: n => `manca il ${n}%`, suan: "adesso", hangi: "Quale moneta?", senin: "Le tue monete", populer: "Popolari", ara: "Cerca un'altra moneta", ekle: "Aggiungi", pf: "Il mio portafoglio", listen: "La tua lista è vuota", geri: "Indietro", kapat: "Chiudi" },
+  kaldi: n => `manca il ${n}%`, suan: "adesso", hangi: "Quale moneta?", senin: "Le tue monete", populer: "Popolari", ara: "Cerca un'altra moneta", ekle: "Aggiungi", pf: "Il mio portafoglio", listen: "La tua lista è vuota", geri: "Indietro", kapat: "Chiudi", bul: "Cerca" },
 KISA: { portfolio: "Portafoglio", cevir: "Convertitore", listing: "Quotazioni", summary: "Rapporti", premium: "Premium", invite: "Invita", help: "Aiuto", support: "Assistenza", suggest: "Idee", lang: "Lingua", site: "Sito web", adm: "Admin" }
 };
 
@@ -860,7 +866,7 @@ A: { cevir: "Omrekenen", para: "Valuta", tum: "Alle munten", tutar: "Bedrag", ka
   s: { "": "Uit", 24: "Elke dag om 09:00", 168: "Maandags om 09:00", 12: "Elke 12 uur", 8: "Elke 8 uur", 4: "Elke 4 uur", 1: "Elk uur" }, sf: "Het dag- en weekrapport zijn gratis. Die met ⭐ zijn voor Premium-leden.", tab: ["Marktrapport", "dagelijks", "per uur"] },
 N: { bugun: "De markt vandaag", yuk: n => `${n} munten omhoog`, dus: n => `${n} munten omlaag`, en: "Grootste stijgers van vandaag", yokal: "Geen melding", ekle: "Munt toevoegen", dip: "Laag", tepe: "Hoog", gun: "Laatste 24 uur", hac: "Volume", kurulu: "Jouw meldingen", dag: "Verdeling" },
 T: { ev: "Start", coin: "Mijn munten", yeni: "Nieuwe melding", piyasa: "Markt", alarm: "Meldingen", yakin: "Dichtstbijzijnde", ilk: "Zet je eerste melding", ilka: "Kies een munt, sleep de lijn.",
-  kaldi: n => `nog ${n}%`, suan: "nu", hangi: "Welke munt?", senin: "Jouw munten", populer: "Populair", ara: "Andere munt zoeken", ekle: "Toevoegen", pf: "Mijn portefeuille", listen: "Je lijst is leeg", geri: "Terug", kapat: "Sluiten" },
+  kaldi: n => `nog ${n}%`, suan: "nu", hangi: "Welke munt?", senin: "Jouw munten", populer: "Populair", ara: "Andere munt zoeken", ekle: "Toevoegen", pf: "Mijn portefeuille", listen: "Je lijst is leeg", geri: "Terug", kapat: "Sluiten", bul: "Zoeken" },
 KISA: { portfolio: "Portefeuille", cevir: "Omrekenen", listing: "Noteringen", summary: "Rapporten", premium: "Premium", invite: "Uitnodigen", help: "Hulp", support: "Support", suggest: "Ideeën", lang: "Taal", site: "Website", adm: "Beheer" }
 };
 
@@ -909,7 +915,7 @@ A: { cevir: "Przelicznik", para: "Waluty", tum: "Wszystkie", tutar: "Kwota", kay
   s: { "": "Nie", 24: "Codziennie o 09:00", 168: "W poniedziałki o 09:00", 12: "Co 12 godzin", 8: "Co 8 godzin", 4: "Co 4 godziny", 1: "Co godzinę" }, sf: "Raport dzienny i tygodniowy są darmowe. Te z ⭐ są dla członków Premium.", tab: ["Raport rynkowy", "dzienny", "godzinowy"] },
 N: { bugun: "Rynek dzisiaj", yuk: n => `${n} monet rośnie`, dus: n => `${n} monet spada`, en: "Najwięksi zwycięzcy dnia", yokal: "Brak alertu", ekle: "Dodaj monetę", dip: "Minimum", tepe: "Maksimum", gun: "Ostatnie 24 godziny", hac: "Obrót", kurulu: "Twoje alerty", dag: "Podział" },
 T: { ev: "Start", coin: "Moje monety", yeni: "Nowy alert", piyasa: "Rynek", alarm: "Alerty", yakin: "Najbliższy", ilk: "Ustaw pierwszy alert", ilka: "Wybierz monetę, przeciągnij linię.",
-  kaldi: n => `zostało ${n}%`, suan: "teraz", hangi: "Która moneta?", senin: "Twoje monety", populer: "Popularne", ara: "Szukaj innej monety", ekle: "Dodaj", pf: "Mój portfel", listen: "Twoja lista jest pusta", geri: "Wstecz", kapat: "Zamknij" },
+  kaldi: n => `zostało ${n}%`, suan: "teraz", hangi: "Która moneta?", senin: "Twoje monety", populer: "Popularne", ara: "Szukaj innej monety", ekle: "Dodaj", pf: "Mój portfel", listen: "Twoja lista jest pusta", geri: "Wstecz", kapat: "Zamknij", bul: "Szukaj" },
 KISA: { portfolio: "Portfel", cevir: "Przelicznik", listing: "Debiuty", summary: "Raporty", premium: "Premium", invite: "Zaproś", help: "Pomoc", support: "Wsparcie", suggest: "Pomysły", lang: "Język", site: "Strona", adm: "Admin" }
 };
 
@@ -958,7 +964,7 @@ A: { cevir: "Conversor", para: "Moedas", tum: "Todas", tutar: "Valor", kaynak: "
   s: { "": "Não", 24: "Todos os dias às 09:00", 168: "Às segundas às 09:00", 12: "A cada 12 horas", 8: "A cada 8 horas", 4: "A cada 4 horas", 1: "A cada hora" }, sf: "Os relatórios diário e semanal são grátis. Os marcados com ⭐ são para membros Premium.", tab: ["Relatório de mercado", "diário", "de hora a hora"] },
 N: { bugun: "O mercado hoje", yuk: n => `${n} moedas a subir`, dus: n => `${n} moedas a descer`, en: "As maiores subidas de hoje", yokal: "Sem alerta", ekle: "Juntar moeda", dip: "Mínimo", tepe: "Máximo", gun: "Últimas 24 horas", hac: "Volume", kurulu: "Os teus alertas", dag: "Repartição" },
 T: { ev: "Início", coin: "As minhas moedas", yeni: "Novo alerta", piyasa: "Mercado", alarm: "Alertas", yakin: "O mais perto", ilk: "Põe o teu primeiro alerta", ilka: "Escolhe uma moeda, arrasta a linha.",
-  kaldi: n => `faltam ${n}%`, suan: "agora", hangi: "Que moeda?", senin: "As tuas moedas", populer: "Populares", ara: "Procurar outra moeda", ekle: "Juntar", pf: "A minha carteira", listen: "A tua lista está vazia", geri: "Voltar", kapat: "Fechar" },
+  kaldi: n => `faltam ${n}%`, suan: "agora", hangi: "Que moeda?", senin: "As tuas moedas", populer: "Populares", ara: "Procurar outra moeda", ekle: "Juntar", pf: "A minha carteira", listen: "A tua lista está vazia", geri: "Voltar", kapat: "Fechar", bul: "Buscar" },
 KISA: { portfolio: "Carteira", cevir: "Conversor", listing: "Listagens", summary: "Relatórios", premium: "Premium", invite: "Convidar", help: "Ajuda", support: "Suporte", suggest: "Ideias", lang: "Idioma", site: "Site", adm: "Admin" }
 };
 
@@ -1007,7 +1013,7 @@ A: { cevir: "Convertor", para: "Valute", tum: "Toate", tutar: "Sumă", kaynak: "
   s: { "": "Nu", 24: "Zilnic la 09:00", 168: "Lunea la 09:00", 12: "La fiecare 12 ore", 8: "La fiecare 8 ore", 4: "La fiecare 4 ore", 1: "În fiecare oră" }, sf: "Raportul zilnic și cel săptămânal sunt gratuite. Cele cu ⭐ sunt pentru membrii Premium.", tab: ["Raport de piață", "zilnic", "orar"] },
 N: { bugun: "Piața azi", yuk: n => `${n} monede urcă`, dus: n => `${n} monede scad`, en: "Cele mai mari creșteri de azi", yokal: "Nicio alertă", ekle: "Adaugă monedă", dip: "Minim", tepe: "Maxim", gun: "Ultimele 24 de ore", hac: "Volum", kurulu: "Alertele tale", dag: "Repartiție" },
 T: { ev: "Acasă", coin: "Monedele mele", yeni: "Alertă nouă", piyasa: "Piață", alarm: "Alerte", yakin: "Cea mai apropiată", ilk: "Pune prima ta alertă", ilka: "Alege o monedă, trage linia.",
-  kaldi: n => `mai sunt ${n}%`, suan: "acum", hangi: "Care monedă?", senin: "Monedele tale", populer: "Populare", ara: "Caută altă monedă", ekle: "Adaugă", pf: "Portofoliul meu", listen: "Lista ta e goală", geri: "Înapoi", kapat: "Închide" },
+  kaldi: n => `mai sunt ${n}%`, suan: "acum", hangi: "Care monedă?", senin: "Monedele tale", populer: "Populare", ara: "Caută altă monedă", ekle: "Adaugă", pf: "Portofoliul meu", listen: "Lista ta e goală", geri: "Înapoi", kapat: "Închide", bul: "Caută" },
 KISA: { portfolio: "Portofoliu", cevir: "Convertor", listing: "Listări", summary: "Rapoarte", premium: "Premium", invite: "Invită", help: "Ajutor", support: "Asistență", suggest: "Idei", lang: "Limbă", site: "Site", adm: "Admin" }
 };
 
@@ -1056,7 +1062,7 @@ A: { cevir: "Конвертер", para: "Валюты", tum: "Все монет�
   s: { "": "Выкл.", 24: "Каждый день в 09:00", 168: "По понедельникам в 09:00", 12: "Каждые 12 часов", 8: "Каждые 8 часов", 4: "Каждые 4 часа", 1: "Каждый час" }, sf: "Дневной и недельный отчёты бесплатны. Отмеченные ⭐ — для участников Premium.", tab: ["Отчёт по рынку", "дневной", "часовой"] },
 N: { bugun: "Рынок сегодня", yuk: n => `${n} монет растёт`, dus: n => `${n} монет падает`, en: "Лидеры роста за день", yokal: "Нет оповещений", ekle: "Добавить монету", dip: "Минимум", tepe: "Максимум", gun: "За 24 часа", hac: "Объём", kurulu: "Ваши оповещения", dag: "Распределение" },
 T: { ev: "Главная", coin: "Мои монеты", yeni: "Новое оповещение", piyasa: "Рынок", alarm: "Оповещения", yakin: "Ближайшее", ilk: "Поставьте первое оповещение", ilka: "Выберите монету, перетащите линию.",
-  kaldi: n => `осталось ${n}%`, suan: "сейчас", hangi: "Какая монета?", senin: "Ваши монеты", populer: "Популярные", ara: "Найти другую монету", ekle: "Добавить", pf: "Мой портфель", listen: "Список пуст", geri: "Назад", kapat: "Закрыть" },
+  kaldi: n => `осталось ${n}%`, suan: "сейчас", hangi: "Какая монета?", senin: "Ваши монеты", populer: "Популярные", ara: "Найти другую монету", ekle: "Добавить", pf: "Мой портфель", listen: "Список пуст", geri: "Назад", kapat: "Закрыть", bul: "Поиск" },
 KISA: { portfolio: "Портфель", cevir: "Конвертер", listing: "Листинг", summary: "Отчёты", premium: "Premium", invite: "Пригласить", help: "Помощь", support: "Поддержка", suggest: "Идеи", lang: "Язык", site: "Сайт", adm: "Админ" }
 };
 
@@ -1105,7 +1111,7 @@ A: { cevir: "Omvandlare", para: "Valutor", tum: "Alla mynt", tutar: "Belopp", ka
   s: { "": "Av", 24: "Varje dag 09:00", 168: "Måndagar 09:00", 12: "Var 12:e timme", 8: "Var 8:e timme", 4: "Var 4:e timme", 1: "Varje timme" }, sf: "Dags- och veckorapporten är gratis. De med ⭐ är för Premium-medlemmar.", tab: ["Marknadsrapport", "daglig", "varje timme"] },
 N: { bugun: "Marknaden idag", yuk: n => `${n} mynt upp`, dus: n => `${n} mynt ner`, en: "Dagens största uppgångar", yokal: "Inget larm", ekle: "Lägg till mynt", dip: "Lägsta", tepe: "Högsta", gun: "Senaste 24 timmarna", hac: "Volym", kurulu: "Dina larm", dag: "Fördelning" },
 T: { ev: "Hem", coin: "Mina mynt", yeni: "Nytt larm", piyasa: "Marknad", alarm: "Larm", yakin: "Närmaste larm", ilk: "Sätt ditt första larm", ilka: "Välj ett mynt, dra linjen.",
-  kaldi: n => `${n}% kvar`, suan: "nu", hangi: "Vilket mynt?", senin: "Dina mynt", populer: "Populära", ara: "Sök ett annat mynt", ekle: "Lägg till", pf: "Min portfölj", listen: "Din lista är tom", geri: "Tillbaka", kapat: "Stäng" },
+  kaldi: n => `${n}% kvar`, suan: "nu", hangi: "Vilket mynt?", senin: "Dina mynt", populer: "Populära", ara: "Sök ett annat mynt", ekle: "Lägg till", pf: "Min portfölj", listen: "Din lista är tom", geri: "Tillbaka", kapat: "Stäng", bul: "Sök" },
 KISA: { portfolio: "Portfölj", cevir: "Omvandlare", listing: "Noteringar", summary: "Rapporter", premium: "Premium", invite: "Bjud in", help: "Hjälp", support: "Support", suggest: "Idéer", lang: "Språk", site: "Webbplats", adm: "Admin" }
 };
 
@@ -1154,7 +1160,7 @@ A: { cevir: "Конвертер", para: "Валюти", tum: "Усі монет�
   s: { "": "Вимк.", 24: "Щодня о 09:00", 168: "Щопонеділка о 09:00", 12: "Кожні 12 годин", 8: "Кожні 8 годин", 4: "Кожні 4 години", 1: "Щогодини" }, sf: "Денний і тижневий звіти безкоштовні. Позначені ⭐ — для учасників Premium.", tab: ["Звіт про ринок", "денний", "погодинний"] },
 N: { bugun: "Ринок сьогодні", yuk: n => `${n} монет зростає`, dus: n => `${n} монет падає`, en: "Лідери зростання за день", yokal: "Немає сповіщень", ekle: "Додати монету", dip: "Мінімум", tepe: "Максимум", gun: "За 24 години", hac: "Обсяг", kurulu: "Ваші сповіщення", dag: "Розподіл" },
 T: { ev: "Головна", coin: "Мої монети", yeni: "Нове сповіщення", piyasa: "Ринок", alarm: "Сповіщення", yakin: "Найближче", ilk: "Поставте перше сповіщення", ilka: "Оберіть монету, перетягніть лінію.",
-  kaldi: n => `лишилось ${n}%`, suan: "зараз", hangi: "Яка монета?", senin: "Ваші монети", populer: "Популярні", ara: "Знайти іншу монету", ekle: "Додати", pf: "Мій портфель", listen: "Список порожній", geri: "Назад", kapat: "Закрити" },
+  kaldi: n => `лишилось ${n}%`, suan: "зараз", hangi: "Яка монета?", senin: "Ваші монети", populer: "Популярні", ara: "Знайти іншу монету", ekle: "Додати", pf: "Мій портфель", listen: "Список порожній", geri: "Назад", kapat: "Закрити", bul: "Пошук" },
 KISA: { portfolio: "Портфель", cevir: "Конвертер", listing: "Лістинг", summary: "Звіти", premium: "Premium", invite: "Запросити", help: "Довідка", support: "Підтримка", suggest: "Ідеї", lang: "Мова", site: "Сайт", adm: "Адмін" }
 };
 
@@ -1203,7 +1209,7 @@ A: { cevir: "Quy đổi", para: "Tiền tệ", tum: "Tất cả", tutar: "Số t
   s: { "": "Tắt", 24: "Hằng ngày lúc 09:00", 168: "Thứ Hai lúc 09:00", 12: "Mỗi 12 giờ", 8: "Mỗi 8 giờ", 4: "Mỗi 4 giờ", 1: "Mỗi giờ" }, sf: "Báo cáo ngày và tuần là miễn phí. Những mục có ⭐ dành cho thành viên Premium.", tab: ["Báo cáo thị trường", "hằng ngày", "hằng giờ"] },
 N: { bugun: "Thị trường hôm nay", yuk: n => `${n} coin tăng`, dus: n => `${n} coin giảm`, en: "Tăng mạnh nhất hôm nay", yokal: "Không có cảnh báo", ekle: "Thêm coin", dip: "Thấp nhất", tepe: "Cao nhất", gun: "24 giờ qua", hac: "Khối lượng", kurulu: "Cảnh báo của bạn", dag: "Phân bổ" },
 T: { ev: "Trang chính", coin: "Coin của tôi", yeni: "Cảnh báo mới", piyasa: "Thị trường", alarm: "Cảnh báo", yakin: "Gần nhất", ilk: "Đặt cảnh báo đầu tiên", ilka: "Chọn một coin, kéo đường kẻ.",
-  kaldi: n => `còn ${n}%`, suan: "bây giờ", hangi: "Coin nào?", senin: "Coin của bạn", populer: "Phổ biến", ara: "Tìm coin khác", ekle: "Thêm", pf: "Danh mục của tôi", listen: "Danh sách của bạn trống", geri: "Quay lại", kapat: "Đóng" },
+  kaldi: n => `còn ${n}%`, suan: "bây giờ", hangi: "Coin nào?", senin: "Coin của bạn", populer: "Phổ biến", ara: "Tìm coin khác", ekle: "Thêm", pf: "Danh mục của tôi", listen: "Danh sách của bạn trống", geri: "Quay lại", kapat: "Đóng", bul: "Tìm" },
 KISA: { portfolio: "Danh mục", cevir: "Quy đổi", listing: "Niêm yết", summary: "Báo cáo", premium: "Premium", invite: "Mời", help: "Trợ giúp", support: "Hỗ trợ", suggest: "Ý tưởng", lang: "Ngôn ngữ", site: "Trang web", adm: "Quản trị" }
 };
 </script>
@@ -1949,12 +1955,12 @@ document.addEventListener("input", e => {
 "use strict";
 // Telefon görünümü: ana ekran (widget'lar, coin şeridi, uygulama simgeleri), alt dock ve hızlı alarm çekmecesi.
 const T = TR ? { ev: "Ana ekran", coin: "Coin'lerim", yeni: "Alarm kur", piyasa: "Piyasa", alarm: "Alarmlarım", yakin: "En yakın alarm", ilk: "İlk alarmını kur", ilka: "Coin seç, çizgiyi sürükle.",
-  kaldi: n => `%${n} kaldı`, suan: "şu an", hangi: "Hangi coin için?", senin: "Coin'lerin", populer: "Popüler", ara: "Başka coin ara", ekle: "Ekle", pf: "Portföyüm", listen: "Listen boş", geri: "Geri", kapat: "Kapat" }
+  kaldi: n => `%${n} kaldı`, suan: "şu an", hangi: "Hangi coin için?", senin: "Coin'lerin", populer: "Popüler", ara: "Başka coin ara", ekle: "Ekle", pf: "Portföyüm", listen: "Listen boş", geri: "Geri", kapat: "Kapat", bul: "Coin ara" }
   : { ev: "Home", coin: "My coins", yeni: "New alert", piyasa: "Market", alarm: "Alerts", yakin: "Closest alert", ilk: "Set your first alert", ilka: "Pick a coin, drag the line.",
-  kaldi: n => `${n}% to go`, suan: "now", hangi: "Which coin?", senin: "Your coins", populer: "Popular", ara: "Search another coin", ekle: "Add", pf: "My portfolio", listen: "Your list is empty", geri: "Back", kapat: "Close" };
+  kaldi: n => `${n}% to go`, suan: "now", hangi: "Which coin?", senin: "Your coins", populer: "Popular", ara: "Search another coin", ekle: "Add", pf: "My portfolio", listen: "Your list is empty", geri: "Back", kapat: "Close", bul: "Search" };
 if (CEV) kat(T, CEV.T);
 const IK = {
-  ev: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", coin: "M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6L3.4 9.8l6-.8z", arti: "M12 5v14M5 12h14", piyasa: "M4 20h16M7 16v-5M12 16V5M17 16V9",
+  ev: "M4 11l8-7 8 7v9h-5v-6H9v6H4z", coin: "M12 3.5l2.6 5.5 6 .8-4.4 4.2 1.1 6L12 17.1 6.7 20l1.1-6L3.4 9.8l6-.8z", arti: "M12 5v14M5 12h14", buyutec: "M11 4.5a6.5 6.5 0 1 0 0 13 6.5 6.5 0 0 0 0-13zM15.8 15.8L20.5 20.5", piyasa: "M4 20h16M7 16v-5M12 16V5M17 16V9",
   alarm: "M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15zM10 21.5h4", geri: "M15 5l-7 7 7 7",
   portfolio: "M4 8h16v11H4zM9 8V5h6v3M4 13h16", listing: "M11 3l2.2 5.8L19 11l-5.8 2.2L11 19l-2.2-5.8L3 11l5.8-2.2zM19 16v5M16.5 18.5h5",
   summary: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4",
@@ -1970,6 +1976,7 @@ const RENK = { portfolio: ["#ffb52e", "#ff6a00"], cevir: ["#12e6d0", "#007f9c"],
 const KISA = TR ? { portfolio: "Portföy", cevir: "Çevirici", listing: "Listeleme", summary: "Raporlar", premium: "Premium", invite: "Davet et", help: "Yardım", support: "Destek", suggest: "Öneri", lang: "Dil", site: "Web sitesi", kanal: "Kanal", adm: "Yönetici" }
   : { portfolio: "Portfolio", cevir: "Converter", listing: "Listings", summary: "Reports", premium: "Premium", invite: "Invite", help: "Help", support: "Support", suggest: "Ideas", lang: "Language", site: "Website", adm: "Admin" };
 if (CEV) kat(KISA, CEV.KISA);
+const arabtn = () => `<button class="arabtn" data-ara2>${svg("buyutec")}<span>${Y.ara}</span></button>`;
 const svg = k => `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IK[k]}"/></svg>`;
 const yuzdeYaz = (n, k = 1) => say(n, { maximumFractionDigits: k });
 
@@ -2026,7 +2033,7 @@ function evGovde() {
     (yk ? `<button class="vit" data-al="${yk[0].id}"><em>${logo(c.s, "i" + c.id)}${T.yakin}</em><b>${E(c.s)}</b><u>${E(alarmNe(yk[0]))}</u><span class="cub"><i style="width:${Math.max(4, yk[1].o * 100).toFixed(0)}%"></i></span><span class="kal">${yk[1].y}</span></button>`
       : `<button class="vit" data-hizli><em>${T.alarm}</em><b>${ALARM.length ? Y.adet(ALARM.length + (V.x || 0)) : T.ilk}</b><u>${ALARM.length ? "" : T.ilka}</u><span class="kal" style="margin-top:auto">${T.yeni}</span></button>`) +
     (pf.length ? `<button class="vit genis" data-menu="portfolio"><em>${T.pf}</em><b>${fy(cev(t))}</b>${m ? kz(md - m, m) : ""}</button>` : "") + `</div>` +
-    `<div class="serit">${serit()}<button data-hizli><i class="ekle" aria-hidden="true">+</i><span>${T.ekle}</span></button></div><div class="vitrin alti">${nabiz()}</div>` +
+    `<p class="seritb">${COIN.length ? T.senin : T.populer}</p><div class="serit">${serit()}<button data-hizli><i class="ekle" aria-hidden="true">+</i><span>${T.ekle}</span></button></div><div class="vitrin alti">${nabiz()}</div>` +
     `<div class="simge">${Object.keys(KISA).filter(k => k !== "adm" || B.a).map(k => `<button class="im" data-menu="${k}"><i style="--r1:${RENK[k][0]};--r2:${RENK[k][1]}">${svg(k)}${k === "listing" && (B.l || []).length ? `<s>${B.l.length}</s>` : k === "invite" && (B.r || [0])[0] ? `<s>${B.r[0]}</s>` : ""}</i>${KISA[k]}</button>`).join("")}</div>` + hesapKart();
 }
 function hesapKart() {
@@ -2046,9 +2053,10 @@ const gun = () => { const s = new Date().toLocaleDateString(YER, { weekday: TR ?
 function kabuk() {
   const n = $("#alt"), su = /^al:/.test(alt) ? 3 : sekme; n.hidden = sekme === 4; n.className = "alt dock";
   const d = (k, i) => `<button data-sekme="${i}"${su === i ? ' aria-current="page"' : ""}>${svg(k)}${T[k]}</button>`;
-  n.firstElementChild.innerHTML = d("ev", 0) + d("coin", 1) + `<button class="arti" data-hizli aria-label="${T.yeni}">${svg("arti")}</button>` + d("piyasa", 2) + d("alarm", 3);
+  n.firstElementChild.innerHTML = d("ev", 0) + d("coin", 1) + `<button class="arti" data-hizli>${svg("buyutec")}${T.bul}</button>` + d("piyasa", 2) + d("alarm", 3);
   app.innerHTML = `<header class="ust">${sekme === 4 ? `<button class="geriok" data-geri aria-label="${T.geri}">${svg("geri")}</button>` : ""}<h1>${sekme === 4 ? altBaslik() : sekme ? T[["", "coin", "piyasa", "alarm"][sekme]] : gun()}</h1><div class="para"${sekme === 4 && alt !== "portfolio" ? " hidden" : ""}><button data-para="USD" ${basili(para === "USD")}>$</button><button data-para="TRY" ${basili(para === "TRY")}>₺</button></div></header>` +
-    (sekme === 2 ? `<input class="ara" id="ara" type="search" autocomplete="off" autocapitalize="characters" placeholder="${Y.ara}" aria-label="${Y.ara}" value="${E(aranan)}"><div class="sira" id="sira"></div>` : "") + `<main id="liste"></main>`;
+    (sekme === 2 ? `<input class="ara" id="ara" type="search" autocomplete="off" autocapitalize="characters" placeholder="${Y.ara}" aria-label="${Y.ara}" value="${E(aranan)}"><div class="sira" id="sira"></div>` : "") +
+    (sekme === 0 ? arabtn() : "") + `<main id="liste"></main>`;
   ciz();
 }
 function acilis() { app.classList.remove("acil"); void app.offsetWidth; app.classList.add("acil"); setTimeout(() => app.classList.remove("acil"), 260); }
@@ -2059,7 +2067,7 @@ const POP = ["BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "PEPE", "SUI"];
 function cekmece() {
   kapat(); titre();
   const s = COIN.slice(0, 12), p = POP.filter(x => !COIN.some(c => c.src === "b" && c.s === x));
-  document.body.insertAdjacentHTML("beforeend", `<div class="perde" data-kapat></div><section class="cekme" role="dialog" aria-label="${T.hangi}"><button class="tutamac" data-kapat aria-label="${T.kapat}"></button><h2>${T.hangi}</h2>${s.length ? `<p>${T.senin}</p><div class="serit">${s.map(c => coinSimge(c.s, "i" + c.id, fiyat(c))).join("")}</div>` : ""}${p.length ? `<p>${T.populer}</p><div class="serit">${p.map(x => coinSimge(x, "s" + x, F[x])).join("")}</div>` : ""}<button class="ikinci" data-ara2>${T.ara}</button></section>`);
+  document.body.insertAdjacentHTML("beforeend", `<div class="perde" data-kapat></div><section class="cekme" role="dialog" aria-label="${T.hangi}"><button class="tutamac" data-kapat aria-label="${T.kapat}"></button><h2>${T.hangi}</h2>${arabtn()}${s.length ? `<p>${T.senin}</p><div class="serit">${s.map(c => coinSimge(c.s, "i" + c.id, fiyat(c))).join("")}</div>` : ""}${p.length ? `<p>${T.populer}</p><div class="serit">${p.map(x => coinSimge(x, "s" + x, F[x])).join("")}</div>` : ""}</section>`);
   if (tg) tg.BackButton.show();
   cekKapat($(".cekme"));
 }

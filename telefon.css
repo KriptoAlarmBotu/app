@@ -9,8 +9,14 @@
 .dock::before{content:"";position:absolute;inset:-26px 0 calc(-1*var(--alt));z-index:-1;background:linear-gradient(#07071600,#070716 55%)}
 .dock button{display:grid;justify-items:center;gap:3px;height:58px;margin:0;padding:6px 0 0;border:0;border-radius:20px;font-size:12.5px;line-height:1.2;white-space:nowrap}
 .dock [aria-current=page]{color:var(--fiyat);background:#00eaff1f;box-shadow:none;text-shadow:none}
-.dock .arti{flex:none;width:58px;margin:0 4px;padding:0;place-content:center;border-radius:20px;color:#1b1500;background:var(--alarm);box-shadow:0 0 24px #ffe11f88}
-.dock .arti svg{width:30px;height:30px;stroke-width:2.6}
+.dock .arti{flex:none;width:76px;margin:0 4px;padding:6px 0 0;place-content:center;border-radius:20px;color:#1b1500;background:var(--alarm);box-shadow:0 0 24px #ffe11f88;font-weight:700}
+.dock .arti svg{width:26px;height:26px;stroke-width:2.6}
+/* Ana ekranın ve çekmecenin "coin ara" çubuğu: Piyasa'daki arama kutusuna götürür */
+.arabtn{display:flex;align-items:center;gap:9px;width:calc(100% - 36px);margin:2px 18px 10px;height:46px;padding:0 14px;background:var(--panel);border:1px solid #00eaff66;border-radius:10px;color:var(--soluk);font-size:17px;font-weight:500;text-align:left}
+.arabtn svg{width:21px;height:21px;flex:none;fill:none;stroke:var(--fiyat);stroke-width:2;stroke-linecap:round}
+.arabtn:active{border-color:var(--fiyat);box-shadow:0 0 16px #00eaff55}
+.cekme .arabtn{width:auto;margin:0 0 14px}
+.seritb{margin:14px 18px 6px;color:var(--soluk);font-size:15px;font-weight:600}
 .vitrin{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:6px 18px 0}
 .vit{display:flex;flex-direction:column;min-height:148px;padding:14px;text-align:left;border-radius:24px;border:1px solid #30346f;background:#12143af0;overflow:hidden}
 .vit:active,.im:active i{transform:scale(.96)}
