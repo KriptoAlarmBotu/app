@@ -306,3 +306,24 @@ document.addEventListener("input", e => {
 // ---- ana ekranda yeni kullanıcı için hazır alarmlar (tek dokunuş: coin açılır, yüzde ve yön hazır gelir) ----
 const SAB = [["BTC", 5, "d"], ["BTC", 5, "u"], ["ETH", 5, "d"], ["SOL", 10, "u"], ["BTC", 10, "d"]];
 const sabH = () => `<section class="sab"><p>${CZT.sabB}</p><div>${SAB.map(([s, n, y]) => `<button data-sab="${s}|${n}|${y}">${E((y === "d" ? CZT.sabD : CZT.sabU).replace("{s}", s).replace("{n}", n))}</button>`).join("")}</div></section>`;
+// ---- bilgisayarda fareyle yatay kaydırma: tekerlek + sürükleme (telefonda dokunmatik zaten kayıyor) ----
+(function () {
+  const KAP = ".cztep, .sab div"; let s = null, gez = false;
+  document.addEventListener("wheel", e => {
+    const k = e.target.closest && e.target.closest(KAP); if (!k || k.scrollWidth <= k.clientWidth) return;
+    const d = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY; if (!d) return;
+    k.scrollLeft += d; e.preventDefault();
+  }, { passive: false });
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return; const k = e.target.closest && e.target.closest(KAP);
+    if (k && k.scrollWidth > k.clientWidth) { s = { k, x: e.clientX, l: k.scrollLeft }; gez = false; }
+  });
+  document.addEventListener("pointermove", e => {
+    if (!s) return; const d = e.clientX - s.x;
+    if (Math.abs(d) > 5) { gez = true; s.k.classList.add("surukleniyor"); }
+    if (gez) s.k.scrollLeft = s.l - d;
+  });
+  const bit = () => { if (s) s.k.classList.remove("surukleniyor"); s = null; };
+  document.addEventListener("pointerup", bit); document.addEventListener("pointercancel", bit);
+  document.addEventListener("click", e => { if (gez) { e.stopPropagation(); e.preventDefault(); gez = false; } }, true);
+})();

@@ -45,3 +45,5 @@
 .rsip[hidden]{display:none}
 #svg .czl,.rsip .czl{font-size:10.5px;font-weight:800;stroke:#070716;stroke-width:3;paint-order:stroke;stroke-linejoin:round}
 #svg .czn{fill:#0b0c24;font-size:11.5px;font-weight:800}
+@media (pointer:fine){.cztep,.sab div{scrollbar-width:thin;scrollbar-color:#3b3f8c transparent;padding-bottom:8px;cursor:grab}.cztep::-webkit-scrollbar,.sab div::-webkit-scrollbar{display:block;height:6px}.cztep::-webkit-scrollbar-thumb,.sab div::-webkit-scrollbar-thumb{background:#3b3f8c;border-radius:3px}}
+.surukleniyor{cursor:grabbing!important;user-select:none}
