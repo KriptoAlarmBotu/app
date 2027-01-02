@@ -255,3 +255,24 @@ async function paylas(tur) {
   document.body.insertAdjacentHTML("beforeend", `<div class="perde" data-kapat></div><section class="cekme payk" role="dialog" aria-label="${L3("pay")}"><button class="tutamac" data-kapat aria-label="${L3("kapat")}"></button><img src="${u}" alt="${E(ad)}"><p class="ipucu">${L3("payk")}</p><a class="ikinci" href="${u}" download="${E(ad)}">${L3("ind")}</a><button class="ikinci" data-kapat>${L3("kapat")}</button></section>`);
   if (tg) tg.BackButton.show();
 }
+
+// ---- ana menüde sağa/sola kaydırarak sekme değiştirme (sağa kaydır: önceki, sola kaydır: sonraki) ----
+(() => {
+  let x0 = 0, y0 = 0, t0 = 0, ok = false;
+  const yatayKayar = el => { for (let n = el; n && n !== document.body; n = n.parentElement) { const s = getComputedStyle(n); if ((s.overflowX === "auto" || s.overflowX === "scroll") && n.scrollWidth > n.clientWidth + 2) return true; } return false; };
+  const engel = el => !el.closest || el.closest("input,textarea,select,svg.lc,#grafik,#czbar,.cekme,.perde,.hizli,[contenteditable]") || yatayKayar(el);
+  document.addEventListener("touchstart", e => {
+    ok = e.touches.length === 1 && !acik && !document.querySelector(".cekme") && sekme < 5 && !engel(e.target);
+    if (ok) { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; t0 = Date.now(); }
+  }, { passive: true });
+  document.addEventListener("touchend", e => {
+    if (!ok) return; ok = false; const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0;
+    if (Date.now() - t0 > 700 || Math.abs(dx) < 70 || Math.abs(dy) > Math.abs(dx) * .6) return;
+    const sag = dx > 0;                                                   // parmak sağa gitti: önceki sekme
+    if (sekme === 4) { const g = $("[data-geri]"); if (sag && g) g.click(); return; }           // alt ekranda sağa kaydırma: geri
+    const hedef = sekme + (sag ? -1 : 1); if (hedef < 0 || hedef > 3) return;
+    const b = document.querySelector(`#alt [data-sekme="${hedef}"]`); if (!b) return;
+    b.click(); titre("sec");
+    try { if (!matchMedia("(prefers-reduced-motion:reduce)").matches) app.animate([{ transform: `translateX(${sag ? -26 : 26}px)`, opacity: .35 }, { transform: "none", opacity: 1 }], { duration: 210, easing: "ease-out" }); } catch (e) {}
+  }, { passive: true });
+})();
