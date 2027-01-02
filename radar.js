@@ -116,7 +116,7 @@ async function rdYukle(zorla) {
 }
 
 // ---- ana ekran kartı ----
-(async () => { await fngCek(); yenileEkran(); })();
+setTimeout(async () => { await fngCek(); yenileEkran(); }, 2500);   // ilk açılışı yavaşlatmasın: ilk çizimden sonra
 
 // ---- çizgi grafik (karşılaştırma ve portföy) ----
 const LC = {};
